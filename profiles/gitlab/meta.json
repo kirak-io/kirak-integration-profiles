@@ -1,0 +1,14 @@
+{
+  "description": "Work with a user's GitLab projects, issues and merge requests, on gitlab.com or self-managed.",
+  "category": "developer-tools",
+  "tags": [
+    "git",
+    "issues",
+    "merge-requests"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

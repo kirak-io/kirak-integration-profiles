@@ -1,0 +1,14 @@
+{
+  "description": "Read and write a company's QuickBooks Online customers, invoices and accounts.",
+  "category": "finance",
+  "tags": [
+    "accounting",
+    "invoices",
+    "intuit"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

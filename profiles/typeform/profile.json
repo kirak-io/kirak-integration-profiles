@@ -1,0 +1,90 @@
+{
+  "profile_version": 1,
+  "name": "typeform",
+  "title": "Typeform",
+  "website": "https://www.typeform.com",
+  "docs_url": "https://www.typeform.com/developers/get-started/applications/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.api_host}/oauth/authorize",
+    "token_url": "https://{settings.api_host}/oauth/token",
+    "token_auth": "body",
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "settings": {
+    "api_host": {
+      "description": "api.typeform.com, or api.eu.typeform.com for accounts in the EU data center.",
+      "default": "api.typeform.com",
+      "pattern": "^api(\\.eu)?\\.typeform\\.com$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "accounts:read",
+      "forms:read"
+    ],
+    "offline": "offline",
+    "known": {
+      "accounts:read": "Read the account",
+      "forms:read": "Read forms",
+      "responses:read": "Read responses",
+      "webhooks:write": "Create webhooks",
+      "offline": "Keep access (returns a refresh token)"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://{settings.api_host}/me",
+    "id": "user_id",
+    "label": "email"
+  },
+  "api": {
+    "base_url": "https://{settings.api_host}"
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "page_size",
+    "max_size": 200,
+    "items_path": "items",
+    "total": "total_items"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/me"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "Typeform-Signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "base64",
+      "prefix": "sha256=",
+      "signed": "{body}"
+    }
+  },
+  "notes": [
+    "Access tokens last a week. A refresh token comes only with the offline scope, and each refresh returns a new one.",
+    "Webhooks carry their type in the body (event_type) and their id in the body (event_id), not in headers, so they cannot be routed by event yet (LT: webhook event from the body); duplicates are caught by the body hash.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List forms",
+      "method": "GET",
+      "path": "/forms"
+    },
+    {
+      "title": "List a form's responses",
+      "method": "GET",
+      "path": "/forms/{form_id}/responses"
+    }
+  ]
+}

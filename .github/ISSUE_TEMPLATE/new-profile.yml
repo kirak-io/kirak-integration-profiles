@@ -1,0 +1,32 @@
+name: New profile request
+description: Ask for a service to be added
+labels: ["new-profile"]
+body:
+  - type: input
+    id: service
+    attributes:
+      label: Service
+      placeholder: "e.g. Pipedrive"
+    validations:
+      required: true
+
+  - type: input
+    id: docs
+    attributes:
+      label: Link to the service's OAuth or API key docs
+    validations:
+      required: true
+
+  - type: textarea
+    id: use
+    attributes:
+      label: What your app would do with it
+      description: This helps us pick default scopes and the verify request.
+
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I can send a pull request with the profile
+        - label: I work for this service (the profile could be vendor-maintained)

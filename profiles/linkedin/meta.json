@@ -1,0 +1,13 @@
+{
+  "description": "Identify a LinkedIn member and post on their behalf.",
+  "category": "social",
+  "tags": [
+    "profile",
+    "posts"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

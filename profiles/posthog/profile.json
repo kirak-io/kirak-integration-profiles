@@ -1,0 +1,53 @@
+{
+  "profile_version": 1,
+  "name": "posthog",
+  "title": "PostHog",
+  "website": "https://posthog.com",
+  "docs_url": "https://posthog.com/docs/api",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "settings": {
+    "host": {
+      "description": "us.posthog.com (US Cloud) or eu.posthog.com (EU Cloud).",
+      "default": "us.posthog.com",
+      "pattern": "^(us|eu)\\.posthog\\.com$"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.host}"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "next",
+    "items_path": "results"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/api/users/@me/"
+  },
+  "notes": [
+    "Uses a personal API key (phx_...). Its scopes are chosen when the key is created in PostHog.",
+    "Most endpoints are under /api/projects/{project_id}/.",
+    "Rate limits are per key: 240/minute for analytics endpoints, 480/minute for most others.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List projects",
+      "method": "GET",
+      "path": "/api/projects/"
+    }
+  ]
+}

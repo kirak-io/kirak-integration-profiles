@@ -1,0 +1,13 @@
+{
+  "description": "Call the OpenAI API with each user's own API key.",
+  "category": "ai",
+  "tags": [
+    "llm",
+    "byok"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Read and write a user's Airtable bases, tables and records.",
+  "category": "data",
+  "tags": [
+    "spreadsheets",
+    "no-code",
+    "database"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

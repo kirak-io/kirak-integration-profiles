@@ -1,0 +1,15 @@
+{
+  "description": "Call Google APIs (Gmail, Calendar, Drive, Sheets) as the signed-in Google user.",
+  "category": "workspace",
+  "tags": [
+    "gmail",
+    "calendar",
+    "drive",
+    "sheets"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

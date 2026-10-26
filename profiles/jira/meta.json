@@ -1,0 +1,15 @@
+{
+  "description": "Read and create issues and projects in a user's Jira Cloud site.",
+  "category": "project-management",
+  "tags": [
+    "issues",
+    "atlassian",
+    "agile"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true,
+  "logo_domain": "jira.atlassian.com"
+}

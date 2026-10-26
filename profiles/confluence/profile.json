@@ -1,0 +1,61 @@
+{
+  "profile_version": 1,
+  "name": "confluence",
+  "title": "Confluence Cloud",
+  "website": "https://www.atlassian.com/software/confluence",
+  "docs_url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://auth.atlassian.com/authorize",
+    "token_url": "https://auth.atlassian.com/oauth/token",
+    "token_auth": "body",
+    "token_format": "json",
+    "authorize_params": {"audience": "api.atlassian.com", "prompt": "consent"},
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": ["read:confluence-content.all"],
+    "offline": "offline_access",
+    "known": {
+      "read:confluence-content.all": "Read pages, blogs and attachments",
+      "write:confluence-content": "Create and update content"
+    }
+  },
+  "connection": {
+    "cloud_id": {
+      "from": "request",
+      "url": "https://api.atlassian.com/oauth/token/accessible-resources",
+      "path": "0.id",
+      "pattern": "^[0-9a-f-]{36}$"
+    },
+    "site_name": {
+      "from": "request",
+      "url": "https://api.atlassian.com/oauth/token/accessible-resources",
+      "path": "0.name"
+    }
+  },
+  "account": {
+    "from": "connection",
+    "id": "cloud_id",
+    "label": "site_name"
+  },
+  "api": {
+    "base_url": "https://api.atlassian.com/ex/confluence/{connection.cloud_id}",
+    "allowed_hosts": ["api.atlassian.com"],
+    "errors": {
+      "code_path": "message",
+      "scope_missing": ["Unauthorized; scope does not match"]
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/wiki/rest/api/user/current"
+  },
+  "notes": [
+    "The site is the first accessible resource the user granted; with several sites, the first is used.",
+    "Each refresh returns a new refresh token that replaces the old one.",
+    "The verify request /wiki/rest/api/user/current may need a user scope the defaults do not ask for, as Jira's /myself does (LT-270); not checked live. If the check reports INTEGRATION_SCOPE_MISSING on a fresh connection, use an endpoint read:confluence-content.all covers.",
+    "Not verified against the vendor docs in this session: check the facts before release."
+  ]
+}

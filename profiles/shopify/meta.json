@@ -1,0 +1,14 @@
+{
+  "description": "Read and manage a merchant's Shopify store: products, orders and customers.",
+  "category": "commerce",
+  "tags": [
+    "store",
+    "orders",
+    "products"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

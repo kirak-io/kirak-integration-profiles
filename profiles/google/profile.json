@@ -1,0 +1,47 @@
+{
+  "profile_version": 1,
+  "name": "google",
+  "title": "Google",
+  "website": "https://www.google.com",
+  "docs_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
+    "token_url": "https://oauth2.googleapis.com/token",
+    "revoke_url": "https://oauth2.googleapis.com/revoke",
+    "authorize_params": {"access_type": "offline", "prompt": "consent"},
+    "pkce": true,
+    "token_auth": "body",
+    "scope_separator": " "
+  },
+  "scopes": {
+    "default": ["openid", "email"],
+    "known": {
+      "openid": "Sign in with an OpenID Connect identity",
+      "email": "See the user's email address",
+      "profile": "See the user's basic profile",
+      "https://www.googleapis.com/auth/drive.file": "Per-file access to files the app creates or opens",
+      "https://www.googleapis.com/auth/calendar.readonly": "Read-only access to calendars",
+      "https://www.googleapis.com/auth/gmail.readonly": "Read Gmail messages and settings",
+      "https://www.googleapis.com/auth/spreadsheets": "Read and write Google Sheets"
+    },
+    "satisfied_by": {
+      "email": ["https://www.googleapis.com/auth/userinfo.email"],
+      "profile": ["https://www.googleapis.com/auth/userinfo.profile"]
+    }
+  },
+  "account": {"from": "id_token", "id": "sub", "label": "email"},
+  "api": {"base_url": "https://www.googleapis.com"},
+  "pagination": {"style": "cursor", "param": "pageToken", "next": "nextPageToken"},
+  "rate_limit": {"status": [429], "retry_after": "Retry-After", "scope": "connection"},
+  "verify": {"method": "GET", "path": "/oauth2/v3/userinfo"},
+  "notes": [
+    "A refresh token is returned only on the first authorization, and only with access_type=offline. prompt=consent makes the consent screen show again, so a refresh token comes back.",
+    "The account comes from the id_token, which needs the openid scope (kept by default).",
+    "The verify path is the userinfo endpoint. The Discovery document names openidconnect.googleapis.com/v1/userinfo as the userinfo endpoint; the live check confirms the path on the base_url host before a release.",
+    "Scope meanings are short summaries; check Google's scopes reference before a release."
+  ],
+  "examples": [
+    {"title": "List the user's Drive files the app can see", "method": "GET", "path": "/drive/v3/files"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "List, upload and download files in a user's Dropbox.",
+  "category": "files",
+  "tags": [
+    "file-storage",
+    "sharing"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

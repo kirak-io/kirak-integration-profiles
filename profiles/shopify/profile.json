@@ -1,0 +1,54 @@
+{
+  "profile_version": 1,
+  "name": "shopify",
+  "title": "Shopify",
+  "website": "https://www.shopify.com",
+  "docs_url": "https://shopify.dev/docs/apps/auth/get-access-tokens/authorization-code-grant",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{connect.shop}.myshopify.com/admin/oauth/authorize",
+    "token_url": "https://{connect.shop}.myshopify.com/admin/oauth/access_token",
+    "token_auth": "body",
+    "token_format": "form",
+    "scope_separator": ",",
+    "pkce": false,
+    "key": {"in": "header", "name": "X-Shopify-Access-Token"}
+  },
+  "scopes": {
+    "default": ["read_products"],
+    "known": {
+      "read_products": "Read products",
+      "write_products": "Create and update products"
+    },
+    "satisfied_by": {"read_products": ["write_products"]}
+  },
+  "connect": {
+    "shop": {
+      "description": "The shop's name: the part before .myshopify.com.",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{0,58}[a-zA-Z0-9]$"
+    }
+  },
+  "connection": {
+    "shop": {
+      "from": "connect",
+      "key": "shop",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{0,58}[a-zA-Z0-9]$"
+    }
+  },
+  "account": {
+    "from": "connection",
+    "id": "shop"
+  },
+  "api": {
+    "base_url": "https://{connection.shop}.myshopify.com/admin/api/2025-01"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/shop.json"
+  },
+  "notes": [
+    "The shop is given at connect time: connect.shop. The API host is the shop's own myshopify.com host.",
+    "The access token is non-expiring here. New public apps must request expiring offline tokens (expiring=1 on the token request), which this profile cannot add yet.",
+    "Not verified against the vendor docs in this session: check the facts before release."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Manage a user's Mailchimp audiences, contacts and campaigns.",
+  "category": "marketing",
+  "tags": [
+    "email-marketing",
+    "audiences",
+    "campaigns"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

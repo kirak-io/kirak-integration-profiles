@@ -1,0 +1,14 @@
+{
+  "description": "Read and update contacts and conversations in a user's Intercom workspace.",
+  "category": "support",
+  "tags": [
+    "live-chat",
+    "contacts",
+    "conversations"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

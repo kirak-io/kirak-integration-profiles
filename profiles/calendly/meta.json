@@ -1,0 +1,13 @@
+{
+  "description": "Read a user's Calendly event types and scheduled events.",
+  "category": "other",
+  "tags": [
+    "scheduling",
+    "calendar"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

@@ -1,0 +1,61 @@
+{
+  "profile_version": 1,
+  "name": "xero",
+  "title": "Xero",
+  "website": "https://www.xero.com",
+  "docs_url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://login.xero.com/identity/connect/authorize",
+    "token_url": "https://identity.xero.com/connect/token",
+    "token_auth": "basic",
+    "token_format": "form",
+    "pkce": true,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": ["accounting.settings.read", "accounting.contacts.read"],
+    "offline": "offline_access",
+    "known": {
+      "accounting.settings.read": "Read the organisation and its settings (the verify request needs it)",
+      "accounting.contacts.read": "Read contacts",
+      "accounting.invoices.read": "Read invoices",
+      "accounting.transactions.read": "Read invoices, bills and payments (refused for apps created since Xero's granular scopes)"
+    }
+  },
+  "connection": {
+    "tenant_id": {
+      "from": "request",
+      "url": "https://api.xero.com/connections",
+      "path": "0.tenantId",
+      "pattern": "^[0-9a-fA-F-]{36}$"
+    },
+    "tenant_name": {
+      "from": "request",
+      "url": "https://api.xero.com/connections",
+      "path": "0.tenantName"
+    }
+  },
+  "account": {
+    "from": "connection",
+    "id": "tenant_id",
+    "label": "tenant_name"
+  },
+  "api": {
+    "base_url": "https://api.xero.com/api.xro/2.0",
+    "default_headers": {"xero-tenant-id": "{connection.tenant_id}"}
+  },
+  "limits": {
+    "max_connections": 25
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/Organisation"
+  },
+  "notes": [
+    "Every API call must send the xero-tenant-id header with the organisation's id: the connection saves it as tenant_id from /connections, and api.default_headers sends it on every call (without it Xero answers 403 AuthenticationUnsuccessful; checked live on 2026-10-20).",
+    "Apps created since Xero's granular scopes are refused accounting.transactions.read (invalid_scope); the defaults use accounting.settings.read and accounting.contacts.read (checked live on 2026-10-20).",
+    "The account is the first organisation the user authorised.",
+    "Not verified against the vendor docs in this session: check the facts before release."
+  ]
+}

@@ -1,0 +1,44 @@
+name: Profile issue
+description: A profile or its setup guide is wrong or out of date
+labels: ["profile", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Security problem** (for example a host that could leak a token)? Do NOT file a public issue.
+        > Email **security@kirak.io** -- see [SECURITY.md](../../SECURITY.md).
+
+  - type: input
+    id: profile
+    attributes:
+      label: Profile
+      placeholder: "e.g. hubspot"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: part
+    attributes:
+      label: What is wrong
+      options:
+        - The setup guide (setup.md) no longer matches the vendor's console
+        - An OAuth URL, scope or API detail (profile.json)
+        - The description, category or tags (meta.json)
+        - The icon
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you saw, what you expected, and a link to the vendor docs that show the right value.
+    validations:
+      required: true
+
+  - type: input
+    id: kirak
+    attributes:
+      label: Kirak version, if it is about the runtime
+      placeholder: "e.g. 0.1.7"

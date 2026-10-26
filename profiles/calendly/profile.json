@@ -1,0 +1,56 @@
+{
+  "profile_version": 1,
+  "name": "calendly",
+  "title": "Calendly",
+  "website": "https://calendly.com",
+  "docs_url": "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://auth.calendly.com/oauth/authorize",
+    "token_url": "https://auth.calendly.com/oauth/token",
+    "revoke_url": "https://auth.calendly.com/oauth/revoke",
+    "token_auth": "basic",
+    "pkce": true,
+    "scope_param": false,
+    "refresh_rotates": true
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.calendly.com/users/me",
+    "id": "resource.uri",
+    "label": "resource.email"
+  },
+  "api": {
+    "base_url": "https://api.calendly.com"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "pagination.next_page",
+    "size_param": "count",
+    "max_size": 100,
+    "items_path": "collection"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "Refresh tokens are single use: each refresh returns a new one and revokes the old.",
+    "Calendly signs webhooks in one header, Calendly-Webhook-Signature: t=<time>,v1=<hex HMAC of '<time>.<body>'>. The webhook settings cannot read the time and the signature out of one header yet (LT: combined t=,v1= signature header), so this profile declares no webhooks.",
+    "Most list endpoints need a user or organization URI (from /users/me) as a query parameter.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List scheduled events",
+      "method": "GET",
+      "path": "/scheduled_events"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "profile_version": 1,
+  "name": "figma",
+  "title": "Figma",
+  "website": "https://www.figma.com",
+  "docs_url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.figma.com/oauth",
+    "token_url": "https://api.figma.com/v1/oauth/token",
+    "refresh_url": "https://api.figma.com/v1/oauth/refresh",
+    "token_auth": "basic",
+    "pkce": true,
+    "scope_separator": ","
+  },
+  "scopes": {
+    "default": [
+      "current_user:read",
+      "file_content:read"
+    ],
+    "known": {
+      "current_user:read": "Read the user's name, email and profile image",
+      "file_content:read": "Read file contents",
+      "file_comments:read": "Read comments",
+      "file_comments:write": "Post and delete comments"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.figma.com/v1/me",
+    "id": "id",
+    "label": "email"
+  },
+  "api": {
+    "base_url": "https://api.figma.com/v1"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/me"
+  },
+  "notes": [
+    "Refreshing uses its own endpoint (/v1/oauth/refresh). The refresh token is reused: the response has no new one.",
+    "The token endpoint takes the client id and secret in an HTTP Basic header.",
+    "Figma keeps one access token per app and user: a refresh invalidates the previous access token.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Read a file",
+      "method": "GET",
+      "path": "/files/{file_key}"
+    }
+  ]
+}

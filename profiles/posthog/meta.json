@@ -1,0 +1,13 @@
+{
+  "description": "Query product analytics in PostHog Cloud with a personal API key.",
+  "category": "analytics",
+  "tags": [
+    "product-analytics",
+    "events"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

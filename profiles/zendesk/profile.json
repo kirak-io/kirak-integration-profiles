@@ -1,0 +1,78 @@
+{
+  "profile_version": 1,
+  "name": "zendesk",
+  "title": "Zendesk Support",
+  "website": "https://www.zendesk.com",
+  "docs_url": "https://developer.zendesk.com/api-reference/ticketing/oauth/grant_type_tokens/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{connect.subdomain}.zendesk.com/oauth/authorizations/new",
+    "token_url": "https://{connect.subdomain}.zendesk.com/oauth/tokens",
+    "refresh_url": "https://{connection.subdomain}.zendesk.com/oauth/tokens",
+    "token_auth": "body",
+    "pkce": true,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "read"
+    ],
+    "known": {
+      "read": "Read everything the user can",
+      "write": "Create and update",
+      "users:read": "Read users",
+      "tickets:read": "Read tickets"
+    }
+  },
+  "connect": {
+    "subdomain": {
+      "description": "The Zendesk subdomain: the part before .zendesk.com.",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    }
+  },
+  "connection": {
+    "subdomain": {
+      "from": "connect",
+      "key": "subdomain",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://{connection.subdomain}.zendesk.com/api/v2/users/me.json",
+    "id": "user.id",
+    "label": "user.email"
+  },
+  "api": {
+    "base_url": "https://{connection.subdomain}.zendesk.com/api/v2"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "links.next",
+    "size_param": "page[size]",
+    "max_size": 100
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me.json"
+  },
+  "notes": [
+    "Each customer has its own subdomain, given at connect time: connect.subdomain.",
+    "OAuth clients created since 2026-04-30 get tokens that expire (30 minutes by default) with a refresh token; each refresh returns a new pair and invalidates the old one.",
+    "Lists page with page[size] and links.next (cursor pagination).",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List tickets",
+      "method": "GET",
+      "path": "/tickets.json"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Read channels and users, and post messages as the signed-in Slack user.",
+  "category": "communication",
+  "tags": [
+    "chat",
+    "messages",
+    "channels"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

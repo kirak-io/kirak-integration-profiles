@@ -1,0 +1,14 @@
+{
+  "description": "Read and create issues, projects and comments in a user's Linear workspace.",
+  "category": "project-management",
+  "tags": [
+    "issues",
+    "graphql",
+    "webhooks"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

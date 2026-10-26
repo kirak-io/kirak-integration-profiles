@@ -1,0 +1,52 @@
+{
+  "profile_version": 1,
+  "name": "slack",
+  "title": "Slack",
+  "website": "https://slack.com",
+  "docs_url": "https://docs.slack.dev/authentication/installing-with-oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://slack.com/oauth/v2/authorize",
+    "token_url": "https://slack.com/api/oauth.v2.access",
+    "token_auth": "body",
+    "token_path": "authed_user.access_token",
+    "scope_param": "user_scope",
+    "scope_separator": ",",
+    "check": "none"
+  },
+  "scopes": {
+    "default": ["users:read", "channels:read"],
+    "known": {
+      "users:read": "Read user profiles in the workspace",
+      "channels:read": "View basic information about channels",
+      "chat:write": "Post messages as the user",
+      "search:read": "Search the workspace as the user"
+    }
+  },
+  "connection": {
+    "team_id": {"from": "token", "path": "team.id", "pattern": "^[A-Z0-9]{5,20}$"},
+    "team_name": {"from": "token", "path": "team.name"}
+  },
+  "account": {"from": "token", "id": "team.id", "label": "team.name"},
+  "api": {
+    "base_url": "https://slack.com/api",
+    "errors": {
+      "code_path": "error",
+      "success_path": "ok",
+      "token_invalid": ["invalid_auth", "token_revoked", "token_expired", "account_inactive"],
+      "scope_missing": ["missing_scope"]
+    }
+  },
+  "pagination": {"style": "cursor", "param": "cursor", "next": "response_metadata.next_cursor", "size_param": "limit", "max_size": 200},
+  "rate_limit": {"status": [429], "retry_after": "Retry-After", "scope": "connection"},
+  "verify": {"method": "GET", "path": "/auth.test"},
+  "notes": [
+    "User tokens are read from authed_user, because the scopes go in user_scope. Bot scopes would use scope and a bot token.",
+    "Slack tokens do not expire unless token rotation is turned on for the app; with rotation, the app must refresh them.",
+    "The workspace is the account: one connection per workspace (team.id).",
+    "Scope separator and the redirect URL rules (https even for local development) are to be confirmed in Slack's app settings before a release."
+  ],
+  "examples": [
+    {"title": "List the channels the user can see", "method": "GET", "path": "/conversations.list"}
+  ]
+}

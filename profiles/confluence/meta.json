@@ -1,0 +1,14 @@
+{
+  "description": "Read and publish pages and spaces in a user's Confluence Cloud site.",
+  "category": "knowledge",
+  "tags": [
+    "wiki",
+    "atlassian",
+    "pages"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

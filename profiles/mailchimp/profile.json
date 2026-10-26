@@ -1,0 +1,46 @@
+{
+  "profile_version": 1,
+  "name": "mailchimp",
+  "title": "Mailchimp",
+  "website": "https://mailchimp.com",
+  "docs_url": "https://mailchimp.com/developer/marketing/guides/access-user-data-oauth-2/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://login.mailchimp.com/oauth2/authorize",
+    "token_url": "https://login.mailchimp.com/oauth2/token",
+    "token_auth": "body",
+    "token_format": "form",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [],
+    "known": {}
+  },
+  "connection": {
+    "api_endpoint": {
+      "from": "request",
+      "url": "https://login.mailchimp.com/oauth2/metadata",
+      "path": "api_endpoint",
+      "pattern": "^https://[a-z0-9]+\\.api\\.mailchimp\\.com$"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://login.mailchimp.com/oauth2/metadata",
+    "id": "user_id",
+    "label": "accountname"
+  },
+  "api": {
+    "base_url": "{connection.api_endpoint}/3.0",
+    "allowed_hosts": ["login.mailchimp.com"]
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/ping"
+  },
+  "notes": [
+    "The data centre host is read from the metadata endpoint after the token: its api_endpoint field (checked against a live account on 2026-10-20; the metadata also has dc, accountname, user_id, login, login_url and role).",
+    "Marketing API tokens do not expire: the token response says expires_in 0, and there is no refresh.",
+    "Checked live on 2026-10-20: connect, check (/ping), lists, and creating and deleting a template folder."
+  ]
+}

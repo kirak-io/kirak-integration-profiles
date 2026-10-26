@@ -1,0 +1,13 @@
+{
+  "description": "Read and write an organisation's Xero contacts, invoices and transactions.",
+  "category": "finance",
+  "tags": [
+    "accounting",
+    "invoices"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

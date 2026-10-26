@@ -1,0 +1,13 @@
+{
+  "description": "Read employee data from a company's BambooHR account.",
+  "category": "hr",
+  "tags": [
+    "employees",
+    "hris"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

@@ -1,0 +1,77 @@
+{
+  "profile_version": 1,
+  "name": "intercom",
+  "title": "Intercom",
+  "website": "https://www.intercom.com",
+  "docs_url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.app_host}/oauth",
+    "token_url": "https://{settings.api_host}/auth/eagle/token",
+    "token_auth": "body",
+    "pkce": false,
+    "scope_param": false
+  },
+  "settings": {
+    "app_host": {
+      "description": "The authorize host of the workspace's region: app.intercom.com (US), app.eu.intercom.com or app.au.intercom.com.",
+      "default": "app.intercom.com",
+      "pattern": "^app(\\.(eu|au))?\\.intercom\\.com$"
+    },
+    "api_host": {
+      "description": "The API host of the same region: api.intercom.io, api.eu.intercom.io or api.au.intercom.io.",
+      "default": "api.intercom.io",
+      "pattern": "^api(\\.(eu|au))?\\.intercom\\.io$"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://{settings.api_host}/me",
+    "id": "app.id_code",
+    "label": "app.name"
+  },
+  "api": {
+    "base_url": "https://{settings.api_host}",
+    "default_headers": {
+      "Intercom-Version": "2.11"
+    }
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "starting_after",
+    "next": "pages.next.starting_after",
+    "size_param": "per_page",
+    "max_size": 150
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "reset_epoch": "X-RateLimit-Reset"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/me"
+  },
+  "notes": [
+    "Access tokens do not expire and there is no refresh token: the connection lasts until the workspace removes the app.",
+    "Scopes are ticked in the Developer Hub, not sent on the authorize URL.",
+    "A workspace lives in one region (US, EU or AU). app_host and api_host must name the same region; a workspace in another region cannot connect to this instance.",
+    "The account is the workspace (app.id_code), not the admin who connected.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List contacts",
+      "method": "GET",
+      "path": "/contacts"
+    },
+    {
+      "title": "List conversations",
+      "method": "GET",
+      "path": "/conversations"
+    }
+  ]
+}

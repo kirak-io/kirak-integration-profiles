@@ -1,0 +1,51 @@
+{
+  "profile_version": 1,
+  "name": "dropbox",
+  "title": "Dropbox",
+  "website": "https://www.dropbox.com",
+  "docs_url": "https://developers.dropbox.com/oauth-guide",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.dropbox.com/oauth2/authorize",
+    "token_url": "https://api.dropbox.com/oauth2/token",
+    "token_auth": "body",
+    "token_format": "form",
+    "authorize_params": {"token_access_type": "offline"},
+    "pkce": false,
+    "refresh_rotates": false
+  },
+  "scopes": {
+    "default": [],
+    "known": {
+      "files.metadata.read": "View file and folder names",
+      "files.content.read": "Read file contents",
+      "files.content.write": "Create and change files"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.dropboxapi.com/2/users/get_current_account",
+    "method": "POST",
+    "id": "account_id",
+    "label": "email"
+  },
+  "api": {
+    "base_url": "https://api.dropboxapi.com/2",
+    "allowed_hosts": ["content.dropboxapi.com"]
+  },
+  "rate_limit": {
+    "status": [429],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "POST",
+    "path": "/users/get_current_account"
+  },
+  "notes": [
+    "Offline access is requested with token_access_type=offline, which returns a refresh token.",
+    "Dropbox API calls are RPC-style: most take a POST with a JSON body. File contents (upload, download) live on content.dropboxapi.com: call them with the full URL, for example client.post(\"https://content.dropboxapi.com/2/files/upload\", ...) (checked live on 2026-10-19).",
+    "The account label is the email from a POST to /users/get_current_account (no body); not checked live.",
+    "paginate() cannot page Dropbox yet: list_folder pages by POSTing the cursor to list_folder/continue (LT-272).",
+    "Not verified against the vendor docs in this session: check the facts before release."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Read a user's Figma files, comments and projects.",
+  "category": "content",
+  "tags": [
+    "design",
+    "files"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

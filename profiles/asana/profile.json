@@ -1,0 +1,72 @@
+{
+  "profile_version": 1,
+  "name": "asana",
+  "title": "Asana",
+  "website": "https://asana.com",
+  "docs_url": "https://developers.asana.com/docs/oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.asana.com/-/oauth_authorize",
+    "token_url": "https://app.asana.com/-/oauth_token",
+    "revoke_url": "https://app.asana.com/-/oauth_revoke",
+    "token_auth": "body",
+    "pkce": true
+  },
+  "scopes": {
+    "default": [
+      "users:read",
+      "tasks:read"
+    ],
+    "known": {
+      "users:read": "Read users",
+      "tasks:read": "Read tasks",
+      "tasks:write": "Create and update tasks",
+      "projects:read": "Read projects",
+      "workspaces:read": "Read workspaces"
+    }
+  },
+  "account": {
+    "from": "token",
+    "id": "data.gid",
+    "label": "data.email"
+  },
+  "api": {
+    "base_url": "https://app.asana.com/api/1.0"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "offset",
+    "next": "next_page.offset",
+    "size_param": "limit",
+    "max_size": 100,
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "Access tokens last one hour; the refresh token is long-lived and reused (it does not rotate).",
+    "Scopes are granular (resource:action). An app registered with Full permissions may ask for 'default' instead.",
+    "The token response carries the user (data.gid, data.email), so no lookup is needed.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List the user's workspaces",
+      "method": "GET",
+      "path": "/workspaces"
+    },
+    {
+      "title": "Read a task",
+      "method": "GET",
+      "path": "/tasks/{task_gid}"
+    }
+  ]
+}

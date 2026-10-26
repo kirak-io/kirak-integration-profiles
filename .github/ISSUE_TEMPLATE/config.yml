@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem in a profile
+    url: https://github.com/kirak-io/kirak-integration-profiles/blob/main/SECURITY.md
+    about: Email security@kirak.io. Do not open a public issue.
+  - name: Remove a trademark or logo
+    url: https://github.com/kirak-io/kirak-integration-profiles/blob/main/TRADEMARKS.md
+    about: Email trademark@kirak.io to ask for a name or logo to be removed.
+  - name: Question about the Kirak runtime
+    url: https://github.com/kirak-io/kirak/discussions
+    about: Ask in the Kirak discussions.

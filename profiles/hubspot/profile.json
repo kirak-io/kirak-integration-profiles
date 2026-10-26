@@ -1,0 +1,47 @@
+{
+  "profile_version": 1,
+  "name": "hubspot",
+  "title": "HubSpot",
+  "website": "https://www.hubspot.com",
+  "docs_url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.hubspot.com/oauth/authorize",
+    "token_url": "https://api.hubapi.com/oauth/v3/token",
+    "refresh_url": "https://api.hubapi.com/oauth/v3/token",
+    "token_auth": "body",
+    "token_format": "form",
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": ["crm.objects.contacts.read"],
+    "known": {
+      "crm.objects.contacts.read": "Read contacts",
+      "crm.objects.contacts.write": "Create and update contacts"
+    }
+  },
+  "api": {
+    "base_url": "https://api.hubapi.com"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "after",
+    "next": "paging.next.after",
+    "items_path": "results"
+  },
+  "rate_limit": {
+    "status": [429],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/crm/v3/objects/contacts"
+  },
+  "notes": [
+    "Access tokens last 30 minutes; the refresh token does not expire unless the user removes the app.",
+    "Each refresh may return a new refresh token; store the latest one.",
+    "The account is not read at connect, so the id is empty and multiple_accounts must stay off.",
+    "Not verified against the vendor docs in this session: check the facts before release."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Read and update deals, persons and organizations in a company's Pipedrive.",
+  "category": "crm",
+  "tags": [
+    "deals",
+    "sales"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

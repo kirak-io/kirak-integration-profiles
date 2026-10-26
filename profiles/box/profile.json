@@ -1,0 +1,60 @@
+{
+  "profile_version": 1,
+  "name": "box",
+  "title": "Box",
+  "website": "https://www.box.com",
+  "docs_url": "https://developer.box.com/guides/authentication/oauth2/without-sdk/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://account.box.com/api/oauth2/authorize",
+    "token_url": "https://api.box.com/oauth2/token",
+    "revoke_url": "https://api.box.com/oauth2/revoke",
+    "token_auth": "body",
+    "pkce": false,
+    "scope_param": false,
+    "refresh_rotates": true
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.box.com/2.0/users/me",
+    "id": "id",
+    "label": "login"
+  },
+  "api": {
+    "base_url": "https://api.box.com/2.0",
+    "allowed_hosts": [
+      "upload.box.com"
+    ]
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "size_param": "limit",
+    "max_size": 1000,
+    "items_path": "entries",
+    "total": "total_count"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "Access tokens last about 60 minutes. Refresh tokens are single use: each refresh returns a new one, valid for 60 days.",
+    "Uploads go to upload.box.com: call them with the full URL, for example client.post(\"https://upload.box.com/api/2.0/files/content\", ...).",
+    "Application scopes are set in the Box developer console.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List the root folder",
+      "method": "GET",
+      "path": "/folders/0/items"
+    }
+  ]
+}

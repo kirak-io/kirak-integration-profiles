@@ -1,0 +1,80 @@
+{
+  "profile_version": 1,
+  "name": "linear",
+  "title": "Linear",
+  "website": "https://linear.app",
+  "docs_url": "https://linear.app/developers/oauth-2-0-authentication",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://linear.app/oauth/authorize",
+    "token_url": "https://api.linear.app/oauth/token",
+    "revoke_url": "https://api.linear.app/oauth/revoke",
+    "token_auth": "body",
+    "pkce": true,
+    "scope_separator": ",",
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "read"
+    ],
+    "known": {
+      "read": "Read the workspace's issues, projects and teams (always granted)",
+      "write": "Create and update everything the user can",
+      "issues:create": "Create issues and their attachments only",
+      "comments:create": "Create comments only",
+      "admin": "Admin-level endpoints; ask only when needed"
+    }
+  },
+  "api": {
+    "base_url": "https://api.linear.app",
+    "default_headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "rate_limit": {
+    "status": [
+      400,
+      429
+    ],
+    "remaining": "X-RateLimit-Requests-Remaining",
+    "limit": "X-RateLimit-Requests-Limit",
+    "reset_epoch": "X-RateLimit-Requests-Reset"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "Linear-Signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex",
+      "signed": "{body}",
+      "timestamp": {
+        "header": "Linear-Timestamp",
+        "tolerance": 60,
+        "unit": "ms"
+      }
+    },
+    "event": {
+      "header": "Linear-Event",
+      "action_path": "action"
+    },
+    "delivery_id": {
+      "header": "Linear-Delivery"
+    },
+    "account_path": "organizationId"
+  },
+  "notes": [
+    "The whole API is GraphQL: every call is a POST to /graphql with a JSON body such as {\"query\": \"{ viewer { id email } }\"}.",
+    "There is no account lookup or verify request: both would need a POST body, which a profile cannot give yet (LT: verify and account requests with a body). The connection's account id stays empty, so multiple_accounts must stay off.",
+    "Access tokens last about 24 hours; each refresh returns a new refresh token (rotation), and a lost one can be replayed within 30 minutes.",
+    "Linear answers a rate-limited GraphQL call with HTTP 400 and the RATELIMITED error code, or 429.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Read the signed-in user (GraphQL)",
+      "method": "POST",
+      "path": "/graphql"
+    }
+  ]
+}

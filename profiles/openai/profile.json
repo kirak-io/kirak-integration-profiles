@@ -1,0 +1,50 @@
+{
+  "profile_version": 1,
+  "name": "openai",
+  "title": "OpenAI",
+  "website": "https://openai.com",
+  "docs_url": "https://platform.openai.com/docs/api-reference/authentication",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "errors": {
+      "code_path": "error.code"
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "x-ratelimit-remaining-requests",
+    "limit": "x-ratelimit-limit-requests"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/models"
+  },
+  "notes": [
+    "For bring-your-own-key apps: set key_owner to user so each user saves their own key. For the app's own model calls, the ai module is the better fit.",
+    "x-ratelimit-reset-requests is a duration such as 6m0s, which Kirak does not read; 429 with Retry-After is handled.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List models",
+      "method": "GET",
+      "path": "/models"
+    },
+    {
+      "title": "Create a response",
+      "method": "POST",
+      "path": "/responses"
+    }
+  ]
+}

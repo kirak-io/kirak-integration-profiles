@@ -1,0 +1,13 @@
+{
+  "description": "Read and update a user's Webflow sites and CMS items.",
+  "category": "content",
+  "tags": [
+    "cms",
+    "websites"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Read and update tickets and users in a customer's Zendesk Support account.",
+  "category": "support",
+  "tags": [
+    "tickets",
+    "help-desk"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

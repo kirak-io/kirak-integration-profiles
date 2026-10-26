@@ -1,0 +1,15 @@
+{
+  "description": "Call Microsoft Graph (Outlook mail, calendar, OneDrive, Teams) as the signed-in user.",
+  "category": "workspace",
+  "tags": [
+    "outlook",
+    "calendar",
+    "onedrive",
+    "microsoft-graph"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

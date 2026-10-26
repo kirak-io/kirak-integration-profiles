@@ -1,0 +1,62 @@
+name: Validate profiles
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: pip install "jsonschema>=4.18"
+
+      # Once kirak is on PyPI, install it here too (pip install kirak==<release>): validate.py then
+      # runs Kirak's own profile rules instead of the copied schema alone.
+
+      - name: Validate
+        run: python scripts/validate.py
+
+      # Written to the job summary, not a PR comment: a pull request from a fork gets a read-only
+      # token and cannot comment.
+      - name: Report free_plan changes
+        if: github.event_name == 'pull_request'
+        run: |
+          python scripts/validate.py --free-plan "origin/${{ github.base_ref }}" > free-plan.md
+          if [ -s free-plan.md ]; then
+            cat free-plan.md >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning title=free_plan changed::A maintainer must confirm the free_plan changes in the job summary."
+          fi
+
+  rebuild-website:
+    needs: validate
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      # Asks kirak-io/kirak-website to rebuild /integrations. Skipped until the
+      # WEBSITE_DISPATCH_TOKEN secret (a token allowed to dispatch to that repo) is set.
+      - name: Dispatch
+        env:
+          TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "WEBSITE_DISPATCH_TOKEN is not set; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/kirak-io/kirak-website/dispatches \
+            -d '{"event_type":"integration-profiles-updated"}'

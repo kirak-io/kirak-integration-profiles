@@ -1,0 +1,67 @@
+{
+  "profile_version": 1,
+  "name": "pipedrive",
+  "title": "Pipedrive",
+  "website": "https://www.pipedrive.com",
+  "docs_url": "https://pipedrive.readme.io/docs/marketplace-oauth-authorization",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://oauth.pipedrive.com/oauth/authorize",
+    "token_url": "https://oauth.pipedrive.com/oauth/token",
+    "token_auth": "basic",
+    "pkce": false,
+    "scope_param": false
+  },
+  "connection": {
+    "api_domain": {
+      "from": "token",
+      "path": "api_domain",
+      "pattern": "^https://[a-z0-9][a-z0-9-]{0,62}\\.pipedrive\\.com$"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "{connection.api_domain}/api/v1/users/me",
+    "id": "data.company_id",
+    "label": "data.company_name"
+  },
+  "api": {
+    "base_url": "{connection.api_domain}/api/v1"
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "start",
+    "size_param": "limit",
+    "max_size": 500,
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "The API host is the company's own domain, returned as api_domain in the token response.",
+    "Access tokens last 60 minutes. A refresh returns the same refresh token with a longer life; one unused for 60 days expires and the user must install the app again.",
+    "Scopes are set when the app is registered in Developer Hub.",
+    "The account is the company (data.company_id), not the user.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List deals",
+      "method": "GET",
+      "path": "/deals"
+    },
+    {
+      "title": "List persons",
+      "method": "GET",
+      "path": "/persons"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "profile_version": 1,
+  "name": "bamboohr",
+  "title": "BambooHR",
+  "website": "https://www.bamboohr.com",
+  "docs_url": "https://documentation.bamboohr.com/docs/getting-started",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{connect.company}.bamboohr.com/authorize.php",
+    "token_url": "https://{connect.company}.bamboohr.com/token.php?request=token",
+    "refresh_url": "https://{connection.company}.bamboohr.com/token.php?request=token",
+    "authorize_params": {
+      "request": "authorize"
+    },
+    "token_auth": "body",
+    "token_format": "json",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "openid",
+      "email"
+    ],
+    "offline": "offline_access",
+    "known": {
+      "openid": "Identify the user",
+      "email": "Read the user's email",
+      "offline_access": "Keep access (returns a refresh token)"
+    }
+  },
+  "connect": {
+    "company": {
+      "description": "The company domain: the part before .bamboohr.com.",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    }
+  },
+  "connection": {
+    "company": {
+      "from": "connect",
+      "key": "company",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    }
+  },
+  "account": {
+    "from": "connection",
+    "id": "company"
+  },
+  "api": {
+    "base_url": "https://{connection.company}.bamboohr.com/api/v1",
+    "default_headers": {
+      "Accept": "application/json"
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429,
+      503
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/employees/directory"
+  },
+  "notes": [
+    "Each company has its own host, given at connect time: connect.company.",
+    "The token endpoint takes a JSON body with the client id and secret.",
+    "BambooHR's API keys are sent as HTTP Basic (the key as user name, any password), which an api_key profile cannot express yet (LT: HTTP Basic API keys); this profile uses BambooHR's OAuth instead.",
+    "The API scope names are not listed in the public docs; the defaults ask for identity and offline_access only. Check the scopes the app is granted in the Developer Portal.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Employee directory",
+      "method": "GET",
+      "path": "/employees/directory"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "profile_version": 1,
+  "name": "linkedin",
+  "title": "LinkedIn",
+  "website": "https://www.linkedin.com",
+  "docs_url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.linkedin.com/oauth/v2/authorization",
+    "token_url": "https://www.linkedin.com/oauth/v2/accessToken",
+    "token_auth": "body",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "openid",
+      "profile",
+      "email"
+    ],
+    "known": {
+      "openid": "Sign in with OpenID Connect",
+      "profile": "Read the member's name and photo",
+      "email": "Read the member's email address",
+      "w_member_social": "Post on the member's behalf"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.linkedin.com/v2/userinfo",
+    "id": "sub",
+    "label": "email"
+  },
+  "api": {
+    "base_url": "https://api.linkedin.com"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/v2/userinfo"
+  },
+  "notes": [
+    "Access tokens last 60 days. Most apps get no refresh token (LinkedIn offers programmatic refresh to approved partners only), so the user connects again when the token expires.",
+    "The scopes an app may ask for depend on the Products added to it in the LinkedIn developer portal.",
+    "Asking for a different set of scopes invalidates the member's earlier tokens for the app.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Read the member",
+      "method": "GET",
+      "path": "/v2/userinfo"
+    }
+  ]
+}

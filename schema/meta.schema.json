@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "meta.schema.json",
+  "title": "Integration profile listing",
+  "description": "What the kirak.io integrations directory shows about a profile, beyond the profile itself. The runtime never reads this file. Title, website, docs link, scopes, notes and examples come from profile.json and are not repeated here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["description", "category", "maintainer", "free_plan"],
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 160,
+      "description": "One sentence for the card: what a user connects and what an app can do with it."
+    },
+    "category": {
+      "enum": [
+        "crm", "finance", "commerce", "marketing", "communication", "workspace", "project-management",
+        "knowledge", "files", "data", "developer-tools", "support", "hr", "analytics", "content", "social",
+        "ai", "other"
+      ],
+      "description": "The one category for the product's main job. Adding a category is a change made by Kirak."
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 32},
+      "description": "Free-form search terms, lowercase kebab-case. Do not repeat the category."
+    },
+    "maintainer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "github"],
+      "properties": {
+        "type": {
+          "enum": ["official", "vendor", "community"],
+          "description": "official: Kirak maintains it. vendor: the service's own team maintains it. community: anyone else."
+        },
+        "github": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$",
+          "description": "The GitHub user or organisation that answers issues about this profile."
+        }
+      }
+    },
+    "free_plan": {
+      "type": "boolean",
+      "description": "Whether the profile works on the Kirak Free plan, whose outbound requests reach only allow-listed hosts. Set by a Kirak maintainer at review, not by the contributor."
+    },
+    "logo_domain": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$",
+      "description": "The domain to take the favicon from when the profile's website gives the wrong icon."
+    },
+    "logo": {
+      "const": false,
+      "description": "Only ever false: show no icon at all. Set after a takedown request."
+    },
+    "logo_source": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "Where logo.svg came from: the vendor's brand page or press kit. Required when the folder has a logo.svg."
+    }
+  }
+}

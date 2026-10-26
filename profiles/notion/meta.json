@@ -1,0 +1,14 @@
+{
+  "description": "Read and write the Notion pages and databases a user shares with your app.",
+  "category": "knowledge",
+  "tags": [
+    "notes",
+    "wiki",
+    "databases"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

@@ -1,0 +1,27 @@
+{
+  "profile_version": 1,
+  "name": "example",
+  "title": "Example",
+  "website": "https://www.example.com",
+  "docs_url": "https://developers.example.com/oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.example.com/oauth/authorize",
+    "token_url": "https://api.example.com/oauth/token",
+    "pkce": true
+  },
+  "scopes": {
+    "default": ["read"],
+    "known": {
+      "read": "Read the user's data"
+    }
+  },
+  "api": {
+    "base_url": "https://api.example.com/v1"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/me"
+  },
+  "notes": []
+}

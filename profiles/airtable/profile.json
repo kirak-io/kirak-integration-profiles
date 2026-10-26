@@ -1,0 +1,53 @@
+{
+  "profile_version": 1,
+  "name": "airtable",
+  "title": "Airtable",
+  "website": "https://www.airtable.com",
+  "docs_url": "https://airtable.com/developers/web/api/oauth-reference",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://airtable.com/oauth2/v1/authorize",
+    "token_url": "https://airtable.com/oauth2/v1/token",
+    "token_auth": "basic",
+    "token_format": "form",
+    "pkce": true,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": ["data.records:read", "user.email:read"],
+    "known": {
+      "data.records:read": "Read records",
+      "data.records:write": "Create and update records",
+      "schema.bases:read": "Read base schemas",
+      "user.email:read": "Read the user's email address"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.airtable.com/v0/meta/whoami",
+    "id": "id",
+    "label": "email"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "offset",
+    "next": "offset",
+    "items_path": "records"
+  },
+  "api": {
+    "base_url": "https://api.airtable.com/v0"
+  },
+  "rate_limit": {
+    "status": [429],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/meta/whoami"
+  },
+  "notes": [
+    "The account is read with the user.email:read scope, which the default scopes include.",
+    "Whether the authorize step requires PKCE, and the exact refresh request, are not confirmed against the vendor page yet.",
+    "Not verified against the vendor docs in this session: check the facts before release."
+  ]
+}

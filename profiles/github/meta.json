@@ -1,0 +1,15 @@
+{
+  "description": "Work with a user's GitHub repositories, issues and pull requests, and receive signed webhooks.",
+  "category": "developer-tools",
+  "tags": [
+    "git",
+    "issues",
+    "pull-requests",
+    "webhooks"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

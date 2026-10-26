@@ -1,0 +1,61 @@
+{
+  "profile_version": 1,
+  "name": "jira",
+  "title": "Jira Cloud",
+  "website": "https://www.atlassian.com/software/jira",
+  "docs_url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://auth.atlassian.com/authorize",
+    "token_url": "https://auth.atlassian.com/oauth/token",
+    "token_auth": "body",
+    "token_format": "json",
+    "authorize_params": {"audience": "api.atlassian.com", "prompt": "consent"},
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": ["read:jira-work"],
+    "offline": "offline_access",
+    "known": {
+      "read:jira-work": "Read Jira projects, issues and fields",
+      "write:jira-work": "Create and update Jira issues"
+    }
+  },
+  "connection": {
+    "cloud_id": {
+      "from": "request",
+      "url": "https://api.atlassian.com/oauth/token/accessible-resources",
+      "path": "0.id",
+      "pattern": "^[0-9a-f-]{36}$"
+    },
+    "site_name": {
+      "from": "request",
+      "url": "https://api.atlassian.com/oauth/token/accessible-resources",
+      "path": "0.name"
+    }
+  },
+  "account": {
+    "from": "connection",
+    "id": "cloud_id",
+    "label": "site_name"
+  },
+  "api": {
+    "base_url": "https://api.atlassian.com/ex/jira/{connection.cloud_id}",
+    "allowed_hosts": ["api.atlassian.com"],
+    "errors": {
+      "code_path": "message",
+      "scope_missing": ["Unauthorized; scope does not match"]
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/rest/api/3/serverInfo"
+  },
+  "notes": [
+    "The site is the first accessible resource the user granted; with several sites, the first is used.",
+    "Each refresh returns a new refresh token that replaces the old one.",
+    "The verify request is serverInfo, which the default read:jira-work covers (checked live on 2026-10-19); /rest/api/3/myself needs read:jira-user.",
+    "Not verified against the vendor docs in this session: check the facts before release."
+  ]
+}

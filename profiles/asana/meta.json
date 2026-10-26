@@ -1,0 +1,13 @@
+{
+  "description": "Read and update a user's Asana tasks, projects and workspaces.",
+  "category": "project-management",
+  "tags": [
+    "tasks",
+    "projects"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

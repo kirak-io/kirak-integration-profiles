@@ -1,0 +1,14 @@
+{
+  "description": "Read a user's Typeform forms and responses, and receive signed webhooks.",
+  "category": "marketing",
+  "tags": [
+    "forms",
+    "surveys",
+    "webhooks"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

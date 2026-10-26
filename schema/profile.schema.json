@@ -1,0 +1,280 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "integration_profile.schema.json",
+  "title": "Integration profile",
+  "description": "One service's facts for the integrations module: where it authorizes, where its API lives, how to learn who connected, and its quirks. A profile is data only. Bundled profiles live in kirak/integrations/profiles/; a project adds its own as integrations/<name>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_version", "name", "title", "docs_url", "auth", "api"],
+  "properties": {
+    "profile_version": {"const": 1, "description": "The version of this format. Only 1 exists."},
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$", "description": "The profile's name, used as kirak.json \"profile\" and as the file name."},
+    "title": {"type": "string", "minLength": 1, "maxLength": 80, "description": "The service's display name."},
+    "website": {"type": "string", "pattern": "^https://", "description": "The service's home page."},
+    "docs_url": {"type": "string", "pattern": "^https://", "description": "The vendor documentation the facts were checked against."},
+    "auth": {
+      "type": "object",
+      "description": "How the app authenticates: the type, the endpoints, and where the token sits in the response.",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["oauth2", "api_key"], "description": "oauth2 for a user's own account; api_key for one app key or one key per user."},
+        "authorize_url": {"$ref": "#/definitions/endpoint", "description": "The authorize endpoint. May hold {settings.x}, {connect.x} or {connection.x}."},
+        "token_url": {"$ref": "#/definitions/endpoint", "description": "The token endpoint. May hold placeholders."},
+        "refresh_url": {"$ref": "#/definitions/endpoint", "description": "The refresh endpoint. Defaults to token_url."},
+        "revoke_url": {"$ref": "#/definitions/endpoint", "description": "The revoke endpoint, when the service has one."},
+        "authorize_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra query parameters on the authorize URL, such as access_type or prompt."},
+        "pkce": {"type": "boolean", "description": "Use S256 PKCE. Set it when the service documents it; without a value the default is true."},
+        "token_auth": {"enum": ["basic", "body"], "description": "How the client id and secret go to the token endpoint. Default basic."},
+        "check": {"enum": ["code", "client_credentials", "none"], "description": "How `kirak integrations check` proves the client credentials: code (default) sends a code that cannot be valid, for a service that checks the client before the code; client_credentials sends a client_credentials grant; none means no request proves them (the check reports unverified)."},
+        "token_format": {"enum": ["form", "json"], "description": "How the token request body is sent. Default form."},
+        "token_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Where the access token sits in the token response, dotted, e.g. authed_user.access_token. Default access_token."},
+        "scope_param": {"description": "The authorize parameter that carries the scopes: a name such as \"scope\" (default) or \"user_scope\", or false when scopes are set at app registration (Notion).", "anyOf": [{"type": "string", "pattern": "^[a-z_]+$"}, {"const": false}]},
+        "scope_separator": {"type": "string", "minLength": 1, "maxLength": 2, "description": "What separates scopes in the scope parameter. Default a space."},
+        "refresh_rotates": {"type": "boolean", "description": "The service issues a new refresh token on every refresh; the old one must be replaced at once."},
+        "expiry_lookup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "path"],
+          "description": "When the token response has no expires_in, where to read the expiry: a URL (may hold placeholders) and a dotted JSON path. The value is seconds from now.",
+          "properties": {
+            "url": {"$ref": "#/definitions/endpoint"},
+            "path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path to the expiry value in that response, in seconds from now."}
+          }
+        },
+        "key": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["in", "name"],
+          "description": "Where the credential goes: the key (api_key), or the access token (oauth2; default Authorization with the prefix 'Bearer ', Shopify: X-Shopify-Access-Token with no prefix).",
+          "properties": {
+            "in": {"enum": ["header", "query"], "description": "Where the key goes: a header or the query string."},
+            "name": {"type": "string", "minLength": 1, "description": "The header or query parameter name that carries the key."},
+            "prefix": {"type": "string", "description": "Text put in front of the key, such as Bearer with a trailing space."}
+          }
+        }
+      }
+    },
+    "scopes": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The scopes the profile asks for by default, the scope that grants a refresh token, and what each known scope means.",
+      "properties": {
+        "default": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Scopes requested when kirak.json does not set scope."},
+        "offline": {"type": "string", "minLength": 1, "description": "A scope that makes the service return a refresh token; always added when the service needs it."},
+        "known": {"type": "object", "description": "What each known scope means, keyed by scope name.", "additionalProperties": {"type": "string", "minLength": 1}}, "satisfied_by": {"type": "object", "description": "For the granted-scope check: a requested scope counts as granted when one of these scopes is, because the service grants it under another name (Google: email as https://www.googleapis.com/auth/userinfo.email) or a wider scope implies it (Shopify: write_products implies read_products).", "additionalProperties": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}}
+      }
+    },
+    "settings": {
+      "type": "object",
+      "description": "Values the app sets in kirak.json under the instance's \"settings\" key, such as a tenant or a shop. Each must have a pattern when a placeholder uses it.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description"],
+        "properties": {
+          "description": {"type": "string", "minLength": 1, "description": "What the setting is for."},
+          "default": {"type": "string", "description": "The value used when kirak.json does not set it."},
+          "pattern": {"type": "string", "description": "A regular expression the value must match in full. Required when a placeholder uses the setting."}
+        }
+      }
+    },
+    "connect": {
+      "type": "object",
+      "description": "Values the app passes to the connect call, such as the shop of a Shopify store. Each has a pattern.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pattern", "description"],
+        "properties": {
+          "pattern": {"type": "string", "description": "A regular expression the value must match in full."},
+          "description": {"type": "string", "minLength": 1, "description": "What the app passes to the connect call."}
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "description": "Values saved with the connection and used in its URLs, taken from the token, the callback, the connect call or a request.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from"],
+        "properties": {
+          "from": {"enum": ["token", "callback", "connect", "request"], "description": "Where the value comes from: the token, the callback, the connect call or a request."},
+          "path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path in the source to read the value from."},
+          "key": {"type": "string", "description": "Name of the query parameter or field to read the value from."},
+          "url": {"$ref": "#/definitions/endpoint"},
+          "pattern": {"type": "string", "description": "A regular expression the value must match in full."}
+        }
+      }
+    },
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from"],
+      "description": "How to learn who connected: the account id and a label to show.",
+      "properties": {
+        "from": {"enum": ["id_token", "token", "connection", "request"], "description": "Where the account id comes from: the id token, the token response, the connection, or a request."},
+        "url": {"$ref": "#/definitions/endpoint", "description": "For from request: the endpoint to read the account from."},
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path to the account id in that source."},
+        "label": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path to a label for the account, such as an email or a name, shown to users."}
+      }
+    },
+    "api": {
+      "type": "object",
+      "description": "Where the service's API lives and what every request carries.",
+      "additionalProperties": false,
+      "required": ["base_url"],
+      "properties": {
+        "base_url": {"$ref": "#/definitions/endpoint"},
+        "allowed_hosts": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Extra hosts the API may call, besides the host of base_url. Entries may use a *. wildcard for subdomains."},
+        "default_headers": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Headers every request carries, such as an API version."},
+        "errors": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "How the service reports a failure, when its HTTP status does not say enough.",
+          "properties": {
+            "code_path": {"type": "string", "minLength": 1, "description": "Where the service's error name is in the body, as a dotted path. Default: error."},
+            "success_path": {"type": "string", "minLength": 1, "description": "For a service that answers 200 for errors: a body field that is true on success, as a dotted path. Anything else is a failure."},
+            "token_invalid": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Error names that mean the token is no longer good: the call refreshes once, then the user must connect again."},
+            "scope_missing": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Error names that mean the grant lacks a scope: no refresh; the connection check reports it."}
+          }
+        },
+        "timeout": {"type": "number", "minimum": 1, "maximum": 300, "description": "Seconds to wait for one request."}
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "description": "How list responses are paged, so a client can read every page.",
+      "additionalProperties": false,
+      "required": ["style"],
+      "properties": {
+        "style": {"enum": ["link_header", "cursor", "next_url", "offset", "page"], "description": "How the next page is found: a Link header, a cursor, a next URL, an offset, or a page number."},
+        "param": {"type": "string", "minLength": 1, "description": "The query parameter that asks for the next page (cursor and page styles)."},
+        "next": {"type": "string", "minLength": 1, "description": "The response field that holds the next cursor or URL."},
+        "size_param": {"type": "string", "minLength": 1, "description": "The query parameter that sets the page size."},
+        "max_size": {"type": "integer", "minimum": 1, "description": "The largest page size the service allows."},
+        "items_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path to the list of items in the response body."},
+        "offset_param": {"type": "string", "minLength": 1, "description": "The query parameter that sets the offset (offset style)."},
+        "total": {"type": "string", "minLength": 1, "description": "The response field that holds the total count, when the service reports one."}
+      }
+    },
+    "rate_limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How the service reports limits: the statuses that mean limited, and the headers that say when to retry.",
+      "properties": {
+        "status": {"type": "array", "items": {"type": "integer", "minimum": 400, "maximum": 599}, "uniqueItems": true, "description": "HTTP statuses that mean the app is limited."},
+        "retry_after": {"type": "string", "description": "Response header that says how long to wait before retrying."},
+        "remaining": {"type": "string", "description": "Response header with the calls left in the window."},
+        "limit": {"type": "string", "description": "Response header with the call limit of the window."},
+        "reset": {"type": "string", "description": "Response header with when the window resets, in seconds or as a date."},
+        "reset_epoch": {"type": "string", "description": "Response header with the reset time as a Unix epoch."},
+        "scope": {"enum": ["connection", "integration"], "description": "Whether the limit applies per connection or per integration."}
+      }
+    },
+    "verify": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "path"],
+      "description": "One cheap request that proves the connection or key works.",
+      "properties": {
+        "method": {"enum": ["GET", "POST"], "description": "HTTP method of the verify request."},
+        "path": {"type": "string", "pattern": "^/", "description": "Path of the verify request, relative to the API base URL."}
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Caps the service sets on an app.",
+      "properties": {
+        "max_connections": {"type": "integer", "minimum": 1, "description": "Connections the app may hold for this service, across all users."}
+      }
+    },
+    "webhooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signature"],
+      "description": "How the service signs and labels its webhooks: the signature scheme, the event name, the delivery id, the handshake, and where the account id is in the payload.",
+      "properties": {
+        "secret": {"enum": ["webhook_secret", "client_secret"], "description": "Which secret checks the signature: the instance's webhook_secret, or its client_secret."},
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["header"],
+          "description": "The signature: a header, HMAC-SHA256 of a signed string, hex or base64, with an optional prefix.",
+          "properties": {
+            "header": {"type": "string", "minLength": 1, "description": "The header that carries the signature."},
+            "algorithm": {"enum": ["hmac-sha256"], "description": "The only algorithm for now. Default hmac-sha256."},
+            "encoding": {"enum": ["hex", "base64"], "description": "How the digest is written. Default hex."},
+            "prefix": {"type": "string", "description": "Text before the digest in the header, such as sha256=."},
+            "signed": {"type": "string", "description": "The string that is signed: {body}, {timestamp}, {method} and {url}. Default {body}."},
+            "timestamp": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["header", "tolerance"],
+              "description": "A timestamp header, with the window (in seconds) a delivery may be out by.",
+              "properties": {
+                "header": {"type": "string", "minLength": 1, "description": "The header that carries the timestamp."},
+                "tolerance": {"type": "integer", "minimum": 1, "maximum": 3600, "description": "The allowed difference, in seconds."},
+                "unit": {"enum": ["s", "ms"], "description": "Seconds or milliseconds. Default s."}
+              }
+            }
+          }
+        },
+        "handshake": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "description": "A request the service makes to check the URL: answered before the signature is checked.",
+          "properties": {
+            "kind": {"enum": ["query", "body"], "description": "query: a query parameter is echoed back as text. body: a JSON body field is echoed back as JSON."},
+            "param": {"type": "string", "minLength": 1, "description": "For kind query: the query parameter."},
+            "match": {"type": "string", "minLength": 1, "description": "For kind body: the body's type field to match."},
+            "answer": {"type": "string", "minLength": 1, "description": "For kind body: the field to echo back."}
+          }
+        },
+        "event": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["header"],
+          "description": "The event's name: a header, and optionally a field of the body for the action (issues.opened).",
+          "properties": {
+            "header": {"type": "string", "minLength": 1, "description": "The header that names the event."},
+            "action_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path in the body to the action, appended to the event name."}
+          }
+        },
+        "delivery_id": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["header"],
+          "description": "The header that holds the delivery's id, used to drop duplicates.",
+          "properties": {"header": {"type": "string", "minLength": 1, "description": "The header with the delivery id."}}
+        },
+        "account_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path in the body to the account id the event belongs to."}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "Plain-language quirks, for people and agents."},
+    "examples": {
+      "type": "array",
+      "description": "Example calls for people and agents, shown by the catalog.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "method", "path"],
+        "properties": {
+          "title": {"type": "string", "minLength": 1, "description": "A short name for the example."},
+          "method": {"enum": ["GET", "POST", "PUT", "PATCH", "DELETE"], "description": "HTTP method."},
+          "path": {"type": "string", "pattern": "^/", "description": "Path relative to the API base URL."}
+        }
+      }
+    }
+  },
+  "definitions": {
+    "endpoint": {
+      "type": "string",
+      "pattern": "^(https://|\\{(settings|connect|connection)\\.)[^\\s]+$",
+      "description": "An https URL, or one that starts with a {settings.x}, {connect.x} or {connection.x} placeholder whose pattern holds the value to https. A placeholder may appear anywhere in it."
+    }
+  }
+}

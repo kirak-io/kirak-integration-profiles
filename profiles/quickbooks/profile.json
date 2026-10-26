@@ -1,0 +1,46 @@
+{
+  "profile_version": 1,
+  "name": "quickbooks",
+  "title": "QuickBooks Online",
+  "website": "https://quickbooks.intuit.com",
+  "docs_url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://appcenter.intuit.com/connect/oauth2",
+    "token_url": "https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer",
+    "token_auth": "basic",
+    "token_format": "form",
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": ["com.intuit.quickbooks.accounting"],
+    "known": {
+      "com.intuit.quickbooks.accounting": "Read and write accounting data"
+    }
+  },
+  "connection": {
+    "realm_id": {
+      "from": "callback",
+      "key": "realmId",
+      "pattern": "^[0-9]{5,20}$"
+    }
+  },
+  "account": {
+    "from": "connection",
+    "id": "realm_id"
+  },
+  "api": {
+    "base_url": "https://quickbooks.api.intuit.com/v3/company/{connection.realm_id}"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/companyinfo/1"
+  },
+  "notes": [
+    "The company (realm) id arrives on the callback as realmId, not in the token response. It is saved with the connection.",
+    "Each refresh returns a new refresh token; the latest one must be kept.",
+    "The sandbox host differs from production; this profile uses production.",
+    "Not verified against the vendor docs in this session: check the facts before release."
+  ]
+}

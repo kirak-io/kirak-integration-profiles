@@ -1,0 +1,14 @@
+{
+  "description": "Read and update a user's HubSpot CRM contacts, companies and deals.",
+  "category": "crm",
+  "tags": [
+    "contacts",
+    "deals",
+    "marketing"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

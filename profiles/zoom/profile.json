@@ -1,0 +1,74 @@
+{
+  "profile_version": 1,
+  "name": "zoom",
+  "title": "Zoom",
+  "website": "https://zoom.us",
+  "docs_url": "https://developers.zoom.us/docs/integrations/oauth/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://zoom.us/oauth/authorize",
+    "token_url": "https://zoom.us/oauth/token",
+    "revoke_url": "https://zoom.us/oauth/revoke",
+    "token_auth": "basic",
+    "pkce": true,
+    "scope_param": false,
+    "refresh_rotates": true
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.zoom.us/v2/users/me",
+    "id": "account_id",
+    "label": "email"
+  },
+  "api": {
+    "base_url": "https://api.zoom.us/v2"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "next_page_token",
+    "next": "next_page_token",
+    "size_param": "page_size",
+    "max_size": 300
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "x-zm-signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex",
+      "prefix": "v0=",
+      "signed": "v0:{timestamp}:{body}",
+      "timestamp": {
+        "header": "x-zm-request-timestamp",
+        "tolerance": 300,
+        "unit": "s"
+      }
+    },
+    "account_path": "payload.account_id"
+  },
+  "notes": [
+    "Access tokens last one hour; every refresh returns a new refresh token, which replaces the old one. Refresh tokens expire after 90 days.",
+    "Scopes are chosen in the Zoom app's settings, not sent on the authorize URL.",
+    "Webhooks: the event name is the body's event field, not a header, so handlers cannot be routed by event yet (LT: webhook event from the body). Zoom's endpoint.url_validation check needs an answer with an HMAC of plainToken, which the handshake setting cannot give (LT: computed handshake answer).",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List the user's meetings",
+      "method": "GET",
+      "path": "/users/me/meetings"
+    }
+  ]
+}

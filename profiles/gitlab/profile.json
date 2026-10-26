@@ -1,0 +1,75 @@
+{
+  "profile_version": 1,
+  "name": "gitlab",
+  "title": "GitLab",
+  "website": "https://about.gitlab.com",
+  "docs_url": "https://docs.gitlab.com/api/oauth2/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.host}/oauth/authorize",
+    "token_url": "https://{settings.host}/oauth/token",
+    "revoke_url": "https://{settings.host}/oauth/revoke",
+    "token_auth": "body",
+    "pkce": true,
+    "refresh_rotates": true
+  },
+  "settings": {
+    "host": {
+      "description": "The GitLab host: gitlab.com, or your own GitLab's host name.",
+      "default": "gitlab.com",
+      "pattern": "^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "read_user",
+      "read_api"
+    ],
+    "known": {
+      "read_user": "Read the user's profile",
+      "read_api": "Read-only API access",
+      "api": "Full API access",
+      "read_repository": "Read repositories"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://{settings.host}/api/v4/user",
+    "id": "id",
+    "label": "username"
+  },
+  "api": {
+    "base_url": "https://{settings.host}/api/v4"
+  },
+  "pagination": {
+    "style": "link_header",
+    "size_param": "per_page",
+    "max_size": 100
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "RateLimit-Remaining",
+    "limit": "RateLimit-Limit",
+    "reset_epoch": "RateLimit-Reset"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/user"
+  },
+  "notes": [
+    "Access tokens last two hours; each refresh returns a new refresh token and invalidates the old pair.",
+    "settings.host points the instance at a self-managed GitLab. On the Kirak Free plan only gitlab.com can be reached.",
+    "GitLab webhooks send a plain shared token in X-Gitlab-Token instead of an HMAC signature, which the webhook settings cannot check yet (LT: plain token webhooks), so this profile declares no webhooks.",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List the user's projects",
+      "method": "GET",
+      "path": "/projects?membership=true"
+    }
+  ]
+}

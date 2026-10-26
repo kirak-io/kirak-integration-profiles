@@ -1,0 +1,14 @@
+{
+  "description": "Query and update records in a user's Salesforce org.",
+  "category": "crm",
+  "tags": [
+    "sales",
+    "leads",
+    "opportunities"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": true
+}

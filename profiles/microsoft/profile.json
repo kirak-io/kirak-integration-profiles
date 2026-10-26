@@ -1,0 +1,48 @@
+{
+  "profile_version": 1,
+  "name": "microsoft",
+  "title": "Microsoft (Entra ID and Microsoft Graph)",
+  "website": "https://www.microsoft.com",
+  "docs_url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+  "settings": {
+    "tenant": {
+      "description": "The Entra tenant: common (any account), organizations (work and school accounts), consumers (personal accounts), or a tenant id or domain.",
+      "default": "common",
+      "pattern": "^(common|organizations|consumers|[0-9A-Za-z][0-9A-Za-z.-]{0,253})$"
+    }
+  },
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://login.microsoftonline.com/{settings.tenant}/oauth2/v2.0/authorize",
+    "token_url": "https://login.microsoftonline.com/{settings.tenant}/oauth2/v2.0/token",
+    "pkce": true,
+    "token_auth": "body",
+    "scope_separator": " ",
+    "refresh_rotates": true,
+    "check": "client_credentials"
+  },
+  "scopes": {
+    "default": ["User.Read"],
+    "offline": "offline_access",
+    "known": {
+      "User.Read": "Sign in and read the user's profile",
+      "Mail.Read": "Read the user's mail",
+      "Calendars.Read": "Read the user's calendars",
+      "Files.Read": "Read the user's files",
+      "offline_access": "Keep access after the user leaves (returns a refresh token)"
+    }
+  },
+  "account": {"from": "request", "url": "https://graph.microsoft.com/v1.0/me", "id": "id", "label": "userPrincipalName"},
+  "api": {"base_url": "https://graph.microsoft.com/v1.0"},
+  "pagination": {"style": "next_url", "next": "@odata.nextLink"},
+  "rate_limit": {"status": [429], "retry_after": "Retry-After", "scope": "connection"},
+  "verify": {"method": "GET", "path": "/me"},
+  "notes": [
+    "The tenant is part of the authorize and token URLs. Use the app's own tenant for work apps, or common for apps that accept any account.",
+    "Refresh tokens are returned only with offline_access, and every refresh returns a new one that replaces the old.",
+    "Microsoft recommends PKCE with S256 for all app types, including confidential clients."
+  ],
+  "examples": [
+    {"title": "Read the signed-in user", "method": "GET", "path": "/me"}
+  ]
+}

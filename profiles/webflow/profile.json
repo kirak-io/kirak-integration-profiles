@@ -1,0 +1,66 @@
+{
+  "profile_version": 1,
+  "name": "webflow",
+  "title": "Webflow",
+  "website": "https://webflow.com",
+  "docs_url": "https://developers.webflow.com/data/reference/oauth-app",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://webflow.com/oauth/authorize",
+    "token_url": "https://api.webflow.com/oauth/access_token",
+    "token_auth": "body",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "authorized_user:read",
+      "sites:read"
+    ],
+    "known": {
+      "authorized_user:read": "Read the user who authorized the app",
+      "sites:read": "Read sites",
+      "cms:read": "Read CMS collections and items",
+      "cms:write": "Create and update CMS items"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.webflow.com/v2/token/authorized_by",
+    "id": "id",
+    "label": "email"
+  },
+  "api": {
+    "base_url": "https://api.webflow.com/v2"
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "size_param": "limit",
+    "max_size": 100,
+    "total": "pagination.total"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/token/authorized_by"
+  },
+  "notes": [
+    "Access tokens do not expire and there is no refresh token.",
+    "Revoking takes a JSON body with client_id, client_secret and access_token at webflow.com/oauth/revoke_authorization, not the standard token form, so this profile declares no revoke_url (LT: non-standard revoke).",
+    "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List sites",
+      "method": "GET",
+      "path": "/sites"
+    }
+  ]
+}

@@ -46,6 +46,7 @@
     "path": "/limits"
   },
   "notes": [
+    "Rate limits: Salesforce reports the org's daily usage in Sforce-Limit-Info as api-usage=used/limit in one value, which Kirak cannot read yet (Salesforce REST docs, checked 2026-10-26).",
     "The API lives on the instance URL the token response returns, so the calls go to that host only.",
     "The account id is the identity URL from the token response.",
     "Not verified against the vendor docs in this session: check the facts before release."

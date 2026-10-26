@@ -48,11 +48,18 @@
   "limits": {
     "max_connections": 25
   },
+  "rate_limit": {
+    "status": [429],
+    "retry_after": "Retry-After",
+    "remaining": "X-MinLimit-Remaining",
+    "scope": "connection"
+  },
   "verify": {
     "method": "GET",
     "path": "/Organisation"
   },
   "notes": [
+    "Rate limits: X-MinLimit-Remaining (calls left this minute for the organisation, of 60) is read. Xero also sends X-DayLimit-Remaining (of 5000) and X-AppMinLimit-Remaining (app-wide), but no limit or reset header (Xero limits FAQ, checked 2026-10-26).",
     "Every API call must send the xero-tenant-id header with the organisation's id: the connection saves it as tenant_id from /connections, and api.default_headers sends it on every call (without it Xero answers 403 AuthenticationUnsuccessful; checked live on 2026-10-20).",
     "Apps created since Xero's granular scopes are refused accounting.transactions.read (invalid_scope); the defaults use accounting.settings.read and accounting.contacts.read (checked live on 2026-10-20).",
     "The account is the first organisation the user authorised.",

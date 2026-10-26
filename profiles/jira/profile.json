@@ -48,11 +48,19 @@
       "scope_missing": ["Unauthorized; scope does not match"]
     }
   },
+  "rate_limit": {
+    "status": [429],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "scope": "connection"
+  },
   "verify": {
     "method": "GET",
     "path": "/rest/api/3/serverInfo"
   },
   "notes": [
+    "Rate limits: X-RateLimit-Remaining and X-RateLimit-Limit are read; X-RateLimit-Reset is an ISO 8601 time sent only with a 429, which Kirak does not read (Atlassian rate-limiting docs, checked 2026-10-26).",
     "The site is the first accessible resource the user granted; with several sites, the first is used.",
     "Each refresh returns a new refresh token that replaces the old one.",
     "The verify request is serverInfo, which the default read:jira-work covers (checked live on 2026-10-19); /rest/api/3/myself needs read:jira-user.",

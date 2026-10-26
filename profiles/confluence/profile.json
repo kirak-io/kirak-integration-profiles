@@ -48,11 +48,19 @@
       "scope_missing": ["Unauthorized; scope does not match"]
     }
   },
+  "rate_limit": {
+    "status": [429],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "scope": "connection"
+  },
   "verify": {
     "method": "GET",
     "path": "/wiki/rest/api/user/current"
   },
   "notes": [
+    "Rate limits: X-RateLimit-Remaining and X-RateLimit-Limit are read, as for Jira; X-RateLimit-Reset is an ISO 8601 time sent only with a 429 (Atlassian rate-limiting docs, checked 2026-10-26).",
     "The site is the first accessible resource the user granted; with several sites, the first is used.",
     "Each refresh returns a new refresh token that replaces the old one.",
     "The verify request /wiki/rest/api/user/current may need a user scope the defaults do not ask for, as Jira's /myself does (LT-270); not checked live. If the check reports INTEGRATION_SCOPE_MISSING on a fresh connection, use an endpoint read:confluence-content.all covers.",

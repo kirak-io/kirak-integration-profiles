@@ -32,13 +32,17 @@
   },
   "rate_limit": {
     "status": [429],
-    "retry_after": "Retry-After"
+    "retry_after": "Retry-After",
+    "remaining": "X-HubSpot-RateLimit-Remaining",
+    "limit": "X-HubSpot-RateLimit-Max",
+    "scope": "connection"
   },
   "verify": {
     "method": "GET",
     "path": "/crm/v3/objects/contacts"
   },
   "notes": [
+    "Rate limits: X-HubSpot-RateLimit-Remaining and X-HubSpot-RateLimit-Max are read for the current window (X-HubSpot-RateLimit-Interval-Milliseconds long, no reset header); the search endpoints send none, and OAuth calls have no daily headers (HubSpot docs, checked 2026-10-26).",
     "Access tokens last 30 minutes; the refresh token does not expire unless the user removes the app.",
     "Each refresh may return a new refresh token; store the latest one.",
     "The account is not read at connect, so the id is empty and multiple_accounts must stay off.",

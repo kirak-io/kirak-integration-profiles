@@ -47,6 +47,7 @@
     "path": "/shop.json"
   },
   "notes": [
+    "Rate limits: Shopify reports usage in X-Shopify-Shop-Api-Call-Limit as used/limit in one value (for example 32/40), which Kirak cannot read yet; 429 with Retry-After is handled (Shopify REST docs, checked 2026-10-26).",
     "The shop is given at connect time: connect.shop. The API host is the shop's own myshopify.com host.",
     "The access token is non-expiring here. New public apps must request expiring offline tokens (expiring=1 on the token request), which this profile cannot add yet.",
     "Not verified against the vendor docs in this session: check the facts before release."

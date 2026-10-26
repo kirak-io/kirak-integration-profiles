@@ -60,7 +60,8 @@
   },
   "notes": [
     "Access tokens last one hour; every refresh returns a new refresh token, which replaces the old one. Refresh tokens expire after 90 days.",
-    "Scopes are chosen in the Zoom app's settings, not sent on the authorize URL.",
+    "Scopes are chosen on the Zoom app's Scopes page, not sent on the authorize URL. An app with no scopes fails at sign-in with 'Invalid scope'; the verify request (/users/me) needs user:read:user (checked live 2026-10-26).",
+    "Zoom refuses http://localhost redirect URLs: the callback must be https (checked live 2026-10-26).",
     "Webhooks: the event name is the body's event field, not a header, so handlers cannot be routed by event yet (LT: webhook event from the body). Zoom's endpoint.url_validation check needs an answer with an HMAC of plainToken, which the handshake setting cannot give (LT: computed handshake answer).",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],

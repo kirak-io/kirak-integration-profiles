@@ -1,0 +1,13 @@
+{
+  "description": "Read and update leads, contacts and deals in a user's Zoho CRM.",
+  "category": "crm",
+  "tags": [
+    "leads",
+    "zoho"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

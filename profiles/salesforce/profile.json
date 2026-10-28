@@ -8,9 +8,11 @@
     "type": "oauth2",
     "authorize_url": "https://{settings.login_host}/services/oauth2/authorize",
     "token_url": "https://{settings.login_host}/services/oauth2/token",
+    "revoke_url": "https://{settings.login_host}/services/oauth2/revoke",
     "token_auth": "body",
     "token_format": "form",
-    "pkce": true
+    "pkce": true,
+    "refresh_rotates": true
   },
   "settings": {
     "login_host": {
@@ -49,6 +51,7 @@
     "Rate limits: Salesforce reports the org's daily usage in Sforce-Limit-Info as api-usage=used/limit in one value, which Kirak cannot read yet (Salesforce REST docs, checked 2026-10-26).",
     "The API lives on the instance URL the token response returns, so the calls go to that host only.",
     "The account id is the identity URL from the token response.",
+    "External Client Apps (which replace connected apps) require PKCE and refresh token rotation; both are on here. Disconnect revokes the refresh token at /services/oauth2/revoke, which also ends its access tokens.",
     "Not verified against the vendor docs in this session: check the facts before release."
   ]
 }

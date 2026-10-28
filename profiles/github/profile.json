@@ -8,6 +8,8 @@
     "type": "oauth2",
     "authorize_url": "https://github.com/login/oauth/authorize",
     "token_url": "https://github.com/login/oauth/access_token",
+    "revoke_url": "https://api.github.com/applications/{client_id}/grant",
+    "revoke": {"method": "DELETE", "client_auth": "basic", "format": "json", "token_param": "access_token", "token": "access"},
     "pkce": true,
     "token_auth": "body",
     "scope_separator": " "
@@ -39,6 +41,7 @@
   },
   "verify": {"method": "GET", "path": "/user"},
   "notes": [
+    "Disconnect revokes the whole grant: DELETE /applications/{client_id}/grant with HTTP Basic (client id and secret) and the access token in a JSON body (auth.revoke).",
     "The authorize and token requests take the scopes space separated; the token response lists them comma separated.",
     "OAuth app tokens do not expire unless the app asks for offline_access, which also returns a refresh token.",
     "A refresh invalidates the old access token and refresh token: store the new pair at once.",

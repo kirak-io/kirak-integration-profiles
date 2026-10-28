@@ -1,0 +1,13 @@
+{
+  "description": "Send documents for signature and track envelopes in a user's Docusign account.",
+  "category": "files",
+  "tags": [
+    "e-signature",
+    "envelopes"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

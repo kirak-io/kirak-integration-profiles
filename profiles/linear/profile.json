@@ -26,10 +26,27 @@
       "admin": "Admin-level endpoints; ask only when needed"
     }
   },
+  "account": {
+    "from": "request",
+    "url": "https://api.linear.app/graphql",
+    "method": "POST",
+    "body": {
+      "query": "{ viewer { id email } }"
+    },
+    "id": "data.viewer.id",
+    "label": "data.viewer.email"
+  },
   "api": {
     "base_url": "https://api.linear.app",
     "default_headers": {
       "Content-Type": "application/json"
+    },
+    "errors": {
+      "errors_path": "errors",
+      "code_path": "errors.0.extensions.code",
+      "token_invalid": [
+        "AUTHENTICATION_ERROR"
+      ]
     }
   },
   "rate_limit": {
@@ -40,6 +57,13 @@
     "remaining": "X-RateLimit-Requests-Remaining",
     "limit": "X-RateLimit-Requests-Limit",
     "reset_epoch": "X-RateLimit-Requests-Reset"
+  },
+  "verify": {
+    "method": "POST",
+    "path": "/graphql",
+    "body": {
+      "query": "{ viewer { id } }"
+    }
   },
   "webhooks": {
     "secret": "webhook_secret",
@@ -65,7 +89,7 @@
   },
   "notes": [
     "The whole API is GraphQL: every call is a POST to /graphql with a JSON body such as {\"query\": \"{ viewer { id email } }\"}.",
-    "There is no account lookup or verify request: both would need a POST body, which a profile cannot give yet (LT: verify and account requests with a body). The connection's account id stays empty, so multiple_accounts must stay off.",
+    "The account lookup and the connection check are GraphQL queries (a POST with a JSON body). GraphQL reports errors in a 200 answer's errors list, which api.errors.errors_path reads.",
     "Access tokens last about 24 hours; each refresh returns a new refresh token (rotation), and a lost one can be replayed within 30 minutes.",
     "Linear answers a rate-limited GraphQL call with HTTP 400 and the RATELIMITED error code, or 429.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."

@@ -1,0 +1,71 @@
+{
+  "profile_version": 1,
+  "name": "reddit",
+  "title": "Reddit",
+  "website": "https://www.reddit.com",
+  "docs_url": "https://github.com/reddit-archive/reddit/wiki/OAuth2",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.reddit.com/api/v1/authorize",
+    "token_url": "https://www.reddit.com/api/v1/access_token",
+    "revoke_url": "https://www.reddit.com/api/v1/revoke_token",
+    "authorize_params": {
+      "duration": "permanent"
+    },
+    "token_auth": "basic",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "identity",
+      "read"
+    ],
+    "known": {
+      "identity": "Read the user's name and account",
+      "read": "Read posts and comments",
+      "submit": "Submit links and comments",
+      "history": "Read the user's history"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://oauth.reddit.com/api/v1/me",
+    "id": "id",
+    "label": "name"
+  },
+  "api": {
+    "base_url": "https://oauth.reddit.com"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "after",
+    "next": "data.after",
+    "size_param": "limit",
+    "max_size": 100,
+    "items_path": "data.children"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "x-ratelimit-remaining",
+    "reset": "x-ratelimit-reset"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/api/v1/me"
+  },
+  "notes": [
+    "duration=permanent asks for a refresh token; access tokens last about a day.",
+    "Reddit wants a unique, descriptive User-Agent on every request, the token request included. Kirak sends the app's own on every outbound call (title/version (+base_url) Kirak/x), so the profile sets none; Reddit asks for '<platform>:<app id>:<version> (by /u/<user>)' but accepts a unique descriptive one.",
+    "x-ratelimit-remaining is a decimal such as 598.0.",
+    "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The user's subscribed subreddits",
+      "method": "GET",
+      "path": "/subreddits/mine/subscriber"
+    }
+  ]
+}

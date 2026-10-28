@@ -59,10 +59,24 @@
     "method": "GET",
     "path": "/user"
   },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "kind": "token",
+      "header": "X-Gitlab-Token"
+    },
+    "event": {
+      "header": "X-Gitlab-Event",
+      "action_path": "object_attributes.action"
+    },
+    "delivery_id": {
+      "header": "X-Gitlab-Event-UUID"
+    }
+  },
   "notes": [
     "Access tokens last two hours; each refresh returns a new refresh token and invalidates the old pair.",
     "settings.host points the instance at a self-managed GitLab. On the Kirak Free plan only gitlab.com can be reached.",
-    "GitLab webhooks send a plain shared token in X-Gitlab-Token instead of an HMAC signature, which the webhook settings cannot check yet (LT: plain token webhooks), so this profile declares no webhooks.",
+    "GitLab webhooks carry the secret token itself in X-Gitlab-Token rather than a signature (webhooks.signature.kind token): weaker than an HMAC, since anyone who sees one delivery's headers can forge others. Keep the secret long and random; kirak validate warns about it.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [

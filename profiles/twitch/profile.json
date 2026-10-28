@@ -1,0 +1,67 @@
+{
+  "profile_version": 1,
+  "name": "twitch",
+  "title": "Twitch",
+  "website": "https://www.twitch.tv",
+  "docs_url": "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://id.twitch.tv/oauth2/authorize",
+    "token_url": "https://id.twitch.tv/oauth2/token",
+    "token_auth": "body",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "user:read:email"
+    ],
+    "known": {
+      "user:read:email": "Read the user's email",
+      "channel:read:subscriptions": "Read channel subscribers"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.twitch.tv/helix/users",
+    "id": "data.0.id",
+    "label": "data.0.login"
+  },
+  "api": {
+    "base_url": "https://api.twitch.tv/helix",
+    "default_headers": {
+      "Client-Id": "{client_id}"
+    }
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "after",
+    "next": "pagination.cursor",
+    "size_param": "first",
+    "max_size": 100,
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "Ratelimit-Remaining",
+    "limit": "Ratelimit-Limit",
+    "reset_epoch": "Ratelimit-Reset"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users"
+  },
+  "notes": [
+    "Every Helix call needs Client-Id as well as the Bearer token: the profile sends the instance's client_id ({client_id}).",
+    "Twitch asks apps to validate tokens hourly at https://id.twitch.tv/oauth2/validate.",
+    "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The signed-in user",
+      "method": "GET",
+      "path": "/users"
+    }
+  ]
+}

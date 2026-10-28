@@ -8,6 +8,8 @@
     "type": "oauth2",
     "authorize_url": "https://www.dropbox.com/oauth2/authorize",
     "token_url": "https://api.dropbox.com/oauth2/token",
+    "revoke_url": "https://api.dropboxapi.com/2/auth/token/revoke",
+    "revoke": {"credential": "bearer", "client_auth": "none", "format": "none", "token": "access"},
     "token_auth": "body",
     "token_format": "form",
     "authorize_params": {"token_access_type": "offline"},
@@ -42,6 +44,7 @@
     "path": "/users/get_current_account"
   },
   "notes": [
+    "Disconnect revokes the access token with POST /2/auth/token/revoke, the token itself as the bearer credential and no body (auth.revoke).",
     "Offline access is requested with token_access_type=offline, which returns a refresh token.",
     "Dropbox API calls are RPC-style: most take a POST with a JSON body. File contents (upload, download) live on content.dropboxapi.com: call them with the full URL, for example client.post(\"https://content.dropboxapi.com/2/files/upload\", ...) (checked live on 2026-10-19).",
     "The account label is the email from a POST to /users/get_current_account (no body); not checked live.",

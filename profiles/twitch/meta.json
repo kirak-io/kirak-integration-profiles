@@ -1,0 +1,13 @@
+{
+  "description": "Read a Twitch user's profile, channel and streams.",
+  "category": "content",
+  "tags": [
+    "streaming",
+    "video"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

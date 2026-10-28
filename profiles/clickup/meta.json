@@ -1,0 +1,13 @@
+{
+  "description": "Read and update tasks in the ClickUp Workspaces a user authorizes.",
+  "category": "project-management",
+  "tags": [
+    "tasks",
+    "workspaces"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

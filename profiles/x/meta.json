@@ -1,0 +1,13 @@
+{
+  "description": "Read and publish posts as the signed-in X (Twitter) user.",
+  "category": "social",
+  "tags": [
+    "twitter",
+    "posts"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

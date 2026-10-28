@@ -1,0 +1,13 @@
+{
+  "description": "Read and post on Reddit as the signed-in user.",
+  "category": "social",
+  "tags": [
+    "posts",
+    "communities"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

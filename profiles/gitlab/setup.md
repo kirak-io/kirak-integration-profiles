@@ -8,3 +8,4 @@ provider_docs: https://docs.gitlab.com/api/oauth2/
 4. Copy the client ID and the client secret.
 5. Put the client ID in kirak.json as `{{kirak_json.client_id}}`, and the client secret in the environment as `{{env.client_secret}}`. Never put the secret in kirak.json.
 6. For a self-managed GitLab, set `{{kirak_json.settings.host}}` to its host name.
+7. For webhooks, set a long random **Secret token** on each GitLab webhook and put the same value in `{{env.webhook_secret}}`.

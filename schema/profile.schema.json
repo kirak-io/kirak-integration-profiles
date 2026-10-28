@@ -17,12 +17,28 @@
       "description": "How the app authenticates: the type, the endpoints, and where the token sits in the response.",
       "additionalProperties": false,
       "required": ["type"],
+      "dependencies": {"revoke": ["revoke_url"]},
       "properties": {
         "type": {"enum": ["oauth2", "api_key"], "description": "oauth2 for a user's own account; api_key for one app key or one key per user."},
         "authorize_url": {"$ref": "#/definitions/endpoint", "description": "The authorize endpoint. May hold {settings.x}, {connect.x} or {connection.x}."},
         "token_url": {"$ref": "#/definitions/endpoint", "description": "The token endpoint. May hold placeholders."},
         "refresh_url": {"$ref": "#/definitions/endpoint", "description": "The refresh endpoint. Defaults to token_url."},
-        "revoke_url": {"$ref": "#/definitions/endpoint", "description": "The revoke endpoint, when the service has one."},
+        "revoke_url": {"$ref": "#/definitions/endpoint", "description": "The revoke endpoint, when the service has one. Alone, it means the RFC 7009 request: POST a form with token and token_type_hint, the client authenticated as token_auth says. May hold {client_id} in its path (GitHub)."},
+        "revoke": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "How a service that does not follow RFC 7009 revokes a token at disconnect. Every field is optional; the defaults are the RFC 7009 request. The token is never put in the URL.",
+          "properties": {
+            "method": {"enum": ["POST", "DELETE"], "description": "HTTP method. Default POST."},
+            "client_auth": {"enum": ["basic", "body", "none"], "description": "How the client id and secret go: HTTP Basic, in the body, or not at all. Default: as token_auth."},
+            "credential": {"enum": ["bearer"], "description": "bearer: the token itself authorizes the call, in Authorization: Bearer (Dropbox, Slack). Then the body does not carry it."},
+            "format": {"enum": ["form", "json", "none"], "description": "How the body is sent: form (default), json, or no body (with credential bearer)."},
+            "token_param": {"type": "string", "minLength": 1, "description": "The body field that holds the token. Default token."},
+            "token": {"enum": ["access", "refresh"], "description": "Which token to revoke. Default: the refresh token when the connection has one, else the access token."}
+          },
+          "if": {"required": ["format"], "properties": {"format": {"const": "none"}}},
+          "then": {"required": ["credential"]}
+        },
         "authorize_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra query parameters on the authorize URL, such as access_type or prompt."},
         "pkce": {"type": "boolean", "description": "Use S256 PKCE. Set it when the service documents it; without a value the default is true."},
         "token_auth": {"enum": ["basic", "body"], "description": "How the client id and secret go to the token endpoint. Default basic."},
@@ -45,13 +61,16 @@
         "key": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["in", "name"],
+          "required": ["in"],
           "description": "Where the credential goes: the key (api_key), or the access token (oauth2; default Authorization with the prefix 'Bearer ', Shopify: X-Shopify-Access-Token with no prefix).",
           "properties": {
-            "in": {"enum": ["header", "query"], "description": "Where the key goes: a header or the query string."},
-            "name": {"type": "string", "minLength": 1, "description": "The header or query parameter name that carries the key."},
-            "prefix": {"type": "string", "description": "Text put in front of the key, such as Bearer with a trailing space."}
-          }
+            "in": {"enum": ["header", "query", "basic"], "description": "Where the key goes: a header, the query string, or HTTP Basic with the key as the user name (BambooHR, Freshdesk)."},
+            "name": {"type": "string", "minLength": 1, "description": "The header or query parameter name that carries the key. Required for header and query."},
+            "prefix": {"type": "string", "description": "Text put in front of the key, such as Bearer with a trailing space (header only)."},
+            "password": {"type": "string", "description": "basic only: the fixed password sent with the key, such as X. Default empty."}
+          },
+          "if": {"properties": {"in": {"enum": ["header", "query"]}}},
+          "then": {"required": ["name"]}
         }
       }
     },
@@ -104,8 +123,11 @@
           "path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path in the source to read the value from."},
           "key": {"type": "string", "description": "Name of the query parameter or field to read the value from."},
           "url": {"$ref": "#/definitions/endpoint"},
+          "method": {"enum": ["GET", "POST"], "description": "For from request: the HTTP method. Default GET."},
+          "body": {"type": "object", "description": "For from request: a JSON body sent with POST, such as a GraphQL query. Fixed text: no placeholders are filled in it."},
           "pattern": {"type": "string", "description": "A regular expression the value must match in full."}
-        }
+        },
+        "dependencies": {"body": {"required": ["method"], "properties": {"method": {"const": "POST", "description": "A body is sent with POST only."}}}}
       }
     },
     "account": {
@@ -115,10 +137,12 @@
       "description": "How to learn who connected: the account id and a label to show.",
       "properties": {
         "from": {"enum": ["id_token", "token", "connection", "request"], "description": "Where the account id comes from: the id token, the token response, the connection, or a request."},
-        "url": {"$ref": "#/definitions/endpoint", "description": "For from request: the endpoint to read the account from."},
+        "url": {"$ref": "#/definitions/endpoint", "description": "For from request: the endpoint to read the account from."}, "method": {"enum": ["GET", "POST"], "description": "For from request: the HTTP method, POST for a service whose endpoints take POST only (Dropbox). Default GET."},
         "id": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path to the account id in that source."},
-        "label": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path to a label for the account, such as an email or a name, shown to users."}
-      }
+        "label": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path to a label for the account, such as an email or a name, shown to users."},
+        "body": {"type": "object", "description": "For from request: a JSON body sent with POST, such as a GraphQL query ({\"query\": \"{ viewer { id email } }\"}). Fixed text: no placeholders are filled in it."}
+      },
+      "dependencies": {"body": {"required": ["method"], "properties": {"method": {"const": "POST", "description": "A body is sent with POST only."}}}}
     },
     "api": {
       "type": "object",
@@ -136,6 +160,7 @@
           "properties": {
             "code_path": {"type": "string", "minLength": 1, "description": "Where the service's error name is in the body, as a dotted path. Default: error."},
             "success_path": {"type": "string", "minLength": 1, "description": "For a service that answers 200 for errors: a body field that is true on success, as a dotted path. Anything else is a failure."},
+            "errors_path": {"type": "string", "minLength": 1, "description": "For a service that answers 200 with a list of errors (GraphQL: errors): a body field that is a non-empty list on failure, as a dotted path."},
             "token_invalid": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Error names that mean the token is no longer good: the call refreshes once, then the user must connect again."},
             "scope_missing": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Error names that mean the grant lacks a scope: no refresh; the connection check reports it."}
           }
@@ -168,7 +193,7 @@
         "retry_after": {"type": "string", "description": "Response header that says how long to wait before retrying."},
         "remaining": {"type": "string", "description": "Response header with the calls left in the window."},
         "limit": {"type": "string", "description": "Response header with the call limit of the window."},
-        "reset": {"type": "string", "description": "Response header with when the window resets, in seconds or as a date."},
+        "reset": {"type": "string", "description": "Response header with when the window resets: seconds, a duration (6m0s, 120ms), an HTTP date or an ISO 8601 time."},
         "reset_epoch": {"type": "string", "description": "Response header with the reset time as a Unix epoch."},
         "scope": {"enum": ["connection", "integration"], "description": "Whether the limit applies per connection or per integration."}
       }
@@ -180,8 +205,10 @@
       "description": "One cheap request that proves the connection or key works.",
       "properties": {
         "method": {"enum": ["GET", "POST"], "description": "HTTP method of the verify request."},
-        "path": {"type": "string", "pattern": "^/", "description": "Path of the verify request, relative to the API base URL."}
-      }
+        "path": {"type": "string", "pattern": "^/", "description": "Path of the verify request, relative to the API base URL."},
+        "body": {"type": "object", "description": "A JSON body sent with POST, such as a GraphQL query. Fixed text: no placeholders are filled in it."}
+      },
+      "dependencies": {"body": {"properties": {"method": {"const": "POST", "description": "A body is sent with POST only."}}}}
     },
     "limits": {
       "type": "object",
@@ -202,20 +229,33 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["header"],
-          "description": "The signature: a header, HMAC-SHA256 of a signed string, hex or base64, with an optional prefix.",
+          "description": "The signature: a header, HMAC-SHA256 of a signed string, hex or base64, with an optional prefix. Or, with kind token, a header that carries the shared secret itself.",
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "token"}}},
+          "then": {"not": {"anyOf": [{"required": ["parts"]}, {"required": ["timestamp"]}, {"required": ["signed"]}, {"required": ["encoding"]}, {"required": ["algorithm"]}]}},
           "properties": {
+            "kind": {"enum": ["hmac", "token"], "description": "hmac (default): an HMAC of the signed string. token: the header holds the shared secret itself (GitLab's X-Gitlab-Token), compared in constant time; weaker, since the value does not depend on the body, so kirak validate warns. A token scheme takes only header and prefix."},
             "header": {"type": "string", "minLength": 1, "description": "The header that carries the signature."},
             "algorithm": {"enum": ["hmac-sha256"], "description": "The only algorithm for now. Default hmac-sha256."},
             "encoding": {"enum": ["hex", "base64"], "description": "How the digest is written. Default hex."},
             "prefix": {"type": "string", "description": "Text before the digest in the header, such as sha256=."},
             "signed": {"type": "string", "description": "The string that is signed: {body}, {timestamp}, {method} and {url}. Default {body}."},
+            "parts": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["signature"],
+              "description": "For a signature header made of comma-separated key=value parts (Stripe and Calendly: t=1700000000,v1=<hex>): the key of the digest, and of the timestamp when the header carries it. Every part with the signature key is tried, so a header listing two (a secret being rotated) passes when either matches.",
+              "properties": {
+                "signature": {"type": "string", "minLength": 1, "description": "The key of the digest part, such as v1."},
+                "timestamp": {"type": "string", "minLength": 1, "description": "The key of the timestamp part, such as t. Then timestamp needs no header."}
+              }
+            },
             "timestamp": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["header", "tolerance"],
-              "description": "A timestamp header, with the window (in seconds) a delivery may be out by.",
+              "required": ["tolerance"],
+              "description": "The timestamp, with the window (in seconds) a delivery may be out by: in its own header, or in the signature header (parts.timestamp).",
               "properties": {
-                "header": {"type": "string", "minLength": 1, "description": "The header that carries the timestamp."},
+                "header": {"type": "string", "minLength": 1, "description": "The header that carries the timestamp. Needed unless parts.timestamp names it."},
                 "tolerance": {"type": "integer", "minimum": 1, "maximum": 3600, "description": "The allowed difference, in seconds."},
                 "unit": {"enum": ["s", "ms"], "description": "Seconds or milliseconds. Default s."}
               }
@@ -237,19 +277,23 @@
         "event": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["header"],
-          "description": "The event's name: a header, and optionally a field of the body for the action (issues.opened).",
+          "oneOf": [{"required": ["header"]}, {"required": ["path"]}],
+          "description": "The event's name: a header, or a field of the body (Zoom's event, Stripe's type), and optionally a field of the body for the action (issues.opened). Exactly one of header and path.",
           "properties": {
             "header": {"type": "string", "minLength": 1, "description": "The header that names the event."},
+            "path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path in the body to the event's name, for a service that sends no event header."},
             "action_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path in the body to the action, appended to the event name."}
           }
         },
         "delivery_id": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["header"],
-          "description": "The header that holds the delivery's id, used to drop duplicates.",
-          "properties": {"header": {"type": "string", "minLength": 1, "description": "The header with the delivery id."}}
+          "oneOf": [{"required": ["header"]}, {"required": ["path"]}],
+          "description": "Where the delivery's id is, used to drop duplicates: a header, or a field of the body. Exactly one of the two. Without it, the body's hash is the id.",
+          "properties": {
+            "header": {"type": "string", "minLength": 1, "description": "The header with the delivery id."},
+            "path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path in the body to the delivery id (Typeform's event_id)."}
+          }
         },
         "account_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Dotted path in the body to the account id the event belongs to."}
       }

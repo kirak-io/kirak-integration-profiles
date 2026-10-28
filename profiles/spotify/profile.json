@@ -1,0 +1,64 @@
+{
+  "profile_version": 1,
+  "name": "spotify",
+  "title": "Spotify",
+  "website": "https://www.spotify.com",
+  "docs_url": "https://developer.spotify.com/documentation/web-api/tutorials/code-flow",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://accounts.spotify.com/authorize",
+    "token_url": "https://accounts.spotify.com/api/token",
+    "token_auth": "basic",
+    "pkce": true
+  },
+  "scopes": {
+    "default": [
+      "user-read-email",
+      "user-read-private"
+    ],
+    "known": {
+      "user-read-email": "Read the user's email",
+      "user-read-private": "Read the user's subscription and country",
+      "playlist-read-private": "Read private playlists",
+      "user-library-read": "Read saved tracks"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.spotify.com/v1/me",
+    "id": "id",
+    "label": "email"
+  },
+  "api": {
+    "base_url": "https://api.spotify.com/v1"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "next",
+    "size_param": "limit",
+    "max_size": 50,
+    "items_path": "items"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/me"
+  },
+  "notes": [
+    "Access tokens last one hour. A refresh sometimes returns a new refresh token and sometimes not; Kirak keeps the stored one when none comes back.",
+    "An app in development mode works only for users added to its allowlist in the Spotify dashboard.",
+    "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The user's playlists",
+      "method": "GET",
+      "path": "/me/playlists"
+    }
+  ]
+}

@@ -40,9 +40,29 @@
     "method": "GET",
     "path": "/users/me"
   },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "Calendly-Webhook-Signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex",
+      "parts": {
+        "signature": "v1",
+        "timestamp": "t"
+      },
+      "signed": "{timestamp}.{body}",
+      "timestamp": {
+        "tolerance": 180,
+        "unit": "s"
+      }
+    },
+    "event": {
+      "path": "event"
+    }
+  },
   "notes": [
     "Refresh tokens are single use: each refresh returns a new one and revokes the old.",
-    "Calendly signs webhooks in one header, Calendly-Webhook-Signature: t=<time>,v1=<hex HMAC of '<time>.<body>'>. The webhook settings cannot read the time and the signature out of one header yet (LT: combined t=,v1= signature header), so this profile declares no webhooks.",
+    "Webhooks are signed in one header, Calendly-Webhook-Signature: t=<time>,v1=<hex HMAC of '<time>.<body>'> (signature.parts). Each webhook subscription has its own signing key: put the key of the subscription the app created in webhook_secret.",
     "Most list endpoints need a user or organization URI (from /users/me) as a query parameter.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],

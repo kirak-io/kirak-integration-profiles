@@ -68,11 +68,17 @@
       "encoding": "base64",
       "prefix": "sha256=",
       "signed": "{body}"
+    },
+    "event": {
+      "path": "event_type"
+    },
+    "delivery_id": {
+      "path": "event_id"
     }
   },
   "notes": [
     "Access tokens last a week. A refresh token comes only with the offline scope, and each refresh returns a new one.",
-    "Webhooks carry their type in the body (event_type) and their id in the body (event_id), not in headers, so they cannot be routed by event yet (LT: webhook event from the body); duplicates are caught by the body hash.",
+    "Webhooks name their type and id in the body (event_type, event_id), which the profile reads.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [

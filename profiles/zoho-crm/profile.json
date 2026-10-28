@@ -1,0 +1,91 @@
+{
+  "profile_version": 1,
+  "name": "zoho-crm",
+  "title": "Zoho CRM",
+  "website": "https://www.zoho.com/crm/",
+  "docs_url": "https://www.zoho.com/crm/developer/docs/api/v8/oauth-overview.html",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.accounts_host}/oauth/v2/auth",
+    "token_url": "https://{settings.accounts_host}/oauth/v2/token",
+    "authorize_params": {
+      "access_type": "offline",
+      "prompt": "consent"
+    },
+    "token_auth": "body",
+    "pkce": false,
+    "scope_separator": ",",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Zoho-oauthtoken "
+    }
+  },
+  "settings": {
+    "accounts_host": {
+      "description": "The Zoho accounts host of the data center: accounts.zoho.com (US), accounts.zoho.eu, accounts.zoho.in, accounts.zoho.com.au, ...",
+      "default": "accounts.zoho.com",
+      "pattern": "^accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "ZohoCRM.users.READ",
+      "ZohoCRM.modules.ALL"
+    ],
+    "known": {
+      "ZohoCRM.users.READ": "Read users",
+      "ZohoCRM.modules.ALL": "Read and write records in every module",
+      "ZohoCRM.modules.READ": "Read records in every module",
+      "ZohoCRM.org.READ": "Read the organization"
+    }
+  },
+  "connection": {
+    "api_domain": {
+      "from": "token",
+      "path": "api_domain",
+      "pattern": "^https://www\\.zohoapis\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "{connection.api_domain}/crm/v8/users?type=CurrentUser",
+    "id": "users.0.id",
+    "label": "users.0.email"
+  },
+  "api": {
+    "base_url": "{connection.api_domain}/crm/v8"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "page_token",
+    "next": "info.next_page_token",
+    "size_param": "per_page",
+    "max_size": 200,
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users?type=CurrentUser"
+  },
+  "notes": [
+    "Access tokens go in 'Authorization: Zoho-oauthtoken <token>', not Bearer.",
+    "Each Zoho data center has its own accounts host, set with settings.accounts_host; the API host comes from the token response (api_domain).",
+    "Zoho names the user's data center on the callback (accounts-server), so one instance could serve every region if the token request went there. A token URL cannot use a callback value yet (LT: token URL from a callback value), so an instance serves one data center.",
+    "Access tokens last one hour; the refresh token does not rotate and lasts until revoked.",
+    "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List leads",
+      "method": "GET",
+      "path": "/Leads?fields=Last_Name,Email"
+    }
+  ]
+}

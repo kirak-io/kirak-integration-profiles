@@ -65,7 +65,7 @@
   "notes": [
     "Each company has its own host, given at connect time: connect.company.",
     "The token endpoint takes a JSON body with the client id and secret.",
-    "BambooHR's API keys are sent as HTTP Basic (the key as user name, any password), which an api_key profile cannot express yet (LT: HTTP Basic API keys); this profile uses BambooHR's OAuth instead.",
+    "This profile uses BambooHR's OAuth. To use an API key instead, declare an api_key instance with base_url https://<company>.bamboohr.com/api/v1 and auth {\"in\": \"basic\", \"password\": \"x\"} in kirak.json: BambooHR takes the key as the HTTP Basic user name.",
     "The API scope names are not listed in the public docs; the defaults ask for identity and offline_access only. Check the scopes the app is granted in the Developer Portal.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],

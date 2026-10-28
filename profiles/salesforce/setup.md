@@ -2,7 +2,8 @@
 provider_docs: https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_web_server_flow.htm
 ---
 
-1. In Salesforce **Setup**, open **App Manager** and create a new connected app (or external client app).
+1. In Salesforce **Setup**, open **App Manager** and create a new **External Client App** (Salesforce's
+   replacement for connected apps). It requires PKCE and refresh token rotation, which Kirak uses.
 2. Turn on OAuth settings and set the callback URL to `{{redirect_uri}}`.
 3. Add the OAuth scopes your app needs. At least: {{scopes}}
 4. Save, wait for the app to become active, and copy the **Consumer Key** (the client ID) and the **Consumer Secret** (the client secret).

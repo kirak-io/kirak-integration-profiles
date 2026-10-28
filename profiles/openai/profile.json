@@ -24,7 +24,8 @@
     ],
     "retry_after": "Retry-After",
     "remaining": "x-ratelimit-remaining-requests",
-    "limit": "x-ratelimit-limit-requests"
+    "limit": "x-ratelimit-limit-requests",
+    "reset": "x-ratelimit-reset-requests"
   },
   "verify": {
     "method": "GET",
@@ -32,7 +33,7 @@
   },
   "notes": [
     "For bring-your-own-key apps: set key_owner to user so each user saves their own key. For the app's own model calls, the ai module is the better fit.",
-    "x-ratelimit-reset-requests is a duration such as 6m0s, which Kirak does not read; 429 with Retry-After is handled.",
+    "Rate limits: the request headers are read; x-ratelimit-reset-requests is a duration such as 6m0s. The token headers (x-ratelimit-*-tokens) are not read.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [

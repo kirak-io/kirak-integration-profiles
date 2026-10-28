@@ -1,0 +1,13 @@
+{
+  "description": "Read a Spotify user's profile, playlists and saved music.",
+  "category": "content",
+  "tags": [
+    "music",
+    "playlists"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

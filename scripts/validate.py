@@ -68,11 +68,16 @@ def schema_errors(schema_file: str, data: Any, where: str) -> List[str]:
 
 
 def profile_errors(data: Any, where: str) -> List[str]:
+    """The profile's errors. Kirak's warnings (a token webhook scheme) are printed, not counted."""
     try:
         from kirak.integrations.profile_files import profile_problems
     except ImportError:
         return schema_errors("profile.schema.json", data, where)
-    return [p.message for p in profile_problems(data, where)]
+    problems = profile_problems(data, where)
+    for problem in problems:
+        if problem.severity != "error":
+            print(f"warning: {problem.message}", file=sys.stderr)
+    return [p.message for p in problems if p.severity == "error"]
 
 
 def server_hosts(profile: Dict[str, Any]) -> Set[str]:

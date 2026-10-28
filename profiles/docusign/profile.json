@@ -1,0 +1,83 @@
+{
+  "profile_version": 1,
+  "name": "docusign",
+  "title": "Docusign eSignature",
+  "website": "https://www.docusign.com",
+  "docs_url": "https://developers.docusign.com/platform/auth/authcode/authcode-get-token/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.auth_host}/oauth/auth",
+    "token_url": "https://{settings.auth_host}/oauth/token",
+    "token_auth": "basic",
+    "pkce": true,
+    "refresh_rotates": true
+  },
+  "settings": {
+    "auth_host": {
+      "description": "account-d.docusign.com for the developer (demo) environment, account.docusign.com for production.",
+      "default": "account-d.docusign.com",
+      "pattern": "^account(-d)?\\.docusign\\.com$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "signature"
+    ],
+    "known": {
+      "signature": "Send and manage envelopes",
+      "extended": "Keep the refresh token alive (30 days per use)"
+    }
+  },
+  "connection": {
+    "base_uri": {
+      "from": "request",
+      "url": "https://{settings.auth_host}/oauth/userinfo",
+      "path": "accounts.0.base_uri",
+      "pattern": "^https://[a-z0-9.-]+\\.docusign\\.(net|com)$"
+    },
+    "account_id": {
+      "from": "request",
+      "url": "https://{settings.auth_host}/oauth/userinfo",
+      "path": "accounts.0.account_id",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://{settings.auth_host}/oauth/userinfo",
+    "id": "accounts.0.account_id",
+    "label": "accounts.0.account_name"
+  },
+  "api": {
+    "base_url": "{connection.base_uri}/restapi/v2.1/accounts/{connection.account_id}",
+    "allowed_hosts": [
+      "{settings.auth_host}"
+    ]
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "reset_epoch": "X-RateLimit-Reset"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/settings"
+  },
+  "notes": [
+    "The API host and account are per user: /oauth/userinfo lists the user's accounts, each with its own base_uri. This profile takes the first account (accounts.0); a dotted path cannot pick the one marked is_default yet (LT: pick a list item by a field).",
+    "Access tokens last 8 hours; refresh tokens 30 days, renewed on each use with the extended scope.",
+    "settings.auth_host switches between the developer environment and production.",
+    "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List envelopes",
+      "method": "GET",
+      "path": "/envelopes?from_date=2026-01-01"
+    }
+  ]
+}

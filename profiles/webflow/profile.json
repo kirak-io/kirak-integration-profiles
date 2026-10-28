@@ -8,6 +8,13 @@
     "type": "oauth2",
     "authorize_url": "https://webflow.com/oauth/authorize",
     "token_url": "https://api.webflow.com/oauth/access_token",
+    "revoke_url": "https://webflow.com/oauth/revoke_authorization",
+    "revoke": {
+      "client_auth": "body",
+      "format": "json",
+      "token_param": "access_token",
+      "token": "access"
+    },
     "token_auth": "body",
     "pkce": false
   },
@@ -53,7 +60,7 @@
   },
   "notes": [
     "Access tokens do not expire and there is no refresh token.",
-    "Revoking takes a JSON body with client_id, client_secret and access_token at webflow.com/oauth/revoke_authorization, not the standard token form, so this profile declares no revoke_url (LT: non-standard revoke).",
+    "Disconnect revokes with a JSON body of client_id, client_secret and access_token at webflow.com/oauth/revoke_authorization (auth.revoke).",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [

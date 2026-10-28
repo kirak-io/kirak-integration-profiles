@@ -1,0 +1,49 @@
+{
+  "profile_version": 1,
+  "name": "clickup",
+  "title": "ClickUp",
+  "website": "https://clickup.com",
+  "docs_url": "https://developer.clickup.com/docs/authentication",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.clickup.com/api",
+    "token_url": "https://api.clickup.com/api/v2/oauth/token",
+    "token_auth": "body",
+    "pkce": false,
+    "scope_param": false
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.clickup.com/api/v2/user",
+    "id": "user.id",
+    "label": "user.email"
+  },
+  "api": {
+    "base_url": "https://api.clickup.com/api/v2"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "reset_epoch": "X-RateLimit-Reset"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/user"
+  },
+  "notes": [
+    "There are no scopes: at consent the user picks the Workspaces the app may use.",
+    "Access tokens do not expire (ClickUp says this may change) and there is no refresh token.",
+    "The docs give the token request's client_id, client_secret and code without saying whether they go in the query or the body; this profile sends a form body.",
+    "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List authorized Workspaces",
+      "method": "GET",
+      "path": "/team"
+    }
+  ]
+}

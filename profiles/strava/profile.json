@@ -1,0 +1,75 @@
+{
+  "profile_version": 1,
+  "name": "strava",
+  "title": "Strava",
+  "website": "https://www.strava.com",
+  "docs_url": "https://developers.strava.com/docs/authentication/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.strava.com/oauth/authorize",
+    "token_url": "https://www.strava.com/oauth/token",
+    "revoke_url": "https://www.strava.com/oauth/deauthorize",
+    "revoke": {
+      "client_auth": "none",
+      "format": "form",
+      "token_param": "access_token",
+      "token": "access"
+    },
+    "authorize_params": {
+      "approval_prompt": "auto"
+    },
+    "token_auth": "body",
+    "pkce": false,
+    "scope_separator": ",",
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "read",
+      "activity:read"
+    ],
+    "known": {
+      "read": "Read public profile and segments",
+      "activity:read": "Read the user's activities",
+      "activity:read_all": "Read private activities too",
+      "activity:write": "Create and edit activities"
+    }
+  },
+  "account": {
+    "from": "token",
+    "id": "athlete.id",
+    "label": "athlete.username"
+  },
+  "api": {
+    "base_url": "https://www.strava.com/api/v3"
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "per_page",
+    "max_size": 200
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ]
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/athlete"
+  },
+  "notes": [
+    "Access tokens last six hours. A refresh may return a new refresh token; store the latest.",
+    "The athlete comes with the token response, so no lookup is needed.",
+    "Rate limits are sent as pairs (X-RateLimit-Limit: 200,2000 for 15 minutes and a day), which Kirak does not read.",
+    "Disconnect deauthorizes with POST access_token=<token> to /oauth/deauthorize (auth.revoke).",
+    "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The athlete's activities",
+      "method": "GET",
+      "path": "/athlete/activities"
+    }
+  ]
+}

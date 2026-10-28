@@ -1,0 +1,71 @@
+{
+  "profile_version": 1,
+  "name": "x",
+  "title": "X (Twitter)",
+  "website": "https://x.com",
+  "docs_url": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://x.com/i/oauth2/authorize",
+    "token_url": "https://api.x.com/2/oauth2/token",
+    "revoke_url": "https://api.x.com/2/oauth2/revoke",
+    "token_auth": "basic",
+    "pkce": true,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "tweet.read",
+      "users.read"
+    ],
+    "offline": "offline.access",
+    "known": {
+      "tweet.read": "Read posts",
+      "users.read": "Read users",
+      "tweet.write": "Post and delete posts",
+      "offline.access": "Keep access (returns a refresh token)"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.x.com/2/users/me",
+    "id": "data.id",
+    "label": "data.username"
+  },
+  "api": {
+    "base_url": "https://api.x.com/2"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "pagination_token",
+    "next": "meta.next_token",
+    "size_param": "max_results",
+    "max_size": 100,
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "x-rate-limit-remaining",
+    "limit": "x-rate-limit-limit",
+    "reset_epoch": "x-rate-limit-reset"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "PKCE is required, and a confidential client also authenticates with HTTP Basic.",
+    "Access tokens last two hours. A refresh token comes only with offline.access, and each refresh returns a new one.",
+    "What an app may call depends on its X API access tier.",
+    "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The user's recent posts",
+      "method": "GET",
+      "path": "/users/{id}/tweets"
+    }
+  ]
+}

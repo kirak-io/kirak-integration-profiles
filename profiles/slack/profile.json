@@ -8,6 +8,8 @@
     "type": "oauth2",
     "authorize_url": "https://slack.com/oauth/v2/authorize",
     "token_url": "https://slack.com/api/oauth.v2.access",
+    "revoke_url": "https://slack.com/api/auth.revoke",
+    "revoke": {"credential": "bearer", "client_auth": "none", "format": "none", "token": "access"},
     "token_auth": "body",
     "token_path": "authed_user.access_token",
     "scope_param": "user_scope",
@@ -41,6 +43,7 @@
   "rate_limit": {"status": [429], "retry_after": "Retry-After", "scope": "connection"},
   "verify": {"method": "GET", "path": "/auth.test"},
   "notes": [
+    "Disconnect revokes the user token with auth.revoke, the token itself as the bearer credential (auth.revoke). Slack answers 200 with ok: false for a refusal, which is logged.",
     "User tokens are read from authed_user, because the scopes go in user_scope. Bot scopes would use scope and a bot token.",
     "Slack tokens do not expire unless token rotation is turned on for the app; with rotation, the app must refresh them.",
     "The workspace is the account: one connection per workspace (team.id).",

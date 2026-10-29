@@ -11,7 +11,8 @@
     "token_auth": "basic",
     "token_format": "form",
     "pkce": false,
-    "refresh_rotates": true
+    "refresh_rotates": true,
+    "refresh_expires_in_path": "x_refresh_token_expires_in"
   },
   "scopes": {
     "default": ["com.intuit.quickbooks.accounting"],

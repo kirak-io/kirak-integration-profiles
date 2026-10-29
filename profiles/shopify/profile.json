@@ -8,10 +8,12 @@
     "type": "oauth2",
     "authorize_url": "https://{connect.shop}.myshopify.com/admin/oauth/authorize",
     "token_url": "https://{connect.shop}.myshopify.com/admin/oauth/access_token",
+    "refresh_url": "https://{connection.shop}.myshopify.com/admin/oauth/access_token",
     "token_auth": "body",
     "token_format": "form",
     "scope_separator": ",",
     "pkce": false,
+    "token_params": {"expiring": "1"},
     "key": {"in": "header", "name": "X-Shopify-Access-Token"}
   },
   "scopes": {
@@ -42,14 +44,15 @@
   "api": {
     "base_url": "https://{connection.shop}.myshopify.com/admin/api/2025-01"
   },
+  "rate_limit": {"status": [429], "retry_after": "Retry-After", "used_limit": "X-Shopify-Shop-Api-Call-Limit"},
   "verify": {
     "method": "GET",
     "path": "/shop.json"
   },
   "notes": [
-    "Rate limits: Shopify reports usage in X-Shopify-Shop-Api-Call-Limit as used/limit in one value (for example 32/40), which Kirak cannot read yet; 429 with Retry-After is handled (Shopify REST docs, checked 2026-10-26).",
+    "Rate limits: Shopify reports usage in X-Shopify-Shop-Api-Call-Limit as used/limit in one value (for example 32/40), read through rate_limit.used_limit; 429 with Retry-After is handled (Shopify REST docs, checked 2026-10-26). The header sends no reset time.",
     "The shop is given at connect time: connect.shop. The API host is the shop's own myshopify.com host.",
-    "The access token is non-expiring here. New public apps must request expiring offline tokens (expiring=1 on the token request), which this profile cannot add yet.",
+    "The token request sends expiring=1 (auth.token_params), so Shopify issues an expiring offline token with a refresh token; refreshes go to the connected shop's host (refresh_url uses {connection.shop}).",
     "Not verified against the vendor docs in this session: check the facts before release."
   ]
 }

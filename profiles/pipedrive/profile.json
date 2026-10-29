@@ -10,7 +10,8 @@
     "token_url": "https://oauth.pipedrive.com/oauth/token",
     "token_auth": "basic",
     "pkce": false,
-    "scope_param": false
+    "scope_param": false,
+    "refresh_token_lifetime_days": 60
   },
   "connection": {
     "api_domain": {

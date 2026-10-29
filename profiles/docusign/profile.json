@@ -10,7 +10,8 @@
     "token_url": "https://{settings.auth_host}/oauth/token",
     "token_auth": "basic",
     "pkce": true,
-    "refresh_rotates": true
+    "refresh_rotates": true,
+    "refresh_token_lifetime_days": 30
   },
   "settings": {
     "auth_host": {
@@ -32,21 +33,21 @@
     "base_uri": {
       "from": "request",
       "url": "https://{settings.auth_host}/oauth/userinfo",
-      "path": "accounts.0.base_uri",
+      "path": "accounts[is_default=true].base_uri",
       "pattern": "^https://[a-z0-9.-]+\\.docusign\\.(net|com)$"
     },
     "account_id": {
       "from": "request",
       "url": "https://{settings.auth_host}/oauth/userinfo",
-      "path": "accounts.0.account_id",
+      "path": "accounts[is_default=true].account_id",
       "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
     }
   },
   "account": {
     "from": "request",
     "url": "https://{settings.auth_host}/oauth/userinfo",
-    "id": "accounts.0.account_id",
-    "label": "accounts.0.account_name"
+    "id": "accounts[is_default=true].account_id",
+    "label": "accounts[is_default=true].account_name"
   },
   "api": {
     "base_url": "{connection.base_uri}/restapi/v2.1/accounts/{connection.account_id}",
@@ -68,7 +69,7 @@
     "path": "/settings"
   },
   "notes": [
-    "The API host and account are per user: /oauth/userinfo lists the user's accounts, each with its own base_uri. This profile takes the first account (accounts.0); a dotted path cannot pick the one marked is_default yet (LT: pick a list item by a field).",
+    "The API host and account are per user: /oauth/userinfo lists the user's accounts, each with its own base_uri. This profile takes the one marked is_default (accounts[is_default=true]).",
     "Access tokens last 8 hours; refresh tokens 30 days, renewed on each use with the extended scope.",
     "settings.auth_host switches between the developer environment and production.",
     "Written from the vendor docs on 2026-10-27; not yet checked against a live account."

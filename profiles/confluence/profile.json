@@ -22,17 +22,20 @@
       "write:confluence-content": "Create and update content"
     }
   },
+  "sites": {
+    "url": "https://api.atlassian.com/oauth/token/accessible-resources",
+    "id": "id",
+    "label": "name"
+  },
   "connection": {
     "cloud_id": {
-      "from": "request",
-      "url": "https://api.atlassian.com/oauth/token/accessible-resources",
-      "path": "0.id",
+      "from": "site",
+      "path": "id",
       "pattern": "^[0-9a-f-]{36}$"
     },
     "site_name": {
-      "from": "request",
-      "url": "https://api.atlassian.com/oauth/token/accessible-resources",
-      "path": "0.name"
+      "from": "site",
+      "path": "name"
     }
   },
   "account": {
@@ -61,7 +64,7 @@
   },
   "notes": [
     "Rate limits: X-RateLimit-Remaining and X-RateLimit-Limit are read, as for Jira; X-RateLimit-Reset is an ISO 8601 time sent only with a 429 (Atlassian rate-limiting docs, checked 2026-10-26).",
-    "The site is the first accessible resource the user granted; with several sites, the first is used.",
+    "Every site the user granted is saved with the connection and the first is active; PUT /integrations/confluence/connections/{id}/site makes another active. The account id stays the site active at connect.",
     "Each refresh returns a new refresh token that replaces the old one.",
     "The verify request /wiki/rest/api/user/current may need a user scope the defaults do not ask for, as Jira's /myself does (LT-270); not checked live. If the check reports INTEGRATION_SCOPE_MISSING on a fresh connection, use an endpoint read:confluence-content.all covers.",
     "Not verified against the vendor docs in this session: check the facts before release."

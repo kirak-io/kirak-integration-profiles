@@ -23,9 +23,20 @@
       429
     ],
     "retry_after": "Retry-After",
-    "remaining": "x-ratelimit-remaining-requests",
-    "limit": "x-ratelimit-limit-requests",
-    "reset": "x-ratelimit-reset-requests"
+    "limits": [
+      {
+        "name": "requests",
+        "remaining": "x-ratelimit-remaining-requests",
+        "limit": "x-ratelimit-limit-requests",
+        "reset": "x-ratelimit-reset-requests"
+      },
+      {
+        "name": "tokens",
+        "remaining": "x-ratelimit-remaining-tokens",
+        "limit": "x-ratelimit-limit-tokens",
+        "reset": "x-ratelimit-reset-tokens"
+      }
+    ]
   },
   "verify": {
     "method": "GET",
@@ -33,7 +44,7 @@
   },
   "notes": [
     "For bring-your-own-key apps: set key_owner to user so each user saves their own key. For the app's own model calls, the ai module is the better fit.",
-    "Rate limits: the request headers are read; x-ratelimit-reset-requests is a duration such as 6m0s. The token headers (x-ratelimit-*-tokens) are not read.",
+    "Rate limits: two limits are read, requests and tokens (x-ratelimit-*-requests and x-ratelimit-*-tokens); their resets are durations such as 6m0s. A call waits or is refused when either is spent.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [

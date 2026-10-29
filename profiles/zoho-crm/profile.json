@@ -7,7 +7,7 @@
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://{settings.accounts_host}/oauth/v2/auth",
-    "token_url": "https://{settings.accounts_host}/oauth/v2/token",
+    "token_url": "{connection.accounts_server}/oauth/v2/token",
     "authorize_params": {
       "access_type": "offline",
       "prompt": "consent"
@@ -23,7 +23,7 @@
   },
   "settings": {
     "accounts_host": {
-      "description": "The Zoho accounts host of the data center: accounts.zoho.com (US), accounts.zoho.eu, accounts.zoho.in, accounts.zoho.com.au, ...",
+      "description": "Where users sign in. Zoho sends a user of another data center on to theirs, and the callback says which (accounts-server), so the default serves every region.",
       "default": "accounts.zoho.com",
       "pattern": "^accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
     }
@@ -41,6 +41,11 @@
     }
   },
   "connection": {
+    "accounts_server": {
+      "from": "callback",
+      "key": "accounts-server",
+      "pattern": "^https://accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    },
     "api_domain": {
       "from": "token",
       "path": "api_domain",
@@ -76,8 +81,8 @@
   },
   "notes": [
     "Access tokens go in 'Authorization: Zoho-oauthtoken <token>', not Bearer.",
-    "Each Zoho data center has its own accounts host, set with settings.accounts_host; the API host comes from the token response (api_domain).",
-    "Zoho names the user's data center on the callback (accounts-server), so one instance could serve every region if the token request went there. A token URL cannot use a callback value yet (LT: token URL from a callback value), so an instance serves one data center.",
+    "Each Zoho data center has its own accounts host. The callback names the user's (accounts-server), and the code is exchanged and the token refreshed there, so one instance serves every region; the API host comes from the token response (api_domain).",
+    "kirak integrations check cannot prove the client credentials: the token host is known only from a user's callback.",
     "Access tokens last one hour; the refresh token does not rotate and lasts until revoked.",
     "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
   ],

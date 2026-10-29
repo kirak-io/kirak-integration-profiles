@@ -11,7 +11,8 @@
     "token_auth": "basic",
     "token_format": "form",
     "pkce": true,
-    "refresh_rotates": true
+    "refresh_rotates": true,
+    "refresh_token_lifetime_days": 60
   },
   "scopes": {
     "default": ["accounting.settings.read", "accounting.contacts.read"],
@@ -23,17 +24,20 @@
       "accounting.transactions.read": "Read invoices, bills and payments (refused for apps created since Xero's granular scopes)"
     }
   },
+  "sites": {
+    "url": "https://api.xero.com/connections",
+    "id": "tenantId",
+    "label": "tenantName"
+  },
   "connection": {
     "tenant_id": {
-      "from": "request",
-      "url": "https://api.xero.com/connections",
-      "path": "0.tenantId",
+      "from": "site",
+      "path": "tenantId",
       "pattern": "^[0-9a-fA-F-]{36}$"
     },
     "tenant_name": {
-      "from": "request",
-      "url": "https://api.xero.com/connections",
-      "path": "0.tenantName"
+      "from": "site",
+      "path": "tenantName"
     }
   },
   "account": {
@@ -62,7 +66,7 @@
     "Rate limits: X-MinLimit-Remaining (calls left this minute for the organisation, of 60) is read. Xero also sends X-DayLimit-Remaining (of 5000) and X-AppMinLimit-Remaining (app-wide), but no limit or reset header (Xero limits FAQ, checked 2026-10-26).",
     "Every API call must send the xero-tenant-id header with the organisation's id: the connection saves it as tenant_id from /connections, and api.default_headers sends it on every call (without it Xero answers 403 AuthenticationUnsuccessful; checked live on 2026-10-20).",
     "Apps created since Xero's granular scopes are refused accounting.transactions.read (invalid_scope); the defaults use accounting.settings.read and accounting.contacts.read (checked live on 2026-10-20).",
-    "The account is the first organisation the user authorised.",
+    "Every organisation the user authorised is saved with the connection (from /connections) and the first is active; PUT /integrations/xero/connections/{id}/site makes another active, and the xero-tenant-id header follows it. The account id stays the organisation active at connect.",
     "Not verified against the vendor docs in this session: check the facts before release."
   ]
 }

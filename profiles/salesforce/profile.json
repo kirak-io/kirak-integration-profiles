@@ -22,10 +22,11 @@
     }
   },
   "scopes": {
-    "default": ["api"],
+    "default": ["api", "id"],
     "offline": "refresh_token",
     "known": {
       "api": "Access and manage your data through the REST API",
+      "id": "Read who you are (the identity service and UserInfo)",
       "refresh_token": "Keep access while you are away (returns a refresh token)"
     }
   },
@@ -37,8 +38,10 @@
     }
   },
   "account": {
-    "from": "token",
-    "id": "id"
+    "from": "request",
+    "url": "{connection.instance_url}/services/oauth2/userinfo",
+    "id": "user_id",
+    "label": "preferred_username"
   },
   "api": {
     "base_url": "{connection.instance_url}/services/data/v60.0"
@@ -50,7 +53,7 @@
   "notes": [
     "Rate limits: Salesforce reports the org's daily usage in Sforce-Limit-Info as api-usage=used/limit in one value, which Kirak cannot read yet (Salesforce REST docs, checked 2026-10-26).",
     "The API lives on the instance URL the token response returns, so the calls go to that host only.",
-    "The account id is the identity URL from the token response.",
+    "The account is read from /services/oauth2/userinfo on the instance: the id is the user id, the label the username. That needs the id scope, which the External Client App must allow.",
     "External Client Apps (which replace connected apps) require PKCE and refresh token rotation; both are on here. Disconnect revokes the refresh token at /services/oauth2/revoke, which also ends its access tokens.",
     "Not verified against the vendor docs in this session: check the facts before release."
   ]

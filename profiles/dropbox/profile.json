@@ -39,6 +39,7 @@
     "status": [429],
     "retry_after": "Retry-After"
   },
+  "pagination": {"style": "cursor", "param": "cursor", "next": "cursor", "more": "has_more", "continue_path": "/files/list_folder/continue", "size_param": "limit", "max_size": 2000, "items_path": "entries"},
   "verify": {
     "method": "POST",
     "path": "/users/get_current_account"
@@ -48,7 +49,7 @@
     "Offline access is requested with token_access_type=offline, which returns a refresh token.",
     "Dropbox API calls are RPC-style: most take a POST with a JSON body. File contents (upload, download) live on content.dropboxapi.com: call them with the full URL, for example client.post(\"https://content.dropboxapi.com/2/files/upload\", ...) (checked live on 2026-10-19).",
     "The account label is the email from a POST to /users/get_current_account (no body); not checked live.",
-    "paginate() cannot page Dropbox yet: list_folder pages by POSTing the cursor to list_folder/continue (LT-272).",
+    "paginate() pages list_folder with a body: paginate(\"dropbox\", \"/files/list_folder\", body={\"path\": \"\"}). Following pages are POSTed to /files/list_folder/continue with only the cursor, until has_more is false.",
     "Not verified against the vendor docs in this session: check the facts before release."
   ]
 }

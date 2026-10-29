@@ -12,7 +12,8 @@
     "token_auth": "basic",
     "pkce": true,
     "scope_param": false,
-    "refresh_rotates": true
+    "refresh_rotates": true,
+    "refresh_token_lifetime_days": 90
   },
   "account": {
     "from": "request",
@@ -59,13 +60,22 @@
     "account_path": "payload.account_id",
     "event": {
       "path": "event"
+    },
+    "handshake": {
+      "kind": "hmac",
+      "match": {
+        "event": "endpoint.url_validation"
+      },
+      "value": "payload.plainToken",
+      "echo": "plainToken",
+      "hmac": "encryptedToken"
     }
   },
   "notes": [
     "Access tokens last one hour; every refresh returns a new refresh token, which replaces the old one. Refresh tokens expire after 90 days.",
     "Scopes are chosen on the Zoom app's Scopes page, not sent on the authorize URL. An app with no scopes fails at sign-in with 'Invalid scope'; the verify request (/users/me) needs user:read:user (checked live 2026-10-26).",
     "Zoom refuses http://localhost redirect URLs: the callback must be https (checked live 2026-10-26).",
-    "Webhooks: the event name is the body's event field. Zoom's endpoint.url_validation check needs an answer with an HMAC of plainToken, which the handshake setting cannot give (LT-305).",
+    "Webhooks: the event name is the body's event field. Zoom's endpoint.url_validation check is answered with plainToken and its HMAC-SHA256 (hex) made with the Secret Token, after the request's signature is checked.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [

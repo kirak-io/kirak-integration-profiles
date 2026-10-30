@@ -1,0 +1,14 @@
+{
+  "description": "Send transactional email and receive its delivery events with Resend.",
+  "category": "communication",
+  "tags": [
+    "email",
+    "transactional-email",
+    "webhooks"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

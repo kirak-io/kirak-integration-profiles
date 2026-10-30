@@ -1,0 +1,83 @@
+{
+  "profile_version": 1,
+  "name": "discord",
+  "title": "Discord",
+  "website": "https://discord.com",
+  "docs_url": "https://docs.discord.com/developers/topics/oauth2",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://discord.com/oauth2/authorize",
+    "token_url": "https://discord.com/api/oauth2/token",
+    "revoke_url": "https://discord.com/api/oauth2/token/revoke",
+    "token_auth": "basic",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "identify",
+      "email"
+    ],
+    "known": {
+      "identify": "Read the user's id, name and avatar",
+      "email": "Read the user's email",
+      "guilds": "List the servers the user is in"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://discord.com/api/v10/users/@me",
+    "id": "id",
+    "label": "username"
+  },
+  "settings": {
+    "public_key": {
+      "description": "The application's public key from the developer portal, 64 hex digits. It checks the signature of interactions and webhook events. It is public, not a secret.",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "api": {
+    "base_url": "https://discord.com/api/v10"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "after",
+    "next_from_last": "id"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "reset_epoch": "X-RateLimit-Reset",
+    "bucket": "X-RateLimit-Bucket"
+  },
+  "webhooks": {
+    "signature": {
+      "kind": "public_key",
+      "header": "X-Signature-Ed25519",
+      "signed": "{header.x-signature-timestamp}{body}"
+    },
+    "handshake": {
+      "kind": "fixed",
+      "match": {
+        "type": 1
+      },
+      "answer": {
+        "type": 1
+      }
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/@me"
+  },
+  "notes": [
+    "Access tokens last 7 days (expires_in 604800); the refresh token gets a new one.",
+    "Rate limits are per route bucket (X-RateLimit-Bucket): a spent bucket holds only the routes that count against it. A route's bucket is learned from its first answer, so its first call is sent at once.",
+    "Lists page with after=<id of the last item>, until a page comes back empty.",
+    "Interactions and webhook events are signed with Ed25519 over the X-Signature-Timestamp header and the body (settings.public_key). The PING is answered {\"type\": 1} after the check. Kirak applies no time window to these signatures.",
+    "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
+  ]
+}

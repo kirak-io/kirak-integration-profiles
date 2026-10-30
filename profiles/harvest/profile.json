@@ -1,0 +1,81 @@
+{
+  "profile_version": 1,
+  "name": "harvest",
+  "title": "Harvest",
+  "website": "https://www.getharvest.com",
+  "docs_url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://id.getharvest.com/oauth2/authorize",
+    "token_url": "https://id.getharvest.com/api/v2/oauth2/token",
+    "token_auth": "body",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "harvest:all"
+    ],
+    "known": {
+      "harvest:all": "Every Harvest account the user can reach",
+      "forecast:all": "Every Forecast account the user can reach",
+      "all": "Every Harvest and Forecast account"
+    }
+  },
+  "sites": {
+    "url": "https://id.getharvest.com/api/v2/accounts",
+    "items_path": "accounts",
+    "where": {
+      "product": "harvest"
+    },
+    "id": "id",
+    "label": "name"
+  },
+  "connection": {
+    "account_id": {
+      "from": "site",
+      "path": "id",
+      "pattern": "^[0-9]{1,20}$"
+    },
+    "account_name": {
+      "from": "site",
+      "path": "name"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://id.getharvest.com/api/v2/accounts",
+    "id": "user.id",
+    "label": "user.email"
+  },
+  "api": {
+    "base_url": "https://api.harvestapp.com/v2",
+    "allowed_hosts": [
+      "id.getharvest.com"
+    ],
+    "default_headers": {
+      "Harvest-Account-Id": "{connection.account_id}"
+    }
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "links.next"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "Every call needs the Harvest-Account-Id header: the user's accounts are the connection's sites, the first is active, and PUT /integrations/harvest/connections/{id}/site picks another.",
+    "/accounts lists Forecast accounts too (product forecast), which the Harvest API refuses; the sites list leaves them out (where product harvest).",
+    "Each list names its items differently (time_entries, projects): pass items_path to paginate(), such as items_path=\"time_entries\".",
+    "Access tokens last 14 days; the refresh token gets a new one.",
+    "Harvest asks for a User-Agent naming the app; Kirak sends the app's own (title, version and base_url).",
+    "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
+  ]
+}

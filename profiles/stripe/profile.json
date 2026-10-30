@@ -1,0 +1,55 @@
+{
+  "profile_version": 1,
+  "name": "stripe",
+  "title": "Stripe",
+  "website": "https://stripe.com",
+  "docs_url": "https://docs.stripe.com/api",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "api": {
+    "base_url": "https://api.stripe.com"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "starting_after",
+    "next_from_last": "id",
+    "size_param": "limit",
+    "max_size": 100,
+    "items_path": "data",
+    "more": "has_more"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/v1/customers"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "Stripe-Signature",
+      "signed": "{timestamp}.{body}",
+      "parts": {
+        "signature": "v1",
+        "timestamp": "t"
+      },
+      "timestamp": {
+        "tolerance": 300
+      }
+    },
+    "event": {
+      "path": "type"
+    }
+  },
+  "notes": [
+    "The API key is a secret key (sk_test_... or sk_live_...). Use a test key while building; restricted keys need read permission on customers for the verify request.",
+    "Lists page with starting_after=<id of the last item> while has_more is true; limit is at most 100.",
+    "Webhook signatures: the Stripe-Signature header holds t=<timestamp> and one or more v1=<hex> values, each an HMAC-SHA256 of '<timestamp>.<raw body>' with the endpoint's whsec_ secret used as is. The default tolerance is 5 minutes.",
+    "Each webhook endpoint has its own secret, and the secret from stripe listen differs from the Dashboard endpoint's.",
+    "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
+  ]
+}

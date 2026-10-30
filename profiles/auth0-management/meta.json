@@ -1,0 +1,14 @@
+{
+  "description": "Manage an Auth0 tenant (users, roles, clients) with the app's own machine-to-machine token.",
+  "category": "developer-tools",
+  "tags": [
+    "identity",
+    "users",
+    "machine-to-machine"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

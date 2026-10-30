@@ -145,6 +145,7 @@
         "method": {"enum": ["GET", "POST"], "description": "The HTTP method. Default GET."},
         "body": {"type": "object", "description": "A JSON body sent with POST. Fixed text: no placeholders are filled in it."},
         "items_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the list in the response. Default: the response is the list."},
+        "where": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "number", "boolean"]}, "description": "Keep only the items whose fields have these values, by dotted path, such as {\"product\": \"harvest\"} (Harvest's accounts of Forecast are left out)."},
         "id": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in a site's item to its id."},
         "label": {"type": "string", "description": "The site's name shown to users: a dotted path in its item, or a template of paths in braces."},
         "default": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in a site's item to a field that is true for the default site. Without it, or when no site has it, the first is the default."}
@@ -222,7 +223,9 @@
         "offset_param": {"type": "string", "minLength": 1, "description": "The query parameter that sets the offset (offset style)."},
         "total": {"type": "string", "minLength": 1, "description": "The response field that holds the total count, when the service reports one."},
         "more": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "A response field that is true while more pages follow (Dropbox and Notion: has_more). When set, paging stops once it is not true, even if a cursor came back."},
-        "continue_path": {"type": "string", "pattern": "^/", "description": "Cursor style with a body: the path the following pages are posted to, with only the cursor in the body (Dropbox's /files/list_folder/continue). Without it, the next page goes to the same path with the cursor added to the first body (Notion)."}
+        "continue_path": {"type": "string", "pattern": "^/", "description": "Cursor style with a body: the path the following pages are posted to, with only the cursor in the body (Dropbox's /files/list_folder/continue). Without it, the next page goes to the same path with the cursor added to the first body (Notion)."},
+        "first": {"type": "integer", "minimum": 0, "description": "Page style: the number of the first page. Default 1; Auth0 starts at 0."},
+        "next_from_last": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Cursor style: the field of the last item on the page that is the cursor, for a service that pages with after=<id of the last item> (Resend, Discord). Used instead of next. Paging stops at an empty page."}
       }
     },
     "rate_limit": {
@@ -238,6 +241,18 @@
         "used_limit": {"type": "string", "description": "Response header with the calls used and the limit in one value, used/limit (Shopify's X-Shopify-Shop-Api-Call-Limit: 32/40). The calls left are the limit less the used. For a service that sends no remaining and limit headers."},
         "reset": {"type": "string", "description": "Response header with when the window resets: seconds, a duration (6m0s, 120ms), an HTTP date or an ISO 8601 time."},
         "reset_epoch": {"type": "string", "description": "Response header with the reset time as a Unix epoch."},
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path"],
+          "description": "A budget the JSON body of each response reports (GraphQL complexity). The app must ask for the field in its own query: Kirak does not add it. Read as one limit named body.",
+          "properties": {
+            "path": {"type": "string", "description": "Dotted path to the object that holds the budget in the response body (complexity)."},
+            "remaining": {"type": "string", "description": "Key in that object with the calls or units left (after)."},
+            "limit": {"type": "string", "description": "Key in that object with the budget of the window, when the body reports it."},
+            "reset": {"type": "string", "description": "Key in that object with when the window resets: seconds, a duration, an HTTP date or an ISO 8601 time (reset_in_x_seconds)."}
+          }
+        },
         "limits": {
           "type": "array",
           "minItems": 1,
@@ -256,7 +271,8 @@
             }
           }
         },
-        "scope": {"enum": ["connection", "integration"], "description": "Whether the limit applies per connection or per integration."}
+        "scope": {"enum": ["connection", "integration"], "description": "Whether the limit applies per connection or per integration."},
+        "bucket": {"type": "string", "minLength": 1, "description": "Response header that names the route bucket a call counts against (Discord's X-RateLimit-Bucket). Each bucket is held on its own: a spent bucket holds only the routes that count against it. Until a route's bucket is seen, its calls are sent."}
       }
     },
     "verify": {
@@ -291,10 +307,14 @@
           "additionalProperties": false,
           "required": ["header"],
           "description": "The signature: a header, HMAC-SHA256 of a signed string, hex or base64, with an optional prefix. Or, with kind token, a header that carries the shared secret itself.",
-          "if": {"required": ["kind"], "properties": {"kind": {"const": "token"}}},
-          "then": {"not": {"anyOf": [{"required": ["parts"]}, {"required": ["timestamp"]}, {"required": ["signed"]}, {"required": ["encoding"]}, {"required": ["algorithm"]}, {"required": ["secret_encoding"]}, {"required": ["secret_prefix"]}]}},
+          "allOf": [
+            {"if": {"required": ["kind"], "properties": {"kind": {"const": "token"}}},
+             "then": {"not": {"anyOf": [{"required": ["parts"]}, {"required": ["timestamp"]}, {"required": ["signed"]}, {"required": ["encoding"]}, {"required": ["algorithm"]}, {"required": ["secret_encoding"]}, {"required": ["secret_prefix"]}]}}},
+            {"if": {"required": ["kind"], "properties": {"kind": {"const": "public_key"}}},
+             "then": {"not": {"anyOf": [{"required": ["prefix"]}, {"required": ["parts"]}, {"required": ["timestamp"]}, {"required": ["encoding"]}, {"required": ["algorithm"]}, {"required": ["secret_encoding"]}, {"required": ["secret_prefix"]}]}}}
+          ],
           "properties": {
-            "kind": {"enum": ["hmac", "token"], "description": "hmac (default): an HMAC of the signed string. token: the header holds the shared secret itself (GitLab's X-Gitlab-Token), compared in constant time; weaker, since the value does not depend on the body, so kirak validate warns. A token scheme takes only header and prefix."},
+            "kind": {"enum": ["hmac", "token", "public_key"], "description": "hmac (default): an HMAC of the signed string. token: the header holds the shared secret itself (GitLab's X-Gitlab-Token), compared in constant time; weaker, since the value does not depend on the body, so kirak validate warns. A token scheme takes only header and prefix. public_key: an Ed25519 signature in hex over the signed string, checked with the instance's public_key setting (Discord). It takes only header and signed, and has no timestamp window."},
             "header": {"type": "string", "minLength": 1, "description": "The header that carries the signature."},
             "algorithm": {"enum": ["hmac-sha256", "hmac-sha1", "hmac-sha512"], "description": "The HMAC's hash. Default hmac-sha256."},
             "secret_encoding": {"enum": ["text", "base64"], "description": "text (default): the secret's text is the HMAC key. base64: the secret encodes the key (Standard Webhooks, used by Svix)."},
@@ -331,17 +351,18 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["kind"],
-          "description": "A request the service makes to check the URL. Kinds query and body are answered before the signature is checked; kind hmac only after it.",
+          "description": "A request the service makes to check the URL. Kinds query and body are answered before the signature is checked; kinds hmac and fixed only after it.",
           "allOf": [
             {"if": {"properties": {"kind": {"const": "query"}}}, "then": {"required": ["param"]}},
             {"if": {"properties": {"kind": {"const": "body"}}}, "then": {"required": ["match", "answer"]}},
-            {"if": {"properties": {"kind": {"const": "hmac"}}}, "then": {"required": ["match", "value", "echo", "hmac"]}}
+            {"if": {"properties": {"kind": {"const": "hmac"}}}, "then": {"required": ["match", "value", "echo", "hmac"]}},
+            {"if": {"properties": {"kind": {"const": "fixed"}}}, "then": {"required": ["match", "answer"]}}
           ],
           "properties": {
-            "kind": {"enum": ["query", "body", "hmac"], "description": "query: a query parameter is echoed back as text. body: a JSON body field is echoed back as JSON (Slack's challenge). hmac: a signed delivery that matches gets back a body value and its HMAC with the webhook secret (Zoom's endpoint.url_validation)."},
+            "kind": {"enum": ["query", "body", "hmac", "fixed"], "description": "query: a query parameter is echoed back as text. body: a JSON body field is echoed back as JSON (Slack's challenge). hmac: a signed delivery that matches gets back a body value and its HMAC with the webhook secret (Zoom's endpoint.url_validation). fixed: a signed delivery that matches gets back the declared object (Discord's PING: {\"type\": 1})."},
             "param": {"type": "string", "minLength": 1, "description": "For kind query: the query parameter."},
-            "match": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}, "description": "For kinds body and hmac: body fields and the values that mark a handshake, such as {\"type\": \"url_verification\"}. For hmac the keys may be dotted."},
-            "answer": {"type": "string", "minLength": 1, "description": "For kind body: the field to echo back."},
+            "match": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "integer"]}, "description": "For kinds body, hmac and fixed: body fields and the values that mark a handshake, such as {\"type\": \"url_verification\"}. For hmac the keys may be dotted."},
+            "answer": {"type": ["string", "object"], "minLength": 1, "description": "For kind body: the field to echo back. For kind fixed: the object to answer with, such as {\"type\": 1}."},
             "value": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "For kind hmac: dotted path to the value to sign, such as payload.plainToken."},
             "echo": {"type": "string", "minLength": 1, "description": "For kind hmac: the answer field that holds the value, such as plainToken."},
             "hmac": {"type": "string", "minLength": 1, "description": "For kind hmac: the answer field that holds the value's HMAC, such as encryptedToken."},

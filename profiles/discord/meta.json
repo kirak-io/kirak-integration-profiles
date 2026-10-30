@@ -1,0 +1,14 @@
+{
+  "description": "Sign in with Discord and read a user's profile and servers.",
+  "category": "communication",
+  "tags": [
+    "chat",
+    "community",
+    "gaming"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

@@ -1,0 +1,63 @@
+{
+  "profile_version": 1,
+  "name": "monday",
+  "title": "monday.com",
+  "website": "https://monday.com",
+  "docs_url": "https://developer.monday.com/apps/docs/oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://auth.monday.com/oauth2/authorize",
+    "token_url": "https://auth.monday.com/oauth2/token",
+    "token_auth": "body",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "me:read",
+      "boards:read"
+    ],
+    "known": {
+      "me:read": "Read the user's profile",
+      "boards:read": "Read boards and items",
+      "boards:write": "Create and update boards and items"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.monday.com/v2",
+    "method": "POST",
+    "body": {
+      "query": "{ me { id email } }"
+    },
+    "id": "data.me.id",
+    "label": "data.me.email"
+  },
+  "api": {
+    "base_url": "https://api.monday.com"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "body": {
+      "path": "data.complexity",
+      "remaining": "after",
+      "reset": "reset_in_x_seconds"
+    }
+  },
+  "verify": {
+    "method": "POST",
+    "path": "/v2",
+    "body": {
+      "query": "{ me { id } }"
+    }
+  },
+  "notes": [
+    "The API is GraphQL only: POST /v2 with a query.",
+    "Tokens from this flow do not expire and have no refresh token; the user connects again after uninstalling the app.",
+    "Rate limits are a complexity budget per minute, reported in the response body, not in headers. Kirak reads it (rate_limit.body) only when the query asks for it: add complexity { after reset_in_x_seconds } to the query. The budget's total is not reported, so only what is left is known.",
+    "A 429 is not retried: a query is a POST. The app sees the 429 and its Retry-After.",
+    "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Track time, projects and invoices in a user's Harvest accounts.",
+  "category": "project-management",
+  "tags": [
+    "time-tracking",
+    "invoicing"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

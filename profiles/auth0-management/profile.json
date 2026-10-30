@@ -1,0 +1,56 @@
+{
+  "profile_version": 1,
+  "name": "auth0-management",
+  "title": "Auth0 Management API",
+  "website": "https://auth0.com",
+  "docs_url": "https://auth0.com/docs/api/management/v2",
+  "auth": {
+    "type": "oauth2",
+    "token_url": "https://{settings.domain}/oauth/token",
+    "grants": [
+      "client_credentials"
+    ],
+    "token_auth": "body",
+    "token_params": {
+      "audience": "https://{settings.domain}/api/v2/"
+    }
+  },
+  "settings": {
+    "domain": {
+      "description": "The tenant's Auth0 domain, such as acme.us.auth0.com (not a custom domain).",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}(\\.(us|eu|au|jp|ca|uk))?\\.auth0\\.com$"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.domain}/api/v2"
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "first": 0,
+    "size_param": "per_page",
+    "max_size": 100
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "x-ratelimit-remaining",
+    "limit": "x-ratelimit-limit",
+    "reset_epoch": "x-ratelimit-reset",
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/tenants/settings"
+  },
+  "notes": [
+    "App-level only: the instance needs \"grant\": \"client_credentials\" in kirak.json; users do not connect.",
+    "The token request sends audience https://<domain>/api/v2/, filled from the domain setting.",
+    "Pages start at 0 (page=0): the profile's pagination first is 0.",
+    "The M2M application's granted scopes decide what the token can do; the verify request needs read:tenant_settings.",
+    "Tokens last 24 hours (expires_in 86400); Kirak asks for a new one before they expire.",
+    "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
+  ]
+}

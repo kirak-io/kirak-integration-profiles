@@ -1,0 +1,54 @@
+{
+  "profile_version": 1,
+  "name": "todoist",
+  "title": "Todoist",
+  "website": "https://todoist.com",
+  "docs_url": "https://developer.todoist.com/guides",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.todoist.com/oauth/authorize",
+    "token_url": "https://api.todoist.com/oauth/access_token",
+    "refresh_url": "https://api.todoist.com/oauth/access_token",
+    "token_auth": "body",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "data:read"
+    ],
+    "known": {
+      "data:read": "Read tasks, projects and other data",
+      "data:read_write": "Read and change tasks, projects and other data",
+      "task:add": "Add tasks"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.todoist.com/api/v1/sync",
+    "method": "POST",
+    "body": {
+      "sync_token": "*",
+      "resource_types": "[\"user\"]"
+    },
+    "id": "user.id",
+    "label": "user.email"
+  },
+  "api": {
+    "base_url": "https://api.todoist.com"
+  },
+  "verify": {
+    "method": "POST",
+    "path": "/api/v1/sync",
+    "body": {
+      "sync_token": "*",
+      "resource_types": "[\"user\"]"
+    }
+  },
+  "notes": [
+    "New apps get access tokens that last one hour (expires_in 3600) and a refresh token that rotates on every refresh: store the latest one.",
+    "Legacy apps get a token with a 10-year expires_in and no refresh token.",
+    "The sync endpoint returns the user with resource_types [\"user\"] and sync_token \"*\". The docs show it as form-encoded, while the profile sends the body as JSON: check this live.",
+    "No pagination is configured. The list endpoints of API v1 were not confirmed from the docs.",
+    "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
+  ]
+}

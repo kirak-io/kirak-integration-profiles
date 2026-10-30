@@ -1,0 +1,14 @@
+{
+  "description": "Read and add tasks and projects in a user's Todoist account.",
+  "category": "project-management",
+  "tags": [
+    "tasks",
+    "projects",
+    "todo"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

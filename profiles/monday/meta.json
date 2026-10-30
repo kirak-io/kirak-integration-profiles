@@ -1,0 +1,14 @@
+{
+  "description": "Read and update boards and items in a user's monday.com account.",
+  "category": "project-management",
+  "tags": [
+    "boards",
+    "work-management",
+    "graphql"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

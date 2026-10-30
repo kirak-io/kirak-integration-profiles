@@ -1,0 +1,62 @@
+{
+  "profile_version": 1,
+  "name": "stripe-connect",
+  "title": "Stripe Connect",
+  "website": "https://stripe.com/connect",
+  "docs_url": "https://docs.stripe.com/connect/oauth-reference",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://connect.stripe.com/oauth/authorize",
+    "token_url": "https://connect.stripe.com/oauth/token",
+    "token_auth": "body",
+    "pkce": false,
+    "call_with": "client_secret"
+  },
+  "scopes": {
+    "default": [
+      "read_write"
+    ],
+    "known": {
+      "read_write": "Read and change the connected account's data",
+      "read_only": "Read the connected account's data"
+    }
+  },
+  "connection": {
+    "account_id": {
+      "from": "token",
+      "path": "stripe_user_id",
+      "pattern": "^acct_[A-Za-z0-9]{1,255}$"
+    }
+  },
+  "account": {
+    "from": "token",
+    "id": "stripe_user_id"
+  },
+  "api": {
+    "base_url": "https://api.stripe.com",
+    "default_headers": {
+      "Stripe-Account": "{connection.account_id}"
+    }
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "starting_after",
+    "next_from_last": "id",
+    "size_param": "limit",
+    "max_size": 100,
+    "items_path": "data",
+    "more": "has_more"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/v1/customers"
+  },
+  "notes": [
+    "This is Stripe Connect OAuth for connected (Standard) accounts. The platform's own API key is the client secret; the client ID is the platform's ca_... id.",
+    "Calls authenticate with the platform secret key (auth.call_with client_secret) and carry the connected account in the Stripe-Account header, as Stripe recommends for Connect.",
+    "The token response names the connected account as stripe_user_id. Every call carries it in the Stripe-Account header, read from the connection.",
+    "Authorization codes expire after 5 minutes and work once. Stripe's refresh tokens are deprecated, so no refresh is configured.",
+    "Disconnecting (POST /oauth/deauthorize with client_id and stripe_user_id) is not configured: revoke takes the token, not the account id.",
+    "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
+  ]
+}

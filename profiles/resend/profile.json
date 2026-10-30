@@ -1,0 +1,72 @@
+{
+  "profile_version": 1,
+  "name": "resend",
+  "title": "Resend",
+  "website": "https://resend.com",
+  "docs_url": "https://resend.com/docs/api-reference/introduction",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "api": {
+    "base_url": "https://api.resend.com"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "retry-after",
+    "remaining": "ratelimit-remaining",
+    "limit": "ratelimit-limit",
+    "reset": "ratelimit-reset",
+    "scope": "integration"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "after",
+    "next_from_last": "id",
+    "items_path": "data",
+    "more": "has_more"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/domains"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "svix-signature",
+      "encoding": "base64",
+      "secret_encoding": "base64",
+      "secret_prefix": "whsec_",
+      "signed": "{header.svix-id}.{timestamp}.{body}",
+      "parts": {
+        "signature": "v1",
+        "separator": " ",
+        "delimiter": ","
+      },
+      "timestamp": {
+        "header": "svix-timestamp",
+        "tolerance": 300
+      }
+    },
+    "event": {
+      "path": "type"
+    },
+    "delivery_id": {
+      "header": "svix-id"
+    }
+  },
+  "notes": [
+    "Webhooks are sent through Svix in the Standard Webhooks format: svix-id, svix-timestamp and svix-signature (v1,<base64>), signed over id.timestamp.body with the whsec_ secret base64-decoded.",
+    "The webhook secret is KIRAK_INTEGRATION_<NAME>_WEBHOOK_SECRET, the whsec_ value Svix gives.",
+    "The rate limit is per team (10 requests a second by default) and reported in the IETF draft headers; ratelimit-reset is seconds from now.",
+    "Lists page with after=<id of the last item>, while has_more is true.",
+    "The verify request (GET /domains) needs a full access key; a sending-only key answers 401.",
+    "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
+  ]
+}

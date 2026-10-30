@@ -1,0 +1,14 @@
+{
+  "description": "Connect other people's Stripe accounts to your platform with Stripe Connect and call their API.",
+  "category": "finance",
+  "tags": [
+    "payments",
+    "connect",
+    "marketplace"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Send transactional email with Postmark and read its outbound message log.",
+  "category": "communication",
+  "tags": [
+    "email",
+    "transactional-email",
+    "message-log"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

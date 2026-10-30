@@ -1,0 +1,38 @@
+{
+  "profile_version": 1,
+  "name": "postmark",
+  "title": "Postmark",
+  "website": "https://postmarkapp.com",
+  "docs_url": "https://postmarkapp.com/developer/api/messages-api",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "X-Postmark-Server-Token"
+    }
+  },
+  "api": {
+    "base_url": "https://api.postmarkapp.com",
+    "default_headers": {
+      "Accept": "application/json"
+    }
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "size_param": "count",
+    "max_size": 500,
+    "items_path": "Messages",
+    "total": "TotalCount"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/messages/outbound"
+  },
+  "notes": [
+    "The token is a server API token (X-Postmark-Server-Token), found under the server's API Tokens tab. One token belongs to one Postmark server.",
+    "The outbound message list pages with count (at most 500) and offset. count plus offset must not exceed 10,000; for more, filter with fromdate and todate.",
+    "Messages are kept for the server's retention period, 45 days by default (7 to 365 days).",
+    "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
+  ]
+}

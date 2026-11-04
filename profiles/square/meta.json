@@ -1,0 +1,14 @@
+{
+  "description": "Read a seller's payments, orders and customers on Square.",
+  "category": "commerce",
+  "tags": [
+    "payments",
+    "point-of-sale",
+    "orders"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

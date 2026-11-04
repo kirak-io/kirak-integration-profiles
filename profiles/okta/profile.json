@@ -1,0 +1,65 @@
+{
+  "profile_version": 1,
+  "name": "okta",
+  "title": "Okta",
+  "website": "https://www.okta.com",
+  "docs_url": "https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.domain}/oauth2/v1/authorize",
+    "token_url": "https://{settings.domain}/oauth2/v1/token",
+    "revoke_url": "https://{settings.domain}/oauth2/v1/revoke",
+    "token_auth": "private_key_jwt",
+    "jwt": {
+      "algorithm": "RS256"
+    },
+    "pkce": true
+  },
+  "settings": {
+    "domain": {
+      "description": "The Okta org domain, such as acme.okta.com.",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}\\.(okta|oktapreview|okta-emea)\\.com$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "openid",
+      "email",
+      "profile"
+    ],
+    "offline": "offline_access",
+    "known": {
+      "openid": "Sign in",
+      "email": "Read the user's email",
+      "profile": "Read the user's name",
+      "offline_access": "Keep access (refresh token)"
+    }
+  },
+  "account": {
+    "from": "id_token",
+    "id": "sub",
+    "label": "email"
+  },
+  "api": {
+    "base_url": "https://{settings.domain}"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-Rate-Limit-Remaining",
+    "limit": "X-Rate-Limit-Limit",
+    "reset_epoch": "X-Rate-Limit-Reset"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/oauth2/v1/userinfo"
+  },
+  "notes": [
+    "The client signs a JWT with its private key (private_key_jwt, RS256) instead of sending a secret; the app's public key is registered in Okta. An instance can set \"token_auth\": \"basic\" to use a client secret instead.",
+    "offline_access returns a refresh token only when the Refresh Token grant is ticked on the app.",
+    "This is the org authorization server (/oauth2/v1); a custom authorization server has its own paths.",
+    "Written from the vendor docs on 2026-11-03; not yet checked against a live account."
+  ]
+}

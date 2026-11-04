@@ -1,0 +1,46 @@
+{
+  "profile_version": 1,
+  "name": "freshdesk",
+  "title": "Freshdesk",
+  "website": "https://www.freshworks.com/freshdesk/",
+  "docs_url": "https://developers.freshdesk.com/api/",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "basic",
+      "password": "X"
+    }
+  },
+  "settings": {
+    "domain": {
+      "description": "The helpdesk's subdomain: acme for acme.freshdesk.com.",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.domain}.freshdesk.com/api/v2"
+  },
+  "pagination": {
+    "style": "link_header",
+    "size_param": "per_page",
+    "max_size": 100
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Total"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/agents/me"
+  },
+  "notes": [
+    "The API key is the HTTP Basic user name, with X as the password.",
+    "Use the freshdesk.com subdomain, not a custom domain.",
+    "The rate limit is per account; X-RateLimit-Total and X-RateLimit-Remaining are read, and a 429 waits for Retry-After. Lists page with the Link header (rel=next).",
+    "Written from the vendor docs on 2026-11-03; not yet checked against a live account."
+  ]
+}

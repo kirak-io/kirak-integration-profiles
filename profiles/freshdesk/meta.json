@@ -1,0 +1,13 @@
+{
+  "description": "Read and update tickets and contacts in a Freshdesk helpdesk.",
+  "category": "support",
+  "tags": [
+    "tickets",
+    "helpdesk"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

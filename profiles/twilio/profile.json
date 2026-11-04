@@ -1,0 +1,52 @@
+{
+  "profile_version": 1,
+  "name": "twilio",
+  "title": "Twilio",
+  "website": "https://www.twilio.com",
+  "docs_url": "https://www.twilio.com/docs/usage/requests-to-twilio",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "basic"
+    }
+  },
+  "settings": {
+    "account_sid": {
+      "description": "The Account SID (AC followed by 32 hex characters).",
+      "pattern": "^AC[0-9a-f]{32}$"
+    }
+  },
+  "api": {
+    "base_url": "https://api.twilio.com/2010-04-01/Accounts/{settings.account_sid}"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "next_page_uri"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/Messages.json?PageSize=1"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "X-Twilio-Signature",
+      "algorithm": "hmac-sha1",
+      "encoding": "base64",
+      "signed": "{url}"
+    }
+  },
+  "notes": [
+    "Calls use HTTP Basic with the Account SID as the user name and the Auth Token (or an API key SID and secret) as the password; Kirak's basic placement sends the key as the user name, so calls are refused until LT-350.",
+    "Webhooks (status callbacks, incoming messages) are form-encoded, not JSON, and signed with HMAC-SHA1 (base64) over the URL followed by every form field, sorted by name, as name+value; Kirak signs only the URL and reads only JSON bodies (LT-351). The secret is the Auth Token: put it in the webhook secret too.",
+    "The signed URL must be the public one Twilio called; behind a proxy Kirak signs the URL it received (LT-353).",
+    "next_page_uri is a path from the API root (/2010-04-01/...).",
+    "Written from the vendor docs on 2026-11-03; not yet checked against a live account."
+  ]
+}

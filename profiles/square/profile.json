@@ -1,0 +1,82 @@
+{
+  "profile_version": 1,
+  "name": "square",
+  "title": "Square",
+  "website": "https://squareup.com",
+  "docs_url": "https://developer.squareup.com/docs/oauth-api/overview",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.host}/oauth2/authorize",
+    "token_url": "https://{settings.host}/oauth2/token",
+    "token_auth": "body",
+    "token_format": "json",
+    "pkce": false,
+    "expires_at_path": "expires_at"
+  },
+  "settings": {
+    "host": {
+      "description": "connect.squareup.com (production) or connect.squareupsandbox.com (sandbox).",
+      "default": "connect.squareup.com",
+      "pattern": "^connect\\.squareup(sandbox)?\\.com$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "MERCHANT_PROFILE_READ",
+      "PAYMENTS_READ"
+    ],
+    "known": {
+      "MERCHANT_PROFILE_READ": "Read the seller's business and locations",
+      "PAYMENTS_READ": "Read payments",
+      "PAYMENTS_WRITE": "Take payments",
+      "ORDERS_READ": "Read orders",
+      "CUSTOMERS_READ": "Read customers"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://{settings.host}/v2/merchants/me",
+    "id": "merchant.id",
+    "label": "merchant.business_name"
+  },
+  "api": {
+    "base_url": "https://{settings.host}/v2"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "cursor",
+    "next": "cursor"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/merchants/me"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "x-square-hmacsha256-signature",
+      "encoding": "base64",
+      "signed": "{url}{body}"
+    },
+    "event": {
+      "path": "type"
+    },
+    "delivery_id": {
+      "path": "event_id"
+    },
+    "account_path": "merchant_id"
+  },
+  "notes": [
+    "The token response gives expires_at as an ISO 8601 time (access tokens last 30 days), which Kirak reads only as an epoch, so the expiry is not known and a refresh happens after a 401 (LT-355).",
+    "Revoke authenticates with 'Authorization: Client <client secret>' and a JSON body; Kirak's revoke cannot send that, so there is no revoke_url and disconnect leaves the grant (LT-354).",
+    "Webhooks are HMAC-SHA256 (base64) over the notification URL followed by the raw body; the URL must be the public one Square called, which Kirak does not use behind a proxy (LT-353).",
+    "Each list names its items differently (payments, orders): pass items_path to paginate().",
+    "Written from the vendor docs on 2026-11-03; not yet checked against a live account."
+  ]
+}

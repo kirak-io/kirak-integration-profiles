@@ -1,0 +1,14 @@
+{
+  "description": "Read repositories, pull requests and pipelines in a user's Bitbucket workspaces.",
+  "category": "developer-tools",
+  "tags": [
+    "git",
+    "code",
+    "pull-requests"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

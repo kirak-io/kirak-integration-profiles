@@ -1,0 +1,14 @@
+{
+  "description": "Sign users in with an Okta organisation and read their profile.",
+  "category": "developer-tools",
+  "tags": [
+    "identity",
+    "sso",
+    "oidc"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

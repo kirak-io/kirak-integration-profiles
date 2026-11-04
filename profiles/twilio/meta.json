@@ -1,0 +1,14 @@
+{
+  "description": "Send SMS and WhatsApp messages and receive their status with Twilio.",
+  "category": "communication",
+  "tags": [
+    "sms",
+    "voice",
+    "messaging"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

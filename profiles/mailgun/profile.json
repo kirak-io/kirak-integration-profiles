@@ -1,0 +1,44 @@
+{
+  "profile_version": 1,
+  "name": "mailgun",
+  "title": "Mailgun",
+  "website": "https://www.mailgun.com",
+  "docs_url": "https://documentation.mailgun.com/docs/mailgun/api-reference/",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "basic"
+    }
+  },
+  "settings": {
+    "host": {
+      "description": "api.mailgun.net (US region) or api.eu.mailgun.net (EU region).",
+      "default": "api.mailgun.net",
+      "pattern": "^api\\.(eu\\.)?mailgun\\.net$"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.host}"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "paging.next",
+    "items_path": "items"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/v4/domains"
+  },
+  "notes": [
+    "Calls use HTTP Basic with the user name api and the API key as the password; Kirak's basic placement sends the key as the user name, so calls are refused until LT-350.",
+    "Webhooks carry their signature in the JSON body (signature.timestamp, signature.token, signature.signature: hex HMAC-SHA256 of timestamp + token with the webhook signing key), not in a header, so there is no webhooks section yet (LT-352).",
+    "Events and lists page with paging.next.",
+    "Written from the vendor docs on 2026-11-03; not yet checked against a live account."
+  ]
+}

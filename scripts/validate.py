@@ -99,6 +99,8 @@ def known_placeholders(profile: Dict[str, Any]) -> Set[str]:
     auth_type = (profile.get("auth") or {}).get("type")
     if auth_type == "oauth2":
         names |= {"kirak_json.client_id", "env.client_secret", "scopes"}
+        if (profile.get("auth") or {}).get("token_auth") == "private_key_jwt":
+            names.add("env.private_key")
     if auth_type == "api_key":
         names.add("env.api_key")
     if ((profile.get("webhooks") or {}).get("secret") or "webhook_secret") == "webhook_secret" and profile.get("webhooks"):

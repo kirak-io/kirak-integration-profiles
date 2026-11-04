@@ -1,0 +1,13 @@
+{
+  "description": "Send email through Mailgun and read its delivery events.",
+  "category": "communication",
+  "tags": [
+    "email",
+    "transactional-email"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  },
+  "free_plan": false
+}

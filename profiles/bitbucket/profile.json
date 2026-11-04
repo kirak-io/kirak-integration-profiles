@@ -1,0 +1,61 @@
+{
+  "profile_version": 1,
+  "name": "bitbucket",
+  "title": "Bitbucket Cloud",
+  "website": "https://bitbucket.org",
+  "docs_url": "https://developer.atlassian.com/cloud/bitbucket/oauth-2/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://bitbucket.org/site/oauth2/authorize",
+    "token_url": "https://bitbucket.org/site/oauth2/access_token",
+    "token_auth": "basic",
+    "pkce": false,
+    "scope_param": false,
+    "refresh_rotates": true,
+    "refresh_token_lifetime_days": 90
+  },
+  "sites": {
+    "url": "https://api.bitbucket.org/2.0/user/workspaces",
+    "items_path": "values",
+    "id": "workspace.slug",
+    "label": "workspace.name"
+  },
+  "connection": {
+    "workspace": {
+      "from": "site",
+      "path": "workspace.slug",
+      "pattern": "^[a-z0-9_-]{1,62}$"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.bitbucket.org/2.0/user",
+    "id": "uuid",
+    "label": "display_name"
+  },
+  "api": {
+    "base_url": "https://api.bitbucket.org/2.0"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "next",
+    "items_path": "values"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/user"
+  },
+  "notes": [
+    "Scopes are set on the OAuth consumer, not sent at sign-in.",
+    "Access tokens last about two hours; each refresh returns a new refresh token, and one unused for three months lapses.",
+    "Every workspace the user can reach is a site; the active one is connection value workspace, for paths such as /repositories/{workspace}.",
+    "The workspaces list (/user/workspaces) is from a third-party summary of the API; check it against Atlassian's reference.",
+    "Written from the vendor docs on 2026-11-03; not yet checked against a live account."
+  ]
+}

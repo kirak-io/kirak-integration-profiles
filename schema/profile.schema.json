@@ -47,6 +47,7 @@
         "refresh_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on the refresh request. They cannot replace the grant's own fields."},
         "pkce": {"type": "boolean", "description": "Use S256 PKCE. Set it when the service documents it; without a value the default is true."},
         "token_auth": {"enum": ["basic", "body", "private_key_jwt"], "description": "How the client proves itself at the token endpoint: basic (default) or body send the client id and secret; private_key_jwt sends a JWT signed with the app's private key (KIRAK_INTEGRATION_<NAME>_PRIVATE_KEY), as auth.jwt describes."},
+        "call_with": {"enum": ["access_token", "client_secret"], "description": "What authenticates each call on an oauth2 connection: access_token (default) is the connection's token; client_secret is the app's client secret, placed the same way (auth.key). Stripe Connect calls use the platform's secret key with the connected account in the Stripe-Account header, which comes from the connection."},
         "jwt": {
           "type": "object",
           "additionalProperties": false,

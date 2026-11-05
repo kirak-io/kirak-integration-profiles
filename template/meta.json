@@ -2,6 +2,5 @@
   "description": "One sentence: what a user connects and what an app can do with it.",
   "category": "other",
   "tags": [],
-  "maintainer": {"type": "community", "github": "your-github-name"},
-  "free_plan": false
+  "maintainer": {"type": "community", "github": "your-github-name"}
 }

@@ -11,7 +11,15 @@
     "token_auth": "body",
     "token_format": "json",
     "pkce": false,
-    "expires_at_path": "expires_at"
+    "expires_at_path": "expires_at",
+    "revoke_url": "https://{settings.host}/oauth2/revoke",
+    "revoke": {
+      "client_auth": "secret_header",
+      "secret_prefix": "Client ",
+      "format": "json",
+      "token_param": "access_token",
+      "token": "access"
+    }
   },
   "settings": {
     "host": {
@@ -73,9 +81,9 @@
     "account_path": "merchant_id"
   },
   "notes": [
-    "The token response gives expires_at as an ISO 8601 time (access tokens last 30 days), which Kirak reads only as an epoch, so the expiry is not known and a refresh happens after a 401 (LT-355).",
-    "Revoke authenticates with 'Authorization: Client <client secret>' and a JSON body; Kirak's revoke cannot send that, so there is no revoke_url and disconnect leaves the grant (LT-354).",
-    "Webhooks are HMAC-SHA256 (base64) over the notification URL followed by the raw body; the URL must be the public one Square called, which Kirak does not use behind a proxy (LT-353).",
+    "Access tokens last 30 days; the token response gives expires_at as an ISO 8601 time, and Kirak refreshes before it.",
+    "Disconnect revokes at /oauth2/revoke with 'Authorization: Client <application secret>' and the client id and access token in a JSON body; Square then revokes every token of the app for that seller.",
+    "Webhooks are HMAC-SHA256 (base64) over the notification URL followed by the raw body; Kirak signs over the app's public URL (base_url), so the subscription's URL must be that address.",
     "Each list names its items differently (payments, orders): pass items_path to paginate().",
     "Written from the vendor docs on 2026-11-03; not yet checked against a live account."
   ]

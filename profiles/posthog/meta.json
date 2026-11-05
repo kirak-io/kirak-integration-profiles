@@ -8,6 +8,5 @@
   "maintainer": {
     "type": "official",
     "github": "kirak-io"
-  },
-  "free_plan": false
+  }
 }

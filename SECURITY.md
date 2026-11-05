@@ -1,39 +1,80 @@
 # Security Policy
 
-## Reporting a security issue
+The Kirak team takes the security of our integration catalog seriously. This policy outlines how to report suspected security vulnerabilities in the profiles, schemas, and verification tooling hosted in this repository.
 
-If you believe a profile in this repository is unsafe, please report it to **security@kirak.io**.
+---
 
-**Please do not** open a public GitHub issue, discussion, or pull request for a suspected vulnerability.
+## Reporting a Vulnerability
 
-Examples of what to report here:
+If you discover or suspect a security vulnerability in any integration profile or repository script, please report it privately to:
 
-- a profile whose `api.base_url`, `allowed_hosts` or OAuth URLs could send a user's token to a host
-  the vendor does not own;
-- a placeholder (`{connect.x}`, `{connection.x}`, `{settings.x}`) whose `pattern` lets a value reach
-  another host;
-- a webhook signature scheme that does not match the vendor's, so forged deliveries would pass;
-- a `setup.md` that tells people to weaken their app's security (for example to put a secret in
-  kirak.json or in client-side code).
+**security@kirak.io**
 
-Include the profile, what is wrong, and how it could be used, with the vendor docs that show the
-correct value if you have them.
+> [!CAUTION]
+> **Do not open public GitHub issues, discussions, or pull requests for suspected security vulnerabilities.** All disclosures must be coordinated privately to protect users of the Kirak runtime.
 
-A vulnerability in the Kirak runtime itself (how it reads or enforces a profile) is covered by the
-Kirak security policy: https://github.com/kirak-io/kirak/blob/main/SECURITY.md. The same address,
-commitments, safe harbour and coordinated disclosure terms apply to reports about this repository.
+### Information to Include in Your Report
+To help us triage and resolve the issue quickly, please provide:
+1. **Target Profile:** The affected provider directory (e.g., `profiles/<name>/`).
+2. **Vulnerability Type:** A detailed description of the flaw and its potential impact.
+3. **Proof of Concept (PoC):** Step-by-step instructions or sample configuration demonstrating how the flaw could be exploited.
+4. **Vendor Documentation:** Citations or links to official vendor documentation verifying the intended security behavior.
+5. **Remediation Suggestion:** *(Optional)* Recommended patch or regex adjustment.
 
-## Our commitments to you
+---
 
-- We will acknowledge your report, normally **within 3 business days**.
-- We will give you an initial assessment (validity and rough severity), normally **within 10 business days**.
-- We will keep you updated on our progress toward a fix.
-- We will credit you in the fix's pull request or release notes, if you would like to be named.
+## Examples of Profile Vulnerabilities to Report
 
-We do not offer monetary rewards at this time.
+Because integration profiles declare security boundaries for the Kirak runtime, vulnerabilities typically involve:
 
-## Out of scope
+- **Host Injection & Token Exfiltration:**
+  An `api.base_url`, `api.allowed_hosts`, `token_url`, or `refresh_url` that could cause the Kirak proxy to transmit user bearer credentials to an endpoint not owned or operated by the vendor.
+- **Server-Side Request Forgery (SSRF) via Placeholders:**
+  A regex `pattern` on a `{settings.x}`, `{connect.x}`, or `{connection.x}` placeholder that is too loose (e.g. permitting unescaped dots, arbitrary subdomains, or external host injection).
+- **Cryptographic Webhook Forgery:**
+  A `webhooks.signature` recipe that misconfigures the HMAC algorithm, signed string template, or timestamp tolerance window, enabling unauthenticated or replayed deliveries to pass verification.
+- **Insecure Developer Guidance:**
+  Instructions in a `setup.md` guide that advise developers to weaken application security (e.g., placing secrets in client-side code, using insecure redirect URIs, or disabling PKCE unnecessarily).
 
-- The vendors' own services and APIs: report those to the vendor.
-- Applications that customers build on Kirak.
-- Testing against any account, app or data that is not your own.
+---
+
+## Vulnerabilities in the Kirak Runtime
+
+Vulnerabilities within the core Kirak runtime engine (how Kirak enforces profiles, encrypts tokens in the database, or proxies requests) are governed by the primary Kirak Security Policy:
+[https://github.com/kirak-io/kirak/blob/main/SECURITY.md](https://github.com/kirak-io/kirak/blob/main/SECURITY.md).
+
+The same security commitments, disclosure timelines, and safe harbor terms apply across all Kirak repositories.
+
+---
+
+## Our Commitments & Response Timeline
+
+When you report a vulnerability in good faith, we commit to the following:
+
+| Milestone | Expected Response Window |
+|---|---|
+| **Acknowledgment** | Within **3 business days** of receipt. |
+| **Initial Assessment** | Within **10 business days**, confirming validity and provisional severity. |
+| **Progress Updates** | Regular status updates as a fix is developed and verified. |
+| **Public Credit** | Public recognition in the release notes and advisory (if desired). |
+
+*Note: Kirak does not operate a paid bug bounty program at this time.*
+
+---
+
+## Safe Harbor
+
+Kirak considers security research conducted under this policy to be authorized. If you make a good-faith effort to comply with this policy during your research:
+- We will not pursue civil or criminal action against you for accidental, good-faith violations.
+- We will work with you to understand and resolve the issue quickly.
+- We request that you give us a reasonable amount of time to remediate the vulnerability before publicly disclosing it.
+
+---
+
+## Out of Scope
+
+The following areas are strictly out of scope:
+- Vulnerabilities within the third-party vendors' own cloud infrastructure, APIs, or developer portals (please report these directly to the respective vendor).
+- Custom applications developed by end-users or organizations using Kirak.
+- Testing, accessing, or degrading accounts, applications, or data that you do not personally own or have explicit authorization to test.
+- Denial of Service (DoS/DDoS) attacks against Kirak services or third-party vendor APIs.

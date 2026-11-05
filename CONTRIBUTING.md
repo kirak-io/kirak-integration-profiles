@@ -1,159 +1,191 @@
-# Contributing a profile
+# Contributing to Kirak Integration Profiles
 
-Thank you for helping Kirak connect to more services. This repository takes pull requests that add
-a profile, fix one, or improve a setup guide.
+Thank you for helping expand the Kirak integration ecosystem! This repository welcomes community contributions: adding new service profiles, updating existing integrations, and improving setup guides.
 
-By participating you agree to our [Code of Conduct](CODE_OF_CONDUCT.md). Security problems in a
-profile go to security@kirak.io, not a public issue: see [SECURITY.md](SECURITY.md).
+By participating, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md). Suspected security vulnerabilities must be reported privately to **security@kirak.io** rather than via public issues: see [SECURITY.md](SECURITY.md).
 
-## Ways to contribute
+---
 
-- **Report a wrong or outdated profile**: open an issue with the "Profile issue" form.
-- **Ask for a service**: open an issue with the "New profile request" form.
-- **Add or fix a profile**: open a pull request (see below). For a fix, GitHub's web editor on the
-  file is enough.
+## What Belongs Here?
 
-## Adding a profile
+Before starting work, ensure the target service belongs in the **Integrations Module**:
 
-1. Copy `template/` to `profiles/<name>/`. `<name>` is lowercase (`a-z`, `0-9`, `_`, `-`) and is the
-   name people write in kirak.json, so pick the service's plain name: `pipedrive`, not
-   `pipedrive-crm-oauth`.
-2. Fill in `profile.json` from the vendor's documentation. The fields are described in the
-   [integrations module docs](https://kirak.io/docs/modules/integrations/) and in
-   `schema/profile.schema.json`. Set `docs_url` to the page you checked the facts against.
-3. Fill in `meta.json` (below).
-4. Write `setup.md` (below).
-5. Run the checks: `pip install jsonschema` then `python scripts/validate.py`.
-6. Open a pull request. Say whether you tested a real connect with your own vendor account.
+- **Integration Profiles (This Repository):** Third-party SaaS platforms and APIs where *each application user or tenant connects with their own account* (e.g., GitHub, Linear, Slack, HubSpot, Jira, Shopify, QuickBooks, Discord).
+- **Kirak Core Modules (`kirak-core`):** Application-level infrastructure services (Payments, Notifications, Cloud Storage, Vector Databases, AI Models, and Background Schedulers) are built into the core framework. Do not build integration profiles for them.
 
-### profile.json rules that matter most
+---
 
-- Every host in `api.base_url`, `api.allowed_hosts` and the OAuth URLs must belong to the vendor.
-  A token is sent to these hosts.
-- A placeholder (`{settings.x}`, `{connect.x}`, `{connection.x}`) must be declared under its
-  section with a `pattern` that keeps the value to the vendor's own host names.
-- `verify` is one cheap read that proves a connection works, such as "get the current user".
-- `notes` are plain-language quirks for people and AI agents: token lifetimes, rate limits,
-  anything that surprised you.
+## Ways to Contribute
 
-### meta.json
+1. **Add a New Profile:** Build a profile bundle for a service not yet in Kirak.
+2. **Update an Existing Profile:** Update endpoints, add newly published scopes, adjust pagination/rate-limit headers, or update API versions.
+3. **Improve Setup Guides:** Enhance `setup.md` instructions with clear console steps and screenshots.
+4. **Report Outdated Profiles:** [Open an issue](https://github.com/kirak-io/kirak-integrations-profile/issues) if a vendor has deprecated an endpoint or changed their OAuth flow.
+
+---
+
+## Step-by-Step Contribution Guide
+
+### 1. Check for Existing Profiles
+- Search the `profiles/` directory in this repository.
+- Run `kirak catalog --json` to verify the provider is not already bundled inside Kirak Core.
+- If the service already exists, improve the existing profile rather than creating a duplicate.
+
+### 2. Scaffold from the Template
+Choose a clean, lowercase name matching the provider's standard brand (`a-z`, `0-9`, `_`, `-`), such as `linear` or `hubspot` (not `linear-api-oauth`). Copy the template folder:
+
+```bash
+cp -r template/ profiles/<name>/
+```
+
+### 3. Author `profile.json`
+`profile.json` is the technical contract executed by the Kirak runtime. Every fact must come directly from official vendor documentation.
+
+> [!TIP]
+> If you are using an AI coding agent or want a deep architectural walkthrough of how Kirak parses every section (OAuth2, PKCE, Private Key JWT, dynamic SSRF regexes, multi-tenant `sites`, rate limits, pagination, and webhooks), consult **[AGENTS.md](AGENTS.md)**.
+
+#### Core Rules that Matter Most:
+- **Vendor Host Boundaries:** Every host in `api.base_url`, `api.allowed_hosts`, and OAuth URLs must belong strictly to the vendor. A user's bearer token is sent to these endpoints.
+- **Strict Regex Patterns:** Every placeholder (`{settings.x}`, `{connect.x}`, `{connection.x}`) must have a strict regex pattern (e.g. `^[a-zA-Z0-9-]{1,63}$`) to prevent SSRF and token leakage.
+- **Connect vs. Connection:** Parameters passed during connect (`{connect.x}`) are ephemeral and disappear after the code exchange. Any value needed later (`refresh_url`, `api.base_url`) must be stored in `connection` using `"from": "connect"`.
+- **Minimal Default Scopes:** `scopes.default` must contain only the minimal permissions necessary for basic read operations and `verify`.
+- **Honest Testing Status:** The last line of `notes` must state the verification status:
+  `"Written from the vendor docs on YYYY-MM-DD; not yet checked against a live account."`
+
+---
+
+### 4. Author `meta.json`
+`meta.json` configures the listing on [kirak.io/integrations](https://kirak.io/integrations):
 
 ```json
 {
-  "description": "One sentence: what a user connects and what an app can do with it.",
-  "category": "crm",
-  "tags": ["contacts", "deals"],
-  "maintainer": {"type": "community", "github": "your-github-name"},
-  "free_plan": false
+  "description": "Connect to Linear to manage issues, track team roadmaps, and sync sprints.",
+  "category": "project-management",
+  "tags": ["issues", "roadmaps", "sprints"],
+  "maintainer": {
+    "type": "community",
+    "github": "your-github-username"
+  }
 }
 ```
 
-| Field | What to put |
-| --- | --- |
-| `description` | 10 to 160 characters, shown on the directory card. |
-| `category` | One of the categories below, for the product's main job. |
-| `tags` | Up to 8 search terms, lowercase kebab-case (`email-marketing`). Do not repeat the category. |
-| `maintainer.type` | `community` for you. `vendor` only if you work for the service and your team will answer issues. `official` is for Kirak. |
-| `maintainer.github` | The GitHub user or organisation that answers issues about this profile. |
-| `free_plan` | Leave it `false`. A Kirak maintainer decides it at review (see "Free plan" below). |
-| `logo_domain` | Optional. Only if the profile's `website` would give the wrong icon, such as a shared parent domain. |
-| `logo_source` | Only with a `logo.svg`: the vendor's brand page or press kit you took it from. |
+| Field | Description & Rules |
+|---|---|
+| `description` | 10 to 160 characters describing what a user connects and what an application can do. |
+| `category` | Must match one of the 18 approved categories in the table below. |
+| `tags` | Up to 8 lowercase kebab-case search terms (`email-marketing`). Do not repeat the category name. |
+| `maintainer.type` | Set to `"community"`. (`"vendor"` is reserved for official vendor teams; `"official"` is for Kirak maintainers). |
+| `maintainer.github` | GitHub username or organization responsible for reviewing community issues for this profile. |
+| `logo_domain` | *(Optional)* If the profile's `website` would yield the wrong favicon (e.g. shared parent domain). |
+| `logo_source` | *(Mandatory if `logo.svg` is present)* URL to vendor's official press kit or brand page. |
 
-Categories:
+#### Approved Categories:
 
-| Category | For |
-| --- | --- |
-| `crm` | CRM, sales engagement, call recording |
-| `finance` | Accounting, invoicing, expenses, banking |
-| `commerce` | Stores, marketplaces, carts |
-| `marketing` | Email marketing, ads, forms, SEO |
-| `communication` | Chat, meetings, SMS, phone |
-| `workspace` | Office suites that span mail, calendar, files and docs |
-| `project-management` | Issue trackers, tasks, roadmaps |
-| `knowledge` | Wikis, notes, knowledge bases |
-| `files` | File storage and sharing, e-signature |
-| `data` | No-code databases, spreadsheets, BI data sources |
-| `developer-tools` | Code hosting, CI, hosting, error tracking |
-| `support` | Help desks, live chat, ticketing |
-| `hr` | HRIS, payroll, applicant tracking |
-| `analytics` | Product and web analytics |
-| `content` | CMS, design, video |
-| `social` | Social networks and publishing |
-| `ai` | Model APIs a user brings their own key for |
-| `other` | Anything that fits nowhere above |
+| Category | Typical Integration Targets |
+|---|---|
+| `crm` | CRM systems, sales engagement, call logging, leads |
+| `finance` | Accounting, invoicing, corporate expenses, banking |
+| `commerce` | Online stores, marketplaces, shopping carts, orders |
+| `marketing` | Email marketing, campaigns, ads, lead generation, SEO |
+| `communication` | Team chat, messaging, video meetings, SMS, telephony |
+| `workspace` | Productivity suites spanning email, calendars, docs |
+| `project-management` | Issue trackers, task boards, sprint planning, roadmaps |
+| `knowledge` | Team wikis, note-taking apps, documentation bases |
+| `files` | Cloud file management, asset sharing, e-signatures |
+| `data` | Spreadsheets, no-code databases, BI analytics |
+| `developer-tools` | Source code repositories, CI/CD, error tracking |
+| `support` | Customer ticketing, live chat, help desks |
+| `hr` | HRIS, payroll, applicant tracking, recruitment |
+| `analytics` | Web analytics, product metrics, behavioral data |
+| `content` | Headless CMS, creative design tools, video platforms |
+| `social` | Social networks, content scheduling, publishing |
+| `ai` | External AI APIs where users supply their own keys |
+| `other` | Specialized services fitting none of the above |
 
-Payments, notifications, file storage for the app itself, vector stores and AI models are Kirak
-modules. A profile is for a service each *user* connects with their own account.
-
-### setup.md
-
-Step-by-step instructions for getting credentials in the vendor's console. Start with frontmatter
-that links the vendor's own guide:
-
-```markdown
----
-provider_docs: https://developers.example.com/oauth
 ---
 
-1. Open the developer console and create an app.
-2. Set the redirect URL to `{{redirect_uri}}`.
-3. Add these scopes: {{scopes}}
-4. Put the client ID in kirak.json as `{{kirak_json.client_id}}`, and the secret in the
-   environment as `{{env.client_secret}}`.
+### 5. Author `setup.md`
+`setup.md` is a human-readable walkthrough explaining how developers configure credentials in the vendor's developer console.
+
+#### Rules for `setup.md`:
+1. **Mandatory Frontmatter:** Must begin with `provider_docs: https://...` pointing to the vendor's official setup guide.
+2. **Zero Raw HTML:** HTML tags (`<details>`, `<summary>`, `<br>`, `<img>`) are strictly prohibited and rejected by validation.
+3. **Whitelisted Placeholders Only:** Never write hardcoded URLs or dummy keys. Use these dynamic placeholders:
+
+| Placeholder | Rendered Output on kirak.io |
+|---|---|
+| `{{redirect_uri}}` | `https://<your-app>/integrations/<name>/callback` |
+| `{{instance}}` | The integration instance name configured in `kirak.json` |
+| `{{kirak_json.client_id}}` | Where the client ID goes in `kirak.json` (OAuth2) |
+| `{{env.client_secret}}` | Name of the environment variable for client secret |
+| `{{env.api_key}}` | Name of the environment variable for API key |
+| `{{env.webhook_secret}}` | Name of the environment variable for webhook signing secret |
+| `{{env.private_key}}` | Name of the environment variable for private key JWT |
+| `{{scopes}}` | Rendered list of default scopes and their descriptions |
+| `{{kirak_json.settings.<key>}}` | Setting key configured under the instance in `kirak.json` |
+
+#### Screenshots:
+Screenshots are optional and must be placed in `profiles/<name>/images/` (PNG, JPEG, WebP, or SVG, under 300 KB each). Reference them with standard markdown: `![Console Setup](images/step-1.png)`. Never capture real client secrets or personal data.
+
+---
+
+### 6. Logos (`logo.svg`, Optional)
+By default, the directory automatically fetches the service's favicon from `website`.
+If the favicon is unrepresentative and the vendor publishes an official SVG:
+- Place it at `profiles/<name>/logo.svg`.
+- Must be smaller than **32 KB**.
+- Must contain a valid `<svg>` root element with `viewBox`.
+- Strictly forbidden: `<script>`, `<image>`, `data:image/` inline base64, `<foreignObject>`, `href="http..."`, or `onload=` handlers.
+- Document `logo_source` in `meta.json`.
+
+---
+
+## Testing & Validation
+
+Before opening a pull request, run the repository validation suite:
+
+```bash
+# Install schema dependencies
+pip install "jsonschema>=4.18"
+
+# Validate all profile folders
+python scripts/validate.py
 ```
 
-Never write key names, URLs or scopes by hand: use these placeholders, which kirak.io fills in from
-the profile. The checks fail on an unknown one.
+Validation verifies:
+- JSON syntax and compliance with `schema/profile.schema.json` and `schema/meta.schema.json`.
+- Required files are present (`profile.json`, `meta.json`, `setup.md`).
+- All `setup.md` placeholders belong to the allowed whitelist.
+- No raw HTML exists outside code fences.
+- SVG logo sanitization constraints are satisfied.
 
-| Placeholder | Becomes |
-| --- | --- |
-| `{{redirect_uri}}` | `https://<your-app>/integrations/<name>/callback` |
-| `{{instance}}` | The integration's name in kirak.json |
-| `{{kirak_json.client_id}}` | Where the client ID goes in kirak.json (oauth2) |
-| `{{kirak_json.settings.<key>}}` | Where a profile setting goes in kirak.json |
-| `{{env.client_secret}}` | The client secret's environment variable (oauth2) |
-| `{{env.api_key}}` | The API key's environment variable (api_key) |
-| `{{env.webhook_secret}}` | The webhook secret's environment variable, when the profile signs webhooks with one |
-| `{{scopes}}` | The profile's default scopes, with what each one means |
+If you have a local checkout of the Kirak runtime (`kirak-core`), run with `PYTHONPATH` to execute runtime-level checks:
 
-Plain Markdown only: no HTML, no MDX. Screenshots go in `images/` (PNG, JPEG, WebP or SVG, up to
-300 KB each) and are linked as `![What it shows](images/step-2.png)`. Do not put secrets, real
-client IDs or personal data in a screenshot.
+```bash
+PYTHONPATH=/path/to/kirak-core python scripts/validate.py
+```
 
-### Logos
+---
 
-You do not need to add a logo. The directory uses the service's own website icon, fetched when
-kirak.io is built. Add a `logo.svg` only if that icon is wrong and the vendor publishes an official
-SVG: take it unmodified from their brand page, set `logo_source`, and keep it under 32 KB with no
-scripts, embedded images or external links. Logos are trademarks of their owners and are not
-covered by this repository's licence: see [TRADEMARKS.md](TRADEMARKS.md).
+## Submitting Your Pull Request
 
-## Free plan
+### 1. Developer Certificate of Origin (DCO) Sign-off
+Kirak requires a Developer Certificate of Origin (DCO) sign-off on every commit. This certifies that you authored or have the legal right to submit the contribution under the Apache License 2.0.
 
-Apps on the Kirak Free plan can only call allow-listed hosts. `free_plan: true` puts the hosts in
-the profile's `profile.json` on that list. A Kirak maintainer sets the field at review, editing your
-pull request if needed; the checks post the hosts it would allow on every pull request that changes
-it. A profile whose API host is known only when a user connects (a per-customer subdomain) cannot
-be on the Free plan until Kirak adds a rule for that vendor.
+Sign off your commit using the `-s` flag:
 
-## Review
+```bash
+git commit -s -m "feat(profiles): add Linear integration profile"
+```
 
-Kirak maintainers review every pull request and may edit it before merging, including `free_plan`,
-`maintainer` and the description. Merged profiles appear on kirak.io at the next site build. A
-community profile is not bundled into Kirak unless Kirak decides to, at a release.
+This appends a sign-off line:
+```text
+Signed-off-by: Jane Developer <jane@example.com>
+```
 
-## Sign off your commits (Developer Certificate of Origin)
-
-This repository uses the **Developer Certificate of Origin (DCO)**, the same as the Kirak runtime:
-a statement that you have the right to submit your contribution. It is **not** a copyright
-assignment; you keep the copyright, and your contribution is licensed under the Apache License 2.0.
-
-Add a `Signed-off-by` line to each commit with `git commit -s`. The name and email must match your
-commit author and be a real identity. By signing off you certify the statement in the [DCO](DCO)
-file. Edits made in GitHub's web editor need the sign-off line added to the commit message.
-
-## License of contributions
-
-By contributing, you agree that your contributions are licensed under the **Apache License 2.0**
-(see [LICENSE.md](LICENSE.md)). This does not apply to third-party logos, which you may only add as
-described under "Logos".
+### 2. Pull Request Description
+In your pull request:
+- Link the vendor's API documentation pages used to build the profile.
+- Confirm whether `python scripts/validate.py` passed cleanly.
+- State whether you tested the profile against a live vendor account.
+- Note any vendor quirks or schema gaps encountered.

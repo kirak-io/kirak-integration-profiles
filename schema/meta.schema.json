@@ -5,7 +5,7 @@
   "description": "What the kirak.io integrations directory shows about a profile, beyond the profile itself. The runtime never reads this file. Title, website, docs link, scopes, notes and examples come from profile.json and are not repeated here.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["description", "category", "maintainer", "free_plan"],
+  "required": ["description", "category", "maintainer"],
   "properties": {
     "description": {
       "type": "string",
@@ -43,10 +43,6 @@
           "description": "The GitHub user or organisation that answers issues about this profile."
         }
       }
-    },
-    "free_plan": {
-      "type": "boolean",
-      "description": "Whether the profile works on the Kirak Free plan, whose outbound requests reach only allow-listed hosts. Set by a Kirak maintainer at review, not by the contributor."
     },
     "logo_domain": {
       "type": "string",

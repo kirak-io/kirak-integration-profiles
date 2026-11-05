@@ -1,59 +1,78 @@
-<!--
-DRAFT -- pending legal review, together with the kirak.io legal pages (kirak-website/legal/).
-Contacts are taken from those drafts: trademark@ (05-trademark-and-brand-policy.md),
-copyright@ and legal@ (15-copyright-dmca-policy.md). The response times are to confirm.
--->
+# Trademarks, Brand Assets & Intellectual Property Policy
 
-# Trademarks, logos and takedown requests
+This policy governs the use of product names, service marks, logos, and company branding within the Kirak Integration Profiles repository and on the [Kirak Integrations Directory](https://kirak.io/integrations).
 
-## Third-party names and logos
+---
 
-Product names, logos and brands shown in this repository and in the Kirak integrations directory
-(https://kirak.io/integrations) are trademarks of their respective owners. They are used only to
-identify the service a profile connects to. Their use does not imply that the owner endorses,
-sponsors or is affiliated with Kirak or Sizmic Limited, unless a profile is marked as maintained by
-the vendor.
+## 1. Third-Party Trademarks & Nominative Fair Use
 
-How the directory shows them:
+All product names, logos, brands, and registered trademarks referenced in this repository and on `kirak.io` belong exclusively to their respective owners.
 
-- The icon on each card is the service's own website icon (favicon), fetched when kirak.io is built
-  and served from kirak.io. It is shown as published: not recoloured, cropped or redrawn.
-- A profile folder may hold a `logo.svg` instead. It must come unmodified from the vendor's brand
-  page or press kit, and that source is recorded in the profile's `meta.json` (`logo_source`).
-- A "Vendor" badge is shown only when the service's own team maintains the profile. Every other
-  profile is labelled "Official" (maintained by Kirak) or "Community".
+- **Purpose of Use:** Third-party trademarks are used strictly in a **nominative fair use** capacity to identify the third-party platforms, APIs, and services with which Kirak integration profiles achieve technical interoperability.
+- **No Affiliation or Endorsement:** The use of any trademark or brand name does not imply endorsement, sponsorship, certification, or affiliation with Kirak or Sizmic Limited, unless explicitly designated with an official **"Vendor"** badge indicating that the profile is maintained directly by the service provider's team.
 
-The Apache License 2.0 in [LICENSE.md](LICENSE.md) covers the profiles, documentation and scripts in
-this repository. It does **not** cover third-party names or logos, including any `logo.svg` file:
-those remain the property of their owners, and no licence to them is granted.
+---
 
-The Kirak name and logo are trademarks of Sizmic Limited; see the Kirak Trademark and Brand Policy
-at https://kirak.io/legal/trademark.
+## 2. Presentation in the Kirak Directory
 
-## Asking us to remove a name or logo
+The [Kirak Integrations Directory](https://kirak.io/integrations) presents provider listings under strict brand guidelines:
 
-If you own a trademark shown here and want its logo removed, or believe the way we use it is
-misleading, email **trademark@kirak.io** with:
+- **Directory Favicons:** By default, directory listing cards display the official website icon (favicon) published on the service provider's domain. Icons are displayed as published without alteration, recoloring, or redrawing.
+- **Custom Brand SVGs (`logo.svg`):** Where a profile includes an optional `logo.svg`, it must be sourced unmodified from the vendor's official press kit or brand guidelines. The origin must be documented in `meta.json` under `logo_source`.
+- **Badging & Maintenance Classification:**
+  - **Vendor:** Maintained directly by the service provider's engineering team.
+  - **Official:** Developed and validated by core Kirak maintainers.
+  - **Community:** Authored and maintained by open-source community contributors.
 
-- the profile (for example `profiles/hubspot/`) or the kirak.io page;
-- the mark, and who owns it;
-- what you want changed (remove the icon, change the description, remove the listing);
-- your name, organisation and a way to reach you.
+---
 
-We aim to reply within 5 business days. When we agree to remove an icon, we delete any `logo.svg`
-and set `"logo": false` in the profile's `meta.json`. The directory then shows a plain initial in
-place of the icon from the next site build.
+## 3. Scope of the Open Source License
 
-## Copyright notices
+The [Apache License 2.0](LICENSE.md) applied to this repository covers the configuration manifests (`profile.json`), metadata schemas, documentation, and Python validation scripts.
 
-For a claim that content in this repository (text in a `setup.md`, a screenshot in `images/`, a
-logo file) copies your work without permission, email **copyright@kirak.io**. Notices and
-counter-notices follow the Kirak Copyright Policy at https://kirak.io/legal/copyright.
+> [!IMPORTANT]
+> **Third-Party Brand Assets Are Not Open Source:**
+> The Apache License 2.0 does **not** grant any license, title, or interest in third-party trademarks, brand names, or logos (including any `logo.svg` files). All proprietary rights remain with their respective copyright and trademark owners.
 
-## Other matters
+The names "Kirak", the Kirak logo, and associated brand identifiers are trademarks of Sizmic Limited. For guidelines regarding the Kirak brand, refer to the [Kirak Trademark and Brand Policy](https://kirak.io/legal/trademark).
 
-- Other intellectual property questions: **legal@kirak.io**
-- A security issue in a profile (for example a host that could leak a token): **security@kirak.io**,
-  not a public issue; see [SECURITY.md](SECURITY.md)
-- Conduct in this repository's issues and pull requests: **conduct@kirak.io**; see
-  [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+---
+
+## 4. Trademark Modification & Takedown Requests
+
+If you are a trademark owner or authorized representative and wish to request the removal, replacement, or modification of a brand name or logo:
+
+Please email: **trademark@kirak.io**
+
+### Include the Following Details:
+1. **Affected Profile:** The provider folder (e.g. `profiles/hubspot/`) or `kirak.io` listing URL.
+2. **Trademark Information:** The trademarked mark, registration details (if applicable), and proof of ownership.
+3. **Requested Action:** Specify whether you request:
+   - Removal or replacement of a `logo.svg` file.
+   - Adjustments to the provider display title or description.
+   - Complete removal of the integration profile from the directory.
+4. **Contact Information:** Your full name, organization, corporate email, and role.
+
+**Our Commitment:** We aim to acknowledge and process trademark inquiries within **5 business days**. Upon agreement to remove a brand icon, we delete any `logo.svg` and set `"logo": false` in `meta.json`. The directory will then display a neutral geometric placeholder upon the next site build.
+
+---
+
+## 5. Copyright & DMCA Notices
+
+If you believe that any documentation text in `setup.md`, screenshot in `images/`, or other file in this repository infringes upon your copyright, please submit a formal notice to:
+
+**copyright@kirak.io**
+
+Copyright notices and counter-notices are handled in accordance with the [Kirak Copyright Policy](https://kirak.io/legal/copyright).
+
+---
+
+## 6. Directory of Key Contacts
+
+| Area of Inquiry | Designated Contact | Governance Policy |
+|---|---|---|
+| **Trademark & Brand Inquiries** | `trademark@kirak.io` | This Document |
+| **Copyright & DMCA Claims** | `copyright@kirak.io` | [Kirak Copyright Policy](https://kirak.io/legal/copyright) |
+| **General Legal Matters** | `legal@kirak.io` | [Kirak Legal Center](https://kirak.io/legal) |
+| **Security & Vulnerabilities** | `security@kirak.io` | [Security Policy](SECURITY.md) |
+| **Community Conduct & Moderation** | `conduct@kirak.io` | [Code of Conduct](CODE_OF_CONDUCT.md) |

@@ -7,7 +7,8 @@
   "auth": {
     "type": "api_key",
     "key": {
-      "in": "basic"
+      "in": "basic",
+      "username": "{settings.account_sid}"
     }
   },
   "settings": {
@@ -34,18 +35,22 @@
     "path": "/Messages.json?PageSize=1"
   },
   "webhooks": {
+    "format": "form",
     "secret": "webhook_secret",
     "signature": {
       "header": "X-Twilio-Signature",
       "algorithm": "hmac-sha1",
       "encoding": "base64",
-      "signed": "{url}"
+      "signed": "{url}{form_sorted}"
+    },
+    "event": {
+      "path": "MessageStatus"
     }
   },
   "notes": [
-    "Calls use HTTP Basic with the Account SID as the user name and the Auth Token (or an API key SID and secret) as the password; Kirak's basic placement sends the key as the user name, so calls are refused until LT-350.",
-    "Webhooks (status callbacks, incoming messages) are form-encoded, not JSON, and signed with HMAC-SHA1 (base64) over the URL followed by every form field, sorted by name, as name+value; Kirak signs only the URL and reads only JSON bodies (LT-351). The secret is the Auth Token: put it in the webhook secret too.",
-    "The signed URL must be the public one Twilio called; behind a proxy Kirak signs the URL it received (LT-353).",
+    "Calls use HTTP Basic with the Account SID as the user name and the Auth Token as the password (auth.key username {settings.account_sid}).",
+    "Webhooks (status callbacks, incoming messages) are form-encoded and signed with HMAC-SHA1 (base64) over the URL followed by every field sorted by name: signed {url}{form_sorted}. The URL is the app's public one (base_url). The secret is the Auth Token: put it in the webhook secret too.",
+    "A status callback's event name is its MessageStatus (queued, sent, delivered); an incoming message has none. A repeat is caught by the body's hash.",
     "next_page_uri is a path from the API root (/2010-04-01/...).",
     "Written from the vendor docs on 2026-11-03; not yet checked against a live account."
   ]

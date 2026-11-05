@@ -32,7 +32,8 @@
           "description": "How a service that does not follow RFC 7009 revokes a token at disconnect. Every field is optional; the defaults are the RFC 7009 request. The token is never put in the URL.",
           "properties": {
             "method": {"enum": ["POST", "DELETE"], "description": "HTTP method. Default POST."},
-            "client_auth": {"enum": ["basic", "body", "none"], "description": "How the client id and secret go: HTTP Basic, in the body, or not at all. Default: as token_auth."},
+            "client_auth": {"enum": ["basic", "body", "none", "secret_header"], "description": "How the client id and secret go: HTTP Basic, in the body, not at all, or secret_header: the secret in the Authorization header after secret_prefix and the client id in the body (Square: Authorization: Client <secret>). Default: as token_auth."},
+            "secret_prefix": {"type": "string", "minLength": 1, "description": "With client_auth secret_header: the text before the secret, such as 'Client '."},
             "credential": {"enum": ["bearer"], "description": "bearer: the token itself authorizes the call, in Authorization: Bearer (Dropbox, Slack). Then the body does not carry it."},
             "format": {"enum": ["form", "json", "none"], "description": "How the body is sent: form (default), json, or no body (with credential bearer)."},
             "token_param": {"type": "string", "minLength": 1, "description": "The body field that holds the token. Default token."},
@@ -63,12 +64,12 @@
         },
         "check": {"enum": ["code", "client_credentials", "none"], "description": "How `kirak integrations check` proves the client credentials: code (default) sends a code that cannot be valid, for a service that checks the client before the code; client_credentials sends a client_credentials grant; none means no request proves them (the check reports unverified)."},
         "token_format": {"enum": ["form", "json"], "description": "How the token request body is sent. Default form."},
-        "token_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the access token sits in the token response, dotted, e.g. authed_user.access_token. Default access_token."},
-        "refresh_token_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the refresh token sits in the token response, dotted from the top. Default: refresh_token next to the access token."},
-        "expires_in_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the access token's lifetime in seconds sits in the token response, dotted from the top. Default: expires_in next to the access token."},
-        "expires_at_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the access token's expiry as a Unix epoch sits in the token response, dotted from the top, for a service that sends a time instead of a lifetime. Used when no lifetime is found."},
-        "scope_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the granted scopes sit in the token response, dotted from the top. Default: scope next to the access token."},
-        "refresh_expires_in_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the refresh token's lifetime in seconds sits in the token response, dotted from the top (QuickBooks: x_refresh_token_expires_in). Default: refresh_token_expires_in next to the access token."},
+        "token_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the access token sits in the token response, dotted, e.g. authed_user.access_token. Default access_token."},
+        "refresh_token_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the refresh token sits in the token response, dotted from the top. Default: refresh_token next to the access token."},
+        "expires_in_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the access token's lifetime in seconds sits in the token response, dotted from the top. Default: expires_in next to the access token."},
+        "expires_at_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the access token's expiry sits in the token response, dotted from the top, for a service that sends a time instead of a lifetime: a Unix epoch, or an ISO 8601 time (Square). Used when no lifetime is found."},
+        "scope_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the granted scopes sit in the token response, dotted from the top. Default: scope next to the access token."},
+        "refresh_expires_in_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Where the refresh token's lifetime in seconds sits in the token response, dotted from the top (QuickBooks: x_refresh_token_expires_in). Default: refresh_token_expires_in next to the access token."},
         "refresh_token_lifetime_days": {"type": "integer", "minimum": 1, "maximum": 3650, "description": "How long a refresh token lasts when the response does not say, counted from each response that returns one (Xero: 60). Without it and without the response field, the expiry is not known."},
         "scope_param": {"description": "The authorize parameter that carries the scopes: a name such as \"scope\" (default) or \"user_scope\", or false when scopes are set at app registration (Notion).", "anyOf": [{"type": "string", "pattern": "^[a-z_]+$"}, {"const": false}]},
         "scope_separator": {"type": "string", "minLength": 1, "maxLength": 2, "description": "What separates scopes in the scope parameter. Default a space."},
@@ -80,7 +81,7 @@
           "description": "When the token response has no expires_in, where to read the expiry: a URL (may hold placeholders) and a dotted JSON path. The value is seconds from now.",
           "properties": {
             "url": {"$ref": "#/definitions/endpoint"},
-            "path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the expiry value in that response, in seconds from now."}
+            "path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the expiry value in that response, in seconds from now."}
           }
         },
         "key": {
@@ -92,7 +93,8 @@
             "in": {"enum": ["header", "query", "basic"], "description": "Where the key goes: a header, the query string, or HTTP Basic with the key as the user name (BambooHR, Freshdesk)."},
             "name": {"type": "string", "minLength": 1, "description": "The header or query parameter name that carries the key. Required for header and query."},
             "prefix": {"type": "string", "description": "Text put in front of the key, such as Bearer with a trailing space (header only)."},
-            "password": {"type": "string", "description": "basic only: the fixed password sent with the key, such as X. Default empty."}
+            "password": {"type": "string", "description": "basic only: the fixed password sent with the key, such as X. Default empty."},
+            "username": {"type": "string", "minLength": 1, "description": "basic only: the user name, for a service that takes the key as the password: fixed text (Mailgun's api) or a {settings.x} placeholder (Twilio's Account SID). password is then not used."}
           },
           "if": {"properties": {"in": {"enum": ["header", "query"]}}},
           "then": {"required": ["name"]}
@@ -145,11 +147,11 @@
         "url": {"$ref": "#/definitions/endpoint", "description": "The URL that lists the sites, called with the new access token."},
         "method": {"enum": ["GET", "POST"], "description": "The HTTP method. Default GET."},
         "body": {"type": "object", "description": "A JSON body sent with POST. Fixed text: no placeholders are filled in it."},
-        "items_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the list in the response. Default: the response is the list."},
+        "items_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the list in the response. Default: the response is the list."},
         "where": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "number", "boolean"]}, "description": "Keep only the items whose fields have these values, by dotted path, such as {\"product\": \"harvest\"} (Harvest's accounts of Forecast are left out)."},
-        "id": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in a site's item to its id."},
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in a site's item to its id."},
         "label": {"type": "string", "description": "The site's name shown to users: a dotted path in its item, or a template of paths in braces."},
-        "default": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in a site's item to a field that is true for the default site. Without it, or when no site has it, the first is the default."}
+        "default": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in a site's item to a field that is true for the default site. Without it, or when no site has it, the first is the default."}
       }
     },
     "connection": {
@@ -161,7 +163,7 @@
         "required": ["from"],
         "properties": {
           "from": {"enum": ["token", "callback", "connect", "request", "site"], "description": "Where the value comes from: the token, the callback, the connect call, a request, or the connection's active site (path read in the site's item; the profile needs a sites section)."},
-          "path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the source to read the value from. A step may pick a list item by a field: accounts[is_default=true].base_uri."},
+          "path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the source to read the value from. A step may pick a list item by a field: accounts[is_default=true].base_uri."},
           "key": {"type": "string", "description": "Name of the query parameter or field to read the value from."},
           "url": {"$ref": "#/definitions/endpoint"},
           "method": {"enum": ["GET", "POST"], "description": "For from request: the HTTP method. Default GET."},
@@ -179,8 +181,8 @@
       "properties": {
         "from": {"enum": ["id_token", "token", "connection", "request"], "description": "Where the account id comes from: the id token, the token response, the connection, or a request."},
         "url": {"$ref": "#/definitions/endpoint", "description": "For from request: the endpoint to read the account from."}, "method": {"enum": ["GET", "POST"], "description": "For from request: the HTTP method, POST for a service whose endpoints take POST only (Dropbox). Default GET."},
-        "id": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the account id in that source."},
-        "label": {"type": "string", "pattern": "^([A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*|[^{}]*(\\{[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*\\}[^{}]*)+)$", "description": "A label for the account shown to users: a dotted path (email), or a template of dotted paths in braces ({first_name} {last_name}). A missing value is left out; an empty label is none."},
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the account id in that source."},
+        "label": {"type": "string", "pattern": "^([A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*|[^{}]*(\\{[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*\\}[^{}]*)+)$", "description": "A label for the account shown to users: a dotted path (email), or a template of dotted paths in braces ({first_name} {last_name}). A missing value is left out; an empty label is none."},
         "body": {"type": "object", "description": "For from request: a JSON body sent with POST, such as a GraphQL query ({\"query\": \"{ viewer { id email } }\"}). Fixed text: no placeholders are filled in it."}
       },
       "dependencies": {"body": {"required": ["method"], "properties": {"method": {"const": "POST", "description": "A body is sent with POST only."}}}}
@@ -220,10 +222,10 @@
         "next": {"type": "string", "minLength": 1, "description": "The response field that holds the next cursor or URL."},
         "size_param": {"type": "string", "minLength": 1, "description": "The query parameter that sets the page size."},
         "max_size": {"type": "integer", "minimum": 1, "description": "The largest page size the service allows."},
-        "items_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the list of items in the response body."},
+        "items_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the list of items in the response body."},
         "offset_param": {"type": "string", "minLength": 1, "description": "The query parameter that sets the offset (offset style)."},
         "total": {"type": "string", "minLength": 1, "description": "The response field that holds the total count, when the service reports one."},
-        "more": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "A response field that is true while more pages follow (Dropbox and Notion: has_more). When set, paging stops once it is not true, even if a cursor came back."},
+        "more": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "A response field that is true while more pages follow (Dropbox and Notion: has_more). When set, paging stops once it is not true, even if a cursor came back."},
         "continue_path": {"type": "string", "pattern": "^/", "description": "Cursor style with a body: the path the following pages are posted to, with only the cursor in the body (Dropbox's /files/list_folder/continue). Without it, the next page goes to the same path with the cursor added to the first body (Notion)."},
         "first": {"type": "integer", "minimum": 0, "description": "Page style: the number of the first page. Default 1; Auth0 starts at 0."},
         "next_from_last": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "Cursor style: the field of the last item on the page that is the cursor, for a service that pages with after=<id of the last item> (Resend, Discord). Used instead of next. Paging stops at an empty page."}
@@ -302,12 +304,13 @@
       "required": ["signature"],
       "description": "How the service signs and labels its webhooks: the signature scheme, the event name, the delivery id, the handshake, and where the account id is in the payload.",
       "properties": {
+        "format": {"enum": ["json", "form"], "description": "The body's format: json (default) or form (application/x-www-form-urlencoded, Twilio); a form's fields are the payload handlers get, and the paths below read them by name."},
         "secret": {"enum": ["webhook_secret", "client_secret"], "description": "Which secret checks the signature: the instance's webhook_secret, or its client_secret."},
         "signature": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["header"],
-          "description": "The signature: a header, HMAC-SHA256 of a signed string, hex or base64, with an optional prefix. Or, with kind token, a header that carries the shared secret itself.",
+          "oneOf": [{"required": ["header"]}, {"required": ["path"]}],
+          "description": "The signature: a header (or, with path, a value of the JSON body), HMAC-SHA256 of a signed string, hex or base64, with an optional prefix. Or, with kind token, a header that carries the shared secret itself.",
           "allOf": [
             {"if": {"required": ["kind"], "properties": {"kind": {"const": "token"}}},
              "then": {"not": {"anyOf": [{"required": ["parts"]}, {"required": ["timestamp"]}, {"required": ["signed"]}, {"required": ["encoding"]}, {"required": ["algorithm"]}, {"required": ["secret_encoding"]}, {"required": ["secret_prefix"]}]}}},
@@ -317,12 +320,13 @@
           "properties": {
             "kind": {"enum": ["hmac", "token", "public_key"], "description": "hmac (default): an HMAC of the signed string. token: the header holds the shared secret itself (GitLab's X-Gitlab-Token), compared in constant time; weaker, since the value does not depend on the body, so kirak validate warns. A token scheme takes only header and prefix. public_key: an Ed25519 signature in hex over the signed string, checked with the instance's public_key setting (Discord). It takes only header and signed, and has no timestamp window."},
             "header": {"type": "string", "minLength": 1, "description": "The header that carries the signature."},
+            "path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$", "description": "Instead of header: dotted path to the signature in the JSON body (Mailgun's signature.signature)."},
             "algorithm": {"enum": ["hmac-sha256", "hmac-sha1", "hmac-sha512"], "description": "The HMAC's hash. Default hmac-sha256."},
             "secret_encoding": {"enum": ["text", "base64"], "description": "text (default): the secret's text is the HMAC key. base64: the secret encodes the key (Standard Webhooks, used by Svix)."},
             "secret_prefix": {"type": "string", "minLength": 1, "description": "With a base64 secret: text before the base64 that is not part of the key, such as whsec_. Removed when present."},
             "encoding": {"enum": ["hex", "base64"], "description": "How the digest is written. Default hex."},
             "prefix": {"type": "string", "description": "Text before the digest in the header, such as sha256=."},
-            "signed": {"type": "string", "description": "The string that is signed: {body}, {timestamp}, {method}, {url} and {header.<name>} (a request header, such as Standard Webhooks' {header.webhook-id}). Default {body}."},
+            "signed": {"type": "string", "description": "The string that is signed: {body}, {timestamp}, {method}, {url} (the app's public URL, from base_url), {header.<name>} (a request header, such as Standard Webhooks' {header.webhook-id}), {body.<path>} (a value of the JSON body, such as Mailgun's {body.signature.timestamp}) and {form_sorted} (a form body's fields sorted by name, each name then value: Twilio). Default {body}."},
             "parts": {
               "type": "object",
               "additionalProperties": false,
@@ -341,7 +345,8 @@
               "required": ["tolerance"],
               "description": "The timestamp, with the window (in seconds) a delivery may be out by: in its own header, or in the signature header (parts.timestamp).",
               "properties": {
-                "header": {"type": "string", "minLength": 1, "description": "The header that carries the timestamp. Needed unless parts.timestamp names it."},
+                "header": {"type": "string", "minLength": 1, "description": "The header that carries the timestamp. Needed unless parts.timestamp or path names it."},
+                "path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$", "description": "Instead of header: dotted path to the timestamp in the JSON body (Mailgun's signature.timestamp)."},
                 "tolerance": {"type": "integer", "minimum": 1, "maximum": 3600, "description": "The allowed difference, in seconds."},
                 "unit": {"enum": ["s", "ms"], "description": "Seconds or milliseconds. Default s."}
               }
@@ -378,8 +383,8 @@
           "description": "The event's name: a header, or a field of the body (Zoom's event, Stripe's type), and optionally a field of the body for the action (issues.opened). Exactly one of header and path.",
           "properties": {
             "header": {"type": "string", "minLength": 1, "description": "The header that names the event."},
-            "path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the body to the event's name, for a service that sends no event header."},
-            "action_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the body to the action, appended to the event name."}
+            "path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the body to the event's name, for a service that sends no event header."},
+            "action_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the body to the action, appended to the event name."}
           }
         },
         "delivery_id": {
@@ -389,10 +394,10 @@
           "description": "Where the delivery's id is, used to drop duplicates: a header, or a field of the body. Exactly one of the two. Without it, the body's hash is the id.",
           "properties": {
             "header": {"type": "string", "minLength": 1, "description": "The header with the delivery id."},
-            "path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the body to the delivery id (Typeform's event_id)."}
+            "path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the body to the delivery id (Typeform's event_id)."}
           }
         },
-        "account_path": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_]+(\\[[A-Za-z0-9_]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the body to the account id the event belongs to."}
+        "account_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the body to the account id the event belongs to."}
       }
     },
     "notes": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "Plain-language quirks, for people and agents."},

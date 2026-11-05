@@ -7,7 +7,8 @@
   "auth": {
     "type": "api_key",
     "key": {
-      "in": "basic"
+      "in": "basic",
+      "username": "api"
     }
   },
   "settings": {
@@ -36,9 +37,27 @@
     "path": "/v4/domains"
   },
   "notes": [
-    "Calls use HTTP Basic with the user name api and the API key as the password; Kirak's basic placement sends the key as the user name, so calls are refused until LT-350.",
-    "Webhooks carry their signature in the JSON body (signature.timestamp, signature.token, signature.signature: hex HMAC-SHA256 of timestamp + token with the webhook signing key), not in a header, so there is no webhooks section yet (LT-352).",
+    "Calls use HTTP Basic with the user name api and the API key as the password.",
+    "Webhooks carry their signature in the JSON body: hex HMAC-SHA256 of signature.timestamp + signature.token with the webhook signing key (not the API key), checked within 15 minutes of the timestamp.",
     "Events and lists page with paging.next.",
     "Written from the vendor docs on 2026-11-03; not yet checked against a live account."
-  ]
+  ],
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "path": "signature.signature",
+      "encoding": "hex",
+      "signed": "{body.signature.timestamp}{body.signature.token}",
+      "timestamp": {
+        "path": "signature.timestamp",
+        "tolerance": 900
+      }
+    },
+    "event": {
+      "path": "event-data.event"
+    },
+    "delivery_id": {
+      "path": "event-data.id"
+    }
+  }
 }

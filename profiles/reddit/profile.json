@@ -33,6 +33,9 @@
     "id": "id",
     "label": "name"
   },
+  "secrets": {
+    "client_secret": {"label": "Secret", "where": "Reddit app preferences (reddit.com/prefs/apps) > your web app > secret"}
+  },
   "api": {
     "base_url": "https://oauth.reddit.com"
   },

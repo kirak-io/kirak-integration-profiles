@@ -18,6 +18,10 @@
       "pattern": "^api\\.(eu\\.)?mailgun\\.net$"
     }
   },
+  "secrets": {
+    "api_key": {"label": "API key", "where": "Mailgun > Settings > API Security > Add new key"},
+    "webhook_secret": {"label": "HTTP webhook signing key", "where": "Mailgun > Settings > API Security > HTTP webhook signing key"}
+  },
   "api": {
     "base_url": "https://{settings.host}"
   },

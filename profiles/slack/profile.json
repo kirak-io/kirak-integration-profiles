@@ -30,6 +30,9 @@
     "team_name": {"from": "token", "path": "team.name"}
   },
   "account": {"from": "token", "id": "team.id", "label": "team.name"},
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Slack app page (api.slack.com/apps) > your app > Basic Information > App Credentials > Client Secret"}
+  },
   "api": {
     "base_url": "https://slack.com/api",
     "errors": {

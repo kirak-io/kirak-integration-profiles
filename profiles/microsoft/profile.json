@@ -34,6 +34,9 @@
     }
   },
   "account": {"from": "request", "url": "https://graph.microsoft.com/v1.0/me", "id": "id", "label": "userPrincipalName"},
+  "secrets": {
+    "client_secret": {"label": "Client secret value", "where": "Microsoft Entra admin center > App registrations > your app > Certificates & secrets > New client secret > Value (shown once)"}
+  },
   "api": {"base_url": "https://graph.microsoft.com/v1.0"},
   "pagination": {"style": "next_url", "next": "@odata.nextLink"},
   "rate_limit": {"status": [429], "retry_after": "Retry-After", "scope": "connection"},

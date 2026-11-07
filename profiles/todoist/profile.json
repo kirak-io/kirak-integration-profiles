@@ -33,6 +33,9 @@
     "id": "user.id",
     "label": "user.email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Todoist App Management Console > your app > Client secret"}
+  },
   "api": {
     "base_url": "https://api.todoist.com"
   },

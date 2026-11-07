@@ -43,6 +43,9 @@
     "id": "user_id",
     "label": "preferred_username"
   },
+  "secrets": {
+    "client_secret": {"label": "Consumer Secret", "where": "Salesforce Setup > App Manager > your External Client App > Settings > OAuth Settings > Consumer Key and Secret > Consumer Secret"}
+  },
   "api": {
     "base_url": "{connection.instance_url}/services/data/v60.0"
   },

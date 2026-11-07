@@ -31,6 +31,9 @@
     }
   },
   "account": {"from": "id_token", "id": "sub", "label": "email"},
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Google Cloud console > APIs & Services > Credentials > your OAuth 2.0 Client ID > Client secret"}
+  },
   "api": {"base_url": "https://www.googleapis.com"},
   "pagination": {"style": "cursor", "param": "pageToken", "next": "nextPageToken"},
   "rate_limit": {"status": [429], "retry_after": "Retry-After", "scope": "connection"},

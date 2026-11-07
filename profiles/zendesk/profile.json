@@ -43,6 +43,9 @@
     "id": "user.id",
     "label": "user.email"
   },
+  "secrets": {
+    "client_secret": {"label": "Secret", "where": "Zendesk Admin Center > Apps and integrations > APIs > OAuth Clients > your client > Secret (shown once on save)"}
+  },
   "api": {
     "base_url": "https://{connection.subdomain}.zendesk.com/api/v2"
   },

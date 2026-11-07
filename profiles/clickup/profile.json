@@ -18,6 +18,9 @@
     "id": "user.id",
     "label": "user.email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "ClickUp > Settings > Apps > your app > Client Secret"}
+  },
   "api": {
     "base_url": "https://api.clickup.com/api/v2"
   },

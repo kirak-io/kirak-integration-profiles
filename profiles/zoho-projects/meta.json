@@ -1,0 +1,13 @@
+{
+  "description": "Read and update projects, tasks and time logs in a user's Zoho Projects portals.",
+  "category": "project-management",
+  "tags": [
+    "projects",
+    "tasks",
+    "zoho"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

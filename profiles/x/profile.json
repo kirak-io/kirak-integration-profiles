@@ -32,6 +32,9 @@
     "id": "data.id",
     "label": "data.username"
   },
+  "secrets": {
+    "client_secret": {"label": "OAuth 2.0 Client Secret", "where": "X developer portal > Projects & Apps > your app > Keys and tokens > OAuth 2.0 Client ID and Client Secret"}
+  },
   "api": {
     "base_url": "https://api.x.com/2"
   },

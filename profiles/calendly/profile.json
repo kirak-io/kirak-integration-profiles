@@ -20,6 +20,10 @@
     "id": "resource.uri",
     "label": "resource.email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Calendly developer portal > your OAuth application > Client secret"},
+    "webhook_secret": {"label": "Signing key", "where": "The signing_key you choose when you create the webhook subscription through Calendly's API"}
+  },
   "api": {
     "base_url": "https://api.calendly.com"
   },

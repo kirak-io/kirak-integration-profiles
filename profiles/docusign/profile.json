@@ -49,6 +49,9 @@
     "id": "accounts[is_default=true].account_id",
     "label": "accounts[is_default=true].account_name"
   },
+  "secrets": {
+    "client_secret": {"label": "Secret key", "where": "Docusign developer account > Apps and Keys > your app > Authentication > Add secret key"}
+  },
   "api": {
     "base_url": "{connection.base_uri}/restapi/v2.1/accounts/{connection.account_id}",
     "allowed_hosts": [

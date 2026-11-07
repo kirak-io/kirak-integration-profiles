@@ -39,6 +39,10 @@
     "id": "user_id",
     "label": "email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Typeform > Settings > Developer apps > your app > Client secret"},
+    "webhook_secret": {"label": "Secret", "where": "The secret you set on each webhook under the form's Connect > Webhooks > Edit"}
+  },
   "api": {
     "base_url": "https://{settings.api_host}"
   },

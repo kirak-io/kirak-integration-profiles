@@ -21,6 +21,9 @@
       "pattern": "^[a-z0-9][a-z0-9-]{1,62}(\\.(us|eu|au|jp|ca|uk))?\\.auth0\\.com$"
     }
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Auth0 Dashboard > Applications > Applications > your Machine to Machine application > Settings > Client Secret"}
+  },
   "api": {
     "base_url": "https://{settings.domain}/api/v2"
   },

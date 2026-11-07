@@ -1,0 +1,122 @@
+{
+  "profile_version": 1,
+  "name": "zoho-books",
+  "title": "Zoho Books",
+  "website": "https://www.zoho.com/books/",
+  "docs_url": "https://www.zoho.com/books/api/v3/introduction/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.accounts_host}/oauth/v2/auth",
+    "token_url": "{connection.accounts_server}/oauth/v2/token",
+    "authorize_params": {
+      "access_type": "offline",
+      "prompt": "consent"
+    },
+    "token_auth": "body",
+    "pkce": false,
+    "scope_separator": ",",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Zoho-oauthtoken "
+    }
+  },
+  "settings": {
+    "accounts_host": {
+      "description": "Where users sign in. Zoho sends a user of another data center on to theirs, and the callback says which (accounts-server), so the default serves every region.",
+      "default": "accounts.zoho.com",
+      "pattern": "^accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "ZohoBooks.settings.READ",
+      "ZohoBooks.contacts.READ"
+    ],
+    "known": {
+      "ZohoBooks.settings.READ": "Read organizations, users, items, taxes and currencies",
+      "ZohoBooks.contacts.READ": "Read customers and vendors",
+      "ZohoBooks.contacts.ALL": "Read and write customers and vendors",
+      "ZohoBooks.invoices.READ": "Read invoices",
+      "ZohoBooks.invoices.ALL": "Read and write invoices",
+      "ZohoBooks.customerpayments.ALL": "Read and write customer payments",
+      "ZohoBooks.estimates.ALL": "Read and write estimates",
+      "ZohoBooks.expenses.ALL": "Read and write expenses",
+      "ZohoBooks.bills.ALL": "Read and write bills",
+      "ZohoBooks.banking.ALL": "Read and write banking"
+    }
+  },
+  "connection": {
+    "accounts_server": {
+      "from": "callback",
+      "key": "accounts-server",
+      "pattern": "^https://accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    },
+    "api_domain": {
+      "from": "token",
+      "path": "api_domain",
+      "pattern": "^https://www\\.zohoapis\\.(com|eu|in|com\\.au|jp|ca|com\\.cn|sa|ae)$"
+    },
+    "organization_id": {
+      "from": "site",
+      "path": "organization_id",
+      "pattern": "^[0-9]+$"
+    }
+  },
+  "sites": {
+    "url": "{connection.api_domain}/books/v3/organizations",
+    "items_path": "organizations",
+    "id": "organization_id",
+    "label": "name",
+    "default": "is_default_org"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "Client secret",
+      "where": "Zoho API Console > your Server-based Application > Client Secret"
+    }
+  },
+  "api": {
+    "base_url": "{connection.api_domain}/books/v3",
+    "default_params": {
+      "organization_id": "{connection.organization_id}"
+    }
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "per_page",
+    "more": "page_context.has_more_page"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ]
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/organizations"
+  },
+  "notes": [
+    "Access tokens go in 'Authorization: Zoho-oauthtoken <token>', not Bearer.",
+    "Every call except GET /organizations needs organization_id in the query; api.default_params adds the active organization automatically (the connection lists the user's organizations as its sites, switched with set_site). Called through the client, GET /organizations also gets the param, since default_params has no way to leave one call out; whether Zoho ignores it there is not confirmed against the vendor docs.",
+    "Each Zoho data center has its own accounts host; the callback names the user's (accounts-server) and the API host comes from the token response (api_domain). Turn on Multi DC for the client in the API Console for users outside its data center.",
+    "Lists page with page and per_page (200 items by default); page_context.has_more_page says whether another page exists. The list key differs per endpoint (contacts, invoices, ...): pass items_path to paginate().",
+    "100 requests per minute per organization, and a daily limit by plan (1000 on Free up to 10000); a limit answers 429.",
+    "Access tokens last one hour; the refresh token does not rotate and lasts until revoked (at most 20 per user, the 21st invalidates the oldest).",
+    "The current user (GET /users/me) needs organization_id, so the profile has no account section.",
+    "Written from the vendor docs on 2026-11-06; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List the user's organizations",
+      "method": "GET",
+      "path": "/organizations"
+    },
+    {
+      "title": "List contacts of the active organization",
+      "method": "GET",
+      "path": "/contacts"
+    }
+  ]
+}

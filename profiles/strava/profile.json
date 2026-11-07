@@ -40,6 +40,9 @@
     "id": "athlete.id",
     "label": "athlete.username"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Strava API settings (strava.com/settings/api) > your application > Client Secret"}
+  },
   "api": {
     "base_url": "https://www.strava.com/api/v3"
   },

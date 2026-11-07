@@ -30,6 +30,9 @@
     "id": "sub",
     "label": "email"
   },
+  "secrets": {
+    "client_secret": {"label": "Primary Client Secret", "where": "LinkedIn developer portal > your app > Auth > Application credentials > Primary Client Secret"}
+  },
   "api": {
     "base_url": "https://api.linkedin.com"
   },

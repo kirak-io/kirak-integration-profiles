@@ -1,0 +1,12 @@
+{
+  "description": "Read and send email from a user's Zoho Mail account.",
+  "category": "communication",
+  "tags": [
+    "email",
+    "zoho"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

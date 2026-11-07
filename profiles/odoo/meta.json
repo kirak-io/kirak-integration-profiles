@@ -1,0 +1,14 @@
+{
+  "description": "Read and write records in an Odoo 19+ database (contacts, sales, invoices, inventory) through the JSON-2 API with a user's API key.",
+  "category": "crm",
+  "tags": [
+    "erp",
+    "accounting",
+    "inventory",
+    "sales"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

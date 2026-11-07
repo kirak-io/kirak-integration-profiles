@@ -16,6 +16,9 @@
       "read": "Read the user's data"
     }
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Example developer console > your app > Credentials > Client secret"}
+  },
   "api": {
     "base_url": "https://api.example.com/v1"
   },

@@ -16,7 +16,7 @@ Every agent operating in this repository must strictly adhere to these seven rul
 2. **Cite sources and record facts.** Set `docs_url` in `profile.json` to the primary developer documentation page. In `setup.md`, set `provider_docs` in the frontmatter to the vendor's app creation / developer console guide. Maintain a research fact sheet while inspecting docs (see Section 5, Step 2).
 3. **Never bend the schema.** When a provider implements an API behavior that the schema cannot express, do not overload or misuse an existing field. Omit that specific capability (e.g., skip `webhooks` or `revoke`), document the exact vendor behavior in `notes`, and report the gap.
 4. **Host and Token Security Boundaries.** A user's bearer token or API key is sent to every host declared in `api.base_url`, `api.allowed_hosts`, and OAuth URLs. You must list only hosts owned by the vendor. Every URL placeholder must have a strict regex `pattern` (e.g., `^[a-zA-Z0-9-]{1,63}$`) to prevent Server-Side Request Forgery (SSRF) and credential exfiltration.
-5. **No Secrets Anywhere.** Never include real client secrets, API keys, bearer tokens, or personal identifiers in any profile, test script, setup guide, or pull request. The profile format intentionally has no field for secrets.
+5. **No Secret Values Anywhere.** Never include real client secrets, API keys, bearer tokens, or personal identifiers in any profile, test script, setup guide, or pull request. The `secrets` section only names the secrets the service needs and says where to get them (Step 4); the values live in environment variables.
 6. **Honest Testing Status.** The last entry in `notes` must state the exact verification status:
    `"Written from the vendor docs on YYYY-MM-DD; not yet checked against a live account."`
    Only change this to `"Checked against a live account on YYYY-MM-DD."` if an end-to-end live check was executed with a real vendor account.
@@ -127,6 +127,11 @@ Use this comprehensive reference skeleton to understand all possible sections an
       "name": "Authorization",
       "prefix": "Bearer "
     }
+  },
+
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Example developer console > your app > Credentials > Client secret"},
+    "webhook_secret": {"label": "Signing secret", "where": "Example developer console > your app > Webhooks > Signing secret"}
   },
 
   "scopes": {
@@ -303,6 +308,7 @@ Set `authorize_url` and `token_url`. Configure only what deviates from standard 
 |---|---|
 | Client ID & secret passed in POST body | `"token_auth": "body"` |
 | Client proves identity with private key JWT | `"token_auth": "private_key_jwt"` and `auth.jwt` (see below) |
+| Public client: no secret, PKCE only | `"token_auth": "none"` (keep `pkce` on; declare no `client_secret`) |
 | Token request payload must be JSON | `"token_format": "json"` |
 | Vendor rejects PKCE | `"pkce": false` |
 | Scopes delimited by commas | `"scope_separator": ","` |
@@ -362,7 +368,38 @@ Used for static API keys. Configure where the key is injected:
 
 ---
 
-### Step 4: Placeholders, Host Security & Dynamic Routing
+### Step 4: Declare Secrets (`secrets`)
+
+Every profile has a `secrets` section. It names, under **Kirak's names**, exactly the secrets the service needs, and maps the vendor's own name onto each one. Kirak knows what to do with each name, so you cannot invent one: a vendor's "Signing Secret", "Secret Token" or "Webhook signing key" is always `webhook_secret`.
+
+| Kirak name | Declare it when | Vendor examples (`label`) |
+|---|---|---|
+| `client_secret` | `token_auth` is `basic` (the default) or `body`; or `call_with` is `client_secret`; or a revoke's `client_auth` (`basic`, `body`, `secret_header`) or `webhooks.secret: "client_secret"` uses it | Client secret, App secret (Dropbox), Consumer Secret (Salesforce), Application secret (Square) |
+| `private_key` | `token_auth` is `private_key_jwt` | Private key (PEM) (Okta) |
+| `webhook_secret` | the profile has `webhooks` checked with the instance's webhook secret (not `kind: "public_key"`, not `secret: "client_secret"`) | Signing secret (Stripe, Linear), Secret Token (Zoom), Signature key (Square) |
+| `api_key` | every `api_key` profile | Secret key (Stripe), Server API token (Postmark), Auth Token (Twilio) |
+
+Each entry has two fields, both required:
+- `label`: what the vendor calls the secret on its own screens, copied exactly ("Consumer Secret", not "client secret").
+- `where`: a short click path to find or create it, in the vendor's own words, up to 300 characters: `"Stripe Dashboard > Developers > API keys > Secret key"`. Add what the user must know at that spot, such as "(shown once)" or "(sk_test_... while you build)".
+
+```json
+"secrets": {
+  "api_key": {"label": "Secret key", "where": "Stripe Dashboard > Developers > API keys > Secret key (sk_test_... while you build)"},
+  "webhook_secret": {"label": "Signing secret", "where": "Stripe Dashboard > Developers > Webhooks > your endpoint > Signing secret (whsec_...)"}
+}
+```
+
+Rules:
+1. **Exactly the secrets the profile uses.** Validation derives the list from the rest of the profile and fails (`integration_profile_secrets`) when one the profile uses is missing or one it declares is never used. Write `auth` and `webhooks` first, then the `secrets` that follow from them.
+2. **No `required` field.** It follows from the name: `webhook_secret` is never required (only an app that takes webhooks needs it), and `api_key` is required only when the instance's `key_owner` is `app`.
+3. **A public client** (`"token_auth": "none"`) declares no `client_secret`; a profile that uses no secret at all has `"secrets": {}`.
+4. **Values that are not secret are `settings`**, not secrets: an account SID, a region, a domain, a public key (Discord's `public_key` scheme reads a setting).
+5. **Keep it consistent with `setup.md`:** the label and click path name the same screen the setup steps walk through. `kirak env`, `kirak validate` and `kirak integrations list` show this text next to a secret that is not set.
+
+---
+
+### Step 5: Placeholders, Host Security & Dynamic Routing
 
 > [!IMPORTANT]
 > **SSRF Protection & Token Exfiltration Prevention:**
@@ -408,7 +445,7 @@ Therefore:
 
 ---
 
-### Step 5: Identity and Multi-Tenant Workspaces (`account` & `sites`)
+### Step 6: Identity and Multi-Tenant Workspaces (`account` & `sites`)
 
 #### Identifying Who Connected (`account`)
 Kirak records who authorized the connection for display in user dashboards:
@@ -451,7 +488,7 @@ When a single OAuth grant gives access to multiple organizations, workspaces, or
 
 ---
 
-### Step 6: API Layer, Paging, Rate Limiting & Errors
+### Step 7: API Layer, Paging, Rate Limiting & Errors
 
 #### API Configuration (`api`)
 - `base_url`: Root endpoint for all relative proxy paths.
@@ -499,7 +536,7 @@ Declares rate-limit headers so the proxy automatically tracks quotas and handles
 
 ---
 
-### Step 7: Webhooks Engineering
+### Step 8: Webhooks Engineering
 
 Map the vendor's signature verification recipe field-by-field:
 
@@ -535,7 +572,7 @@ Some providers perform an automated verification challenge when registering the 
 
 ---
 
-### Step 8: Edge Cases & Schema Gaps
+### Step 9: Edge Cases & Schema Gaps
 
 When a provider uses an unusual API pattern that cannot be expressed cleanly:
 1. **Search existing profiles:** Review `profiles/` for existing solutions to similar quirks.
@@ -545,7 +582,7 @@ When a provider uses an unusual API pattern that cannot be expressed cleanly:
 
 ---
 
-### Step 9: Notes and Examples
+### Step 10: Notes and Examples
 
 - **`notes`:** Short, clear bullet points documenting non-obvious facts:
   - Token expiration windows and refresh token rotation.
@@ -753,7 +790,7 @@ assert account_id is not None, "Failed to resolve account.id from vendor sample!
      }
    }
    ```
-3. Set secret in `.env`: `KIRAK_INTEGRATION_MY_SERVICE_CLIENT_SECRET=YOUR_SECRET`
+3. Set the secrets in `.env`, e.g. `KIRAK_INTEGRATION_MY_SERVICE_CLIENT_SECRET=YOUR_SECRET`. Run `kirak env` first: it lists each secret the profile declares with its label and where text, which checks that text against the vendor's console.
 4. **Validate project configuration:** Run `kirak validate`.
 5. **Check credentials:** Run `kirak integrations check my_service`.
 6. **Initiate OAuth connect:** Call `POST /integrations/my_service/connect` and complete the browser consent flow.
@@ -768,6 +805,7 @@ assert account_id is not None, "Failed to resolve account.id from vendor sample!
 Before finalizing your work or submitting a pull request, verify each item:
 
 - [ ] **No Hallucinated Data:** Every endpoint, parameter, and header in `profile.json` corresponds to a cited vendor documentation URL.
+- [ ] **Secrets Declared:** `secrets` lists exactly the secrets the profile uses, under Kirak's names, each with the vendor's `label` and a `where` click path that matches `setup.md`.
 - [ ] **Host Whitelist:** Every host in `authorize_url`, `token_url`, `api.base_url`, and `api.allowed_hosts` belongs exclusively to the vendor.
 - [ ] **Strict Regex Patterns:** Every placeholder in `settings`, `connect`, and `connection` has a strict anchoring pattern (`^[...]$`).
 - [ ] **Ephemeral Connect Bridge:** `{connect.x}` is never used in `api.base_url`, `refresh_url`, or `revoke_url`; values are properly mapped through `connection`.

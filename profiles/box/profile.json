@@ -21,6 +21,9 @@
     "id": "id",
     "label": "login"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Box developer console > your Custom App > Configuration > OAuth 2.0 Credentials > Client Secret"}
+  },
   "api": {
     "base_url": "https://api.box.com/2.0",
     "allowed_hosts": [

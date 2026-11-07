@@ -29,6 +29,9 @@
     "id": "id",
     "label": "email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Spotify developer dashboard > your app > Settings > Basic Information > Client secret"}
+  },
   "api": {
     "base_url": "https://api.spotify.com/v1"
   },

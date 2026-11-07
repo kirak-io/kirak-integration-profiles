@@ -17,6 +17,9 @@
       "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
     }
   },
+  "secrets": {
+    "api_key": {"label": "API key", "where": "Freshdesk > your Profile settings > View API key"}
+  },
   "api": {
     "base_url": "https://{settings.domain}.freshdesk.com/api/v2"
   },

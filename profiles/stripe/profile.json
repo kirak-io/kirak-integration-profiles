@@ -12,6 +12,10 @@
       "prefix": "Bearer "
     }
   },
+  "secrets": {
+    "api_key": {"label": "Secret key", "where": "Stripe Dashboard > Developers > API keys > Secret key (sk_test_... while you build)"},
+    "webhook_secret": {"label": "Signing secret", "where": "Stripe Dashboard > Developers > Webhooks > your endpoint > Signing secret (whsec_...)"}
+  },
   "api": {
     "base_url": "https://api.stripe.com"
   },

@@ -19,6 +19,9 @@
       "pattern": "^(us|eu)\\.posthog\\.com$"
     }
   },
+  "secrets": {
+    "api_key": {"label": "Personal API key", "where": "PostHog > Settings > Personal API keys > Create personal API key"}
+  },
   "api": {
     "base_url": "https://{settings.host}"
   },

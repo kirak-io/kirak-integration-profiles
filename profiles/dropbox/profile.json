@@ -31,6 +31,9 @@
     "id": "account_id",
     "label": "email"
   },
+  "secrets": {
+    "client_secret": {"label": "App secret", "where": "Dropbox App Console > your app > Settings > App secret"}
+  },
   "api": {
     "base_url": "https://api.dropboxapi.com/2",
     "allowed_hosts": ["content.dropboxapi.com"]

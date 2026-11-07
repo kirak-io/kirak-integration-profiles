@@ -31,6 +31,9 @@
     "id": "id",
     "label": "email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Figma developer apps page > your app > Client secret"}
+  },
   "api": {
     "base_url": "https://api.figma.com/v1"
   },

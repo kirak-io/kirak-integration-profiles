@@ -48,6 +48,7 @@ cp -r template/ profiles/<name>/
 - **Vendor Host Boundaries:** Every host in `api.base_url`, `api.allowed_hosts`, and OAuth URLs must belong strictly to the vendor. A user's bearer token is sent to these endpoints.
 - **Strict Regex Patterns:** Every placeholder (`{settings.x}`, `{connect.x}`, `{connection.x}`) must have a strict regex pattern (e.g. `^[a-zA-Z0-9-]{1,63}$`) to prevent SSRF and token leakage.
 - **Connect vs. Connection:** Parameters passed during connect (`{connect.x}`) are ephemeral and disappear after the code exchange. Any value needed later (`refresh_url`, `api.base_url`) must be stored in `connection` using `"from": "connect"`.
+- **Declared Secrets:** `secrets` lists exactly the secrets the profile uses, under Kirak's names (`client_secret`, `private_key`, `webhook_secret`, `api_key`), each with the vendor's own `label` for it and a `where` click path to find it. Never a value. See Step 4 of [AGENTS.md](AGENTS.md).
 - **Minimal Default Scopes:** `scopes.default` must contain only the minimal permissions necessary for basic read operations and `verify`.
 - **Honest Testing Status:** The last line of `notes` must state the verification status:
   `"Written from the vendor docs on YYYY-MM-DD; not yet checked against a live account."`

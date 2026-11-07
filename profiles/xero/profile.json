@@ -45,6 +45,9 @@
     "id": "tenant_id",
     "label": "tenant_name"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Xero developer site > My Apps > your app > Configuration > Generate a secret"}
+  },
   "api": {
     "base_url": "https://api.xero.com/api.xro/2.0",
     "default_headers": {"xero-tenant-id": "{connection.tenant_id}"}

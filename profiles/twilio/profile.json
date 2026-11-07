@@ -17,6 +17,10 @@
       "pattern": "^AC[0-9a-f]{32}$"
     }
   },
+  "secrets": {
+    "api_key": {"label": "Auth Token", "where": "Twilio Console > Account Dashboard > Account Info > Auth Token"},
+    "webhook_secret": {"label": "Auth Token", "where": "Twilio Console > Account Dashboard > Account Info > Auth Token (the same value as the API key)"}
+  },
   "api": {
     "base_url": "https://api.twilio.com/2010-04-01/Accounts/{settings.account_sid}"
   },

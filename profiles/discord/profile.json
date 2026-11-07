@@ -35,6 +35,9 @@
       "pattern": "^[0-9a-f]{64}$"
     }
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Discord Developer Portal > your application > OAuth2 > Client Secret (Reset Secret to see it)"}
+  },
   "api": {
     "base_url": "https://discord.com/api/v10"
   },

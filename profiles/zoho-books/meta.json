@@ -1,0 +1,13 @@
+{
+  "description": "Read and write contacts, invoices, payments and expenses in a user's Zoho Books organizations.",
+  "category": "finance",
+  "tags": [
+    "accounting",
+    "invoices",
+    "zoho"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "profile_version": 1,
+  "name": "zoho-projects",
+  "title": "Zoho Projects",
+  "website": "https://www.zoho.com/projects/",
+  "docs_url": "https://projects.zoho.com/api-docs",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.accounts_host}/oauth/v2/auth",
+    "token_url": "{connection.accounts_server}/oauth/v2/token",
+    "authorize_params": {
+      "access_type": "offline",
+      "prompt": "consent"
+    },
+    "token_auth": "body",
+    "pkce": false,
+    "scope_separator": ",",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "settings": {
+    "accounts_host": {
+      "description": "Where users sign in. Zoho sends a user of another data center on to theirs, and the callback says which (accounts-server), so the default serves every region.",
+      "default": "accounts.zoho.com",
+      "pattern": "^accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "ZohoProjects.portals.READ",
+      "ZohoProjects.projects.READ"
+    ],
+    "known": {
+      "ZohoProjects.portals.READ": "Read the user's portals",
+      "ZohoProjects.projects.READ": "Access project data (read-only)",
+      "ZohoProjects.projects.ALL": "Full access to projects",
+      "ZohoProjects.tasks.ALL": "Full access to tasks",
+      "ZohoProjects.timesheets.ALL": "Full access to time logs"
+    }
+  },
+  "connection": {
+    "accounts_server": {
+      "from": "callback",
+      "key": "accounts-server",
+      "pattern": "^https://accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    },
+    "portal_id": {
+      "from": "site",
+      "path": "id",
+      "pattern": "^[0-9]+$"
+    },
+    "api_host": {
+      "from": "callback",
+      "key": "location",
+      "map": {
+        "us": "projects.zoho.com",
+        "eu": "projects.zoho.eu",
+        "in": "projects.zoho.in",
+        "au": "projects.zoho.com.au",
+        "jp": "projects.zoho.jp",
+        "cn": "projects.zoho.com.cn",
+        "sa": "projects.zoho.sa",
+        "uk": "projects.zoho.uk",
+        "ca": "projects.zohocloud.ca"
+      }
+    }
+  },
+  "sites": {
+    "url": "https://{connection.api_host}/api/v3.1/portals",
+    "items_path": "portals",
+    "id": "id",
+    "label": "name",
+    "default": "is_default_portal"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "Client secret",
+      "where": "Zoho API Console > your Server-based Application > Client Secret"
+    }
+  },
+  "api": {
+    "base_url": "https://{connection.api_host}/api/v3/portal/{connection.portal_id}"
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "per_page",
+    "max_size": 200,
+    "more": "page_info.has_next_page"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "RateLimit-Remaining"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/projects?per_page=1"
+  },
+  "notes": [
+    "Uses the V3 API (/api/v3/portal/<portal_id>/...); the older /restapi API is being deprecated. V3 takes 'Authorization: Bearer <token>'.",
+    "Calls are per portal: the connection lists the user's portals as its sites (the default one is active), and the base URL takes the active portal's id.",
+    "Each data center has its own Projects host (projects.zohocloud.ca for Canada). The callback names the user's data center as location, and connection.api_host maps it to the Projects host automatically (no per-instance setting). Mapped: us, eu, in, au, jp, cn, sa, uk, ca. Not mapped: ae and sg, which Zoho documents as Projects data centers but no source read gives their location code; a user on one of those fails to connect until it is confirmed and added.",
+    "Pages with page and per_page (1 to 200, default 100); page_info.has_next_page says whether another page exists. The list key differs per endpoint: pass items_path to paginate().",
+    "Each endpoint can be called 200 times in 2 minutes, then it is blocked for 10 minutes; RateLimit-* headers come with every response and Retry-After once the limit is passed.",
+    "An invalid or expired token answers 400 with errorCode INVALID_OAUTHTOKEN, not 401; Kirak refreshes on the token's expiry, so this needs no profile entry.",
+    "The portal list's response shape (portals, id, name, is_default_portal) was read from a summary of the docs page, not its sample JSON; confirm on a live account.",
+    "No current-user endpoint was found in the docs read, so the profile has no account section; webhook signing is not documented.",
+    "Written from the vendor docs on 2026-11-06; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List projects in the active portal",
+      "method": "GET",
+      "path": "/projects"
+    },
+    {
+      "title": "List tasks of a project",
+      "method": "GET",
+      "path": "/projects/<project_id>/tasks"
+    }
+  ]
+}

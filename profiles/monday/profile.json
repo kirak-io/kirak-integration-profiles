@@ -32,6 +32,9 @@
     "id": "data.me.id",
     "label": "data.me.email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "monday.com > Developers > My apps > your app > Basic information > Client Secret"}
+  },
   "api": {
     "base_url": "https://api.monday.com"
   },

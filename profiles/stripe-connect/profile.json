@@ -32,6 +32,9 @@
     "from": "token",
     "id": "stripe_user_id"
   },
+  "secrets": {
+    "client_secret": {"label": "Secret key", "where": "Your platform's Stripe Dashboard > Developers > API keys > Secret key (sk_test_... while you build)"}
+  },
   "api": {
     "base_url": "https://api.stripe.com",
     "default_headers": {

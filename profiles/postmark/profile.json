@@ -11,6 +11,9 @@
       "name": "X-Postmark-Server-Token"
     }
   },
+  "secrets": {
+    "api_key": {"label": "Server API token", "where": "Postmark > your server > API Tokens > Server API token"}
+  },
   "api": {
     "base_url": "https://api.postmarkapp.com",
     "default_headers": {

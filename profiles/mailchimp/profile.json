@@ -30,6 +30,9 @@
     "id": "user_id",
     "label": "accountname"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Mailchimp > your profile > Extras > Registered apps > your app > Client Secret"}
+  },
   "api": {
     "base_url": "{connection.api_endpoint}/3.0",
     "allowed_hosts": ["login.mailchimp.com"]

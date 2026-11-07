@@ -36,6 +36,10 @@
     "id": "data.viewer.id",
     "label": "data.viewer.email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Linear > Settings > API > OAuth applications > your application > Client secret"},
+    "webhook_secret": {"label": "Signing secret", "where": "Linear > Settings > API > Webhooks > your webhook > Signing secret"}
+  },
   "api": {
     "base_url": "https://api.linear.app",
     "default_headers": {

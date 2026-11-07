@@ -5,7 +5,7 @@
   "description": "One service's facts for the integrations module: where it authorizes, where its API lives, how to learn who connected, and its quirks. A profile is data only. Bundled profiles live in kirak/integrations/profiles/; a project adds its own as integrations/<name>.json.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["profile_version", "name", "title", "docs_url", "auth", "api"],
+  "required": ["profile_version", "name", "title", "docs_url", "auth", "api", "secrets"],
   "properties": {
     "profile_version": {"const": 1, "description": "The version of this format. Only 1 exists."},
     "name": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$", "description": "The profile's name, used as kirak.json \"profile\" and as the file name."},
@@ -47,7 +47,7 @@
         "token_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on the code exchange (the token request at connect), such as Shopify's expiring. They cannot replace the grant's own fields."},
         "refresh_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on the refresh request. They cannot replace the grant's own fields."},
         "pkce": {"type": "boolean", "description": "Use S256 PKCE. Set it when the service documents it; without a value the default is true."},
-        "token_auth": {"enum": ["basic", "body", "private_key_jwt"], "description": "How the client proves itself at the token endpoint: basic (default) or body send the client id and secret; private_key_jwt sends a JWT signed with the app's private key (KIRAK_INTEGRATION_<NAME>_PRIVATE_KEY), as auth.jwt describes."},
+        "token_auth": {"enum": ["basic", "body", "private_key_jwt", "none"], "description": "How the client proves itself at the token endpoint: basic (default) or body send the client id and secret; private_key_jwt sends a JWT signed with the app's private key (KIRAK_INTEGRATION_<NAME>_PRIVATE_KEY), as auth.jwt describes; none is a public client: only the client id is sent, with PKCE, and there is no client secret."},
         "call_with": {"enum": ["access_token", "client_secret"], "description": "What authenticates each call on an oauth2 connection: access_token (default) is the connection's token; client_secret is the app's client secret, placed the same way (auth.key). Stripe Connect calls use the platform's secret key with the connected account in the Stripe-Account header, which comes from the connection."},
         "jwt": {
           "type": "object",
@@ -111,6 +111,17 @@
         "known": {"type": "object", "description": "What each known scope means, keyed by scope name.", "additionalProperties": {"type": "string", "minLength": 1}}, "satisfied_by": {"type": "object", "description": "For the granted-scope check: a requested scope counts as granted when one of these scopes is, because the service grants it under another name (Google: email as https://www.googleapis.com/auth/userinfo.email) or a wider scope implies it (Shopify: write_products implies read_products).", "additionalProperties": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}}
       }
     },
+    "secrets": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The secrets the app sets for this service, under Kirak's names, each read from KIRAK_INTEGRATION_<NAME>_<SECRET>. Declare exactly the ones the profile uses: client_secret when token_auth is basic or body (the default), when call_with is client_secret, or when a revoke or the webhooks use it; private_key when token_auth is private_key_jwt; webhook_secret when the webhooks are checked with it; api_key for every api_key profile. An empty object when the profile uses none (a public client with no webhooks). Non-secret values go in settings.",
+      "properties": {
+        "client_secret": {"$ref": "#/definitions/secret", "description": "The OAuth client secret. Required."},
+        "private_key": {"$ref": "#/definitions/secret", "description": "The PEM private key that signs the client's JWT (token_auth private_key_jwt). Required."},
+        "webhook_secret": {"$ref": "#/definitions/secret", "description": "The secret that checks webhook signatures. Needed only when the app takes webhooks, so never required."},
+        "api_key": {"$ref": "#/definitions/secret", "description": "The app's key. Required when the instance's key_owner is app; with key_owner user each user saves their own, and the text tells them where to find it."}
+      }
+    },
     "settings": {
       "type": "object",
       "description": "Values the app sets in kirak.json under the instance's \"settings\" key, such as a tenant or a shop. Each must have a pattern when a placeholder uses it.",
@@ -144,7 +155,7 @@
       "required": ["url", "id"],
       "description": "For a token that reaches several sites, organisations or tenants (Atlassian sites, Xero organisations): the request that lists them. Every site is saved with the connection, the default (else the first) is active, and the app can make another active later; connection values with from site are read from the active one.",
       "properties": {
-        "url": {"$ref": "#/definitions/endpoint", "description": "The URL that lists the sites, called with the new access token."},
+        "url": {"$ref": "#/definitions/endpoint", "description": "The URL that lists the sites, called with the new access token. It may use {settings.x}, and {connection.x} values from the callback, the connect call or the token response (Zoho Books' api_domain), not values read by a request or from a site."},
         "method": {"enum": ["GET", "POST"], "description": "The HTTP method. Default GET."},
         "body": {"type": "object", "description": "A JSON body sent with POST. Fixed text: no placeholders are filled in it."},
         "items_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the list in the response. Default: the response is the list."},
@@ -168,9 +179,13 @@
           "url": {"$ref": "#/definitions/endpoint"},
           "method": {"enum": ["GET", "POST"], "description": "For from request: the HTTP method. Default GET."},
           "body": {"type": "object", "description": "For from request: a JSON body sent with POST, such as a GraphQL query. Fixed text: no placeholders are filled in it."},
-          "pattern": {"type": "string", "description": "A regular expression the value must match in full."}
+          "pattern": {"type": "string", "description": "A regular expression the value must match in full."},
+          "map": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}, "minProperties": 1, "description": "A closed map from the raw source value to the value actually saved, for a service that names a data center (Zoho's location: eu) rather than giving the host outright. Only the values listed here are ever produced, so this needs no pattern; a raw value not in the map fails the connect."}
         },
-        "dependencies": {"body": {"required": ["method"], "properties": {"method": {"const": "POST", "description": "A body is sent with POST only."}}}}
+        "dependencies": {
+          "body": {"required": ["method"], "properties": {"method": {"const": "POST", "description": "A body is sent with POST only."}}},
+          "map": {"not": {"required": ["pattern"]}}
+        }
       }
     },
     "account": {
@@ -196,6 +211,7 @@
         "base_url": {"$ref": "#/definitions/endpoint"},
         "allowed_hosts": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Extra hosts the API may call, besides the host of base_url. Entries may use a *. wildcard for subdomains."},
         "default_headers": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Headers every request carries, such as an API version."},
+        "default_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Query parameters every request carries, such as an organization id a service needs on every call (Zoho Books' organization_id). Filled with the same placeholders as default_headers; a request's own query param of the same name wins."},
         "errors": {
           "type": "object",
           "additionalProperties": false,
@@ -411,12 +427,23 @@
         "properties": {
           "title": {"type": "string", "minLength": 1, "description": "A short name for the example."},
           "method": {"enum": ["GET", "POST", "PUT", "PATCH", "DELETE"], "description": "HTTP method."},
-          "path": {"type": "string", "pattern": "^/", "description": "Path relative to the API base URL."}
+          "path": {"type": "string", "pattern": "^/", "description": "Path relative to the API base URL."},
+          "body": {"type": "object", "description": "A JSON body, for a service whose calls are all POST with no query string (Odoo's JSON-2 endpoints)."}
         }
       }
     }
   },
   "definitions": {
+    "secret": {
+      "type": "object",
+      "description": "One secret: what the service calls it and where to get it. Never its value, which is read from the environment.",
+      "additionalProperties": false,
+      "required": ["label", "where"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1, "maxLength": 60, "description": "What the service calls this secret on its own screens, such as Stripe's Secret key or Slack's Signing Secret."},
+        "where": {"type": "string", "minLength": 1, "maxLength": 300, "description": "Where to find or create it, as a click path in the service's own words: Dashboard > Developers > API keys."}
+      }
+    },
     "endpoint": {
       "type": "string",
       "pattern": "^(https://|\\{(settings|connect|connection)\\.)[^\\s]+$",

@@ -1,0 +1,89 @@
+{
+  "profile_version": 1,
+  "name": "odoo",
+  "title": "Odoo",
+  "website": "https://www.odoo.com",
+  "docs_url": "https://www.odoo.com/documentation/19.0/developer/reference/external_api.html",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "bearer "
+    }
+  },
+  "settings": {
+    "host": {
+      "description": "The Odoo server's host name: mycompany.odoo.com for Odoo Online, or your own server's host.",
+      "pattern": "^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$"
+    },
+    "database": {
+      "description": "The database name, sent as X-Odoo-Database. For Odoo Online it is the instance name (mycompany for mycompany.odoo.com).",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$"
+    }
+  },
+  "secrets": {
+    "api_key": {
+      "label": "API Key",
+      "where": "Odoo > your user menu > Preferences > Account Security > New API Key (shown once; lasts at most three months)"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.host}/json/2",
+    "default_headers": {
+      "X-Odoo-Database": "{settings.database}"
+    }
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "size_param": "limit"
+  },
+  "verify": {
+    "method": "POST",
+    "path": "/res.partner/search_read",
+    "body": {
+      "domain": [
+        [
+          "id",
+          "=",
+          0
+        ]
+      ],
+      "fields": [
+        "name"
+      ]
+    }
+  },
+  "notes": [
+    "The JSON-2 API (Odoo 19.0 and later): every call is POST /json/2/<model>/<method> with a JSON body of the method's named arguments (domain, fields, ids, context); the answer is the method's return value, so a search_read returns a bare list.",
+    "The key goes in 'Authorization: bearer <API key>'. Keys are created per user and last at most three months, after which calls answer 401 'Invalid apikey': key_owner user suits users who bring their own key, and an app key must be renewed before it expires.",
+    "X-Odoo-Database is required only when one server hosts several databases and the dbfilter does not use the Host header; the profile always sends it.",
+    "External API access is only available on Odoo's Custom pricing plans (not One App Free or Standard).",
+    "The models and methods differ per database; each database lists them at https://<host>/doc.",
+    "Paging: search_read takes offset and limit in the body, so page with paginate(\"odoo\", \"/res.partner/search_read\", body={\"domain\": [], \"fields\": [\"name\"]}). The vendor docs read do not state a page size limit.",
+    "XML-RPC and JSON-RPC (/xmlrpc, /jsonrpc) are deprecated since 19.0 and are not used; earlier Odoo versions have no JSON-2 API, so this profile needs Odoo 19.0 or later.",
+    "No current-user endpoint is documented for JSON-2, so the profile has no account section; rate limits are not documented.",
+    "Written from the vendor docs on 2026-11-06; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Find companies by name",
+      "method": "POST",
+      "path": "/res.partner/search_read",
+      "body": {
+        "domain": [["is_company", "=", true]],
+        "fields": ["name", "email"],
+        "limit": 20
+      }
+    },
+    {
+      "title": "Count sale orders",
+      "method": "POST",
+      "path": "/sale.order/search_count",
+      "body": {
+        "domain": []
+      }
+    }
+  ]
+}

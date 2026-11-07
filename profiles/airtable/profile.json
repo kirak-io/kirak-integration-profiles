@@ -34,6 +34,9 @@
     "next": "offset",
     "items_path": "records"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Airtable > Builder hub > OAuth integrations > your integration > Generate client secret"}
+  },
   "api": {
     "base_url": "https://api.airtable.com/v0"
   },

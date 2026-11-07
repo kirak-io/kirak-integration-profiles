@@ -1,0 +1,13 @@
+{
+  "description": "Send and receive WhatsApp messages for a business number through Meta's Cloud API.",
+  "category": "communication",
+  "tags": [
+    "messaging",
+    "whatsapp",
+    "chat"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

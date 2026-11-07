@@ -43,6 +43,9 @@
     "id": "cloud_id",
     "label": "site_name"
   },
+  "secrets": {
+    "client_secret": {"label": "Secret", "where": "Atlassian developer console > your app > Settings > Authentication details > Secret"}
+  },
   "api": {
     "base_url": "https://api.atlassian.com/ex/confluence/{connection.cloud_id}",
     "allowed_hosts": ["api.atlassian.com"],

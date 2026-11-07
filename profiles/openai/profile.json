@@ -12,6 +12,9 @@
       "prefix": "Bearer "
     }
   },
+  "secrets": {
+    "api_key": {"label": "API key", "where": "OpenAI dashboard > API keys (platform.openai.com/api-keys) > Create new secret key"}
+  },
   "api": {
     "base_url": "https://api.openai.com/v1",
     "errors": {

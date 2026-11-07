@@ -38,6 +38,10 @@
     "id": "id",
     "label": "username"
   },
+  "secrets": {
+    "client_secret": {"label": "Secret", "where": "GitLab > User settings > Applications (or a group's Settings > Applications) > your application > Secret"},
+    "webhook_secret": {"label": "Secret token", "where": "The Secret token you type when you add a webhook under the project's Settings > Webhooks"}
+  },
   "api": {
     "base_url": "https://{settings.host}/api/v4"
   },

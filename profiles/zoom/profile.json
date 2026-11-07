@@ -21,6 +21,10 @@
     "id": "account_id",
     "label": "email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Zoom App Marketplace > Manage > your app > App Credentials > Client Secret"},
+    "webhook_secret": {"label": "Secret Token", "where": "Zoom App Marketplace > Manage > your app > Features > Access > Secret Token"}
+  },
   "api": {
     "base_url": "https://api.zoom.us/v2"
   },

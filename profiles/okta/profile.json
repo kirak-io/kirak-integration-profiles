@@ -40,6 +40,9 @@
     "id": "sub",
     "label": "email"
   },
+  "secrets": {
+    "private_key": {"label": "Private key (PEM)", "where": "Okta Admin Console > Applications > your app > General > Client Credentials > Public key / Private key > Add key > copy the private key in PEM"}
+  },
   "api": {
     "base_url": "https://{settings.domain}"
   },

@@ -12,6 +12,10 @@
       "prefix": "Bearer "
     }
   },
+  "secrets": {
+    "api_key": {"label": "API key", "where": "Resend > API Keys > Create API Key"},
+    "webhook_secret": {"label": "Signing secret", "where": "Resend > Webhooks > your endpoint > Signing secret (whsec_...)"}
+  },
   "api": {
     "base_url": "https://api.resend.com"
   },

@@ -1,0 +1,106 @@
+{
+  "profile_version": 1,
+  "name": "zoho-mail",
+  "title": "Zoho Mail",
+  "website": "https://www.zoho.com/mail/",
+  "docs_url": "https://www.zoho.com/mail/help/api/overview.html",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.accounts_host}/oauth/v2/auth",
+    "token_url": "{connection.accounts_server}/oauth/v2/token",
+    "authorize_params": {
+      "access_type": "offline",
+      "prompt": "consent"
+    },
+    "token_auth": "body",
+    "pkce": false,
+    "scope_separator": ",",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Zoho-oauthtoken "
+    }
+  },
+  "settings": {
+    "accounts_host": {
+      "description": "Where users sign in. Zoho sends a user of another data center on to theirs, and the callback says which (accounts-server), so the default serves every region.",
+      "default": "accounts.zoho.com",
+      "pattern": "^accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "ZohoMail.accounts.READ",
+      "ZohoMail.messages.READ"
+    ],
+    "known": {
+      "ZohoMail.accounts.READ": "Read account information",
+      "ZohoMail.accounts.ALL": "Full access to accounts",
+      "ZohoMail.messages.READ": "Read messages",
+      "ZohoMail.messages.CREATE": "Create (send) messages",
+      "ZohoMail.messages.ALL": "Full access to messages",
+      "ZohoMail.folders.READ": "Read folders"
+    }
+  },
+  "connection": {
+    "accounts_server": {
+      "from": "callback",
+      "key": "accounts-server",
+      "pattern": "^https://accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    },
+    "account_id": {
+      "from": "request",
+      "url": "https://mail.zoho.com/api/accounts",
+      "path": "data.0.accountId",
+      "pattern": "^[0-9]+$"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://mail.zoho.com/api/accounts",
+    "id": "data.0.accountId",
+    "label": "data.0.primaryEmailAddress"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "Client secret",
+      "where": "Zoho API Console > your Server-based Application > Client Secret"
+    }
+  },
+  "api": {
+    "base_url": "https://mail.zoho.com/api/accounts/{connection.account_id}"
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "start",
+    "size_param": "limit",
+    "max_size": 200,
+    "items_path": "data"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/messages/view?limit=1"
+  },
+  "notes": [
+    "Access tokens go in 'Authorization: Zoho-oauthtoken <token>', not Bearer.",
+    "Calls are per mail account: the connection reads the user's first account (GET /api/accounts, data[0].accountId) and the base URL takes it.",
+    "The docs show only the mail.zoho.com host; hosts for other data centers are not documented in the pages read, so this profile serves users of the US data center.",
+    "Lists page with start and limit (1 to 200): start is 1-based, so pass params={\"start\": 1} to paginate(\"zoho-mail\", \"/messages/view\").",
+    "Sending: POST /messages with fromAddress (the account's own address), toAddress, subject and content; needs ZohoMail.messages.CREATE or ZohoMail.messages.ALL.",
+    "Responses are {\"status\": {\"code\", \"description\"}, \"data\": ...}; the error body and rate limits are not documented in the pages read.",
+    "Access tokens last one hour; the refresh token does not rotate.",
+    "Written from the vendor docs on 2026-11-06; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List recent messages",
+      "method": "GET",
+      "path": "/messages/view?limit=20"
+    },
+    {
+      "title": "Send an email (body: {\"fromAddress\": \"<the account's address>\", \"toAddress\": \"someone@example.com\", \"subject\": \"Hello\", \"content\": \"Sent from my app\"})",
+      "method": "POST",
+      "path": "/messages"
+    }
+  ]
+}

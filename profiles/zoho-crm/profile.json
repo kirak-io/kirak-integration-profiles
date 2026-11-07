@@ -58,6 +58,9 @@
     "id": "users.0.id",
     "label": "users.0.email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Zoho API Console > your Server-based Application > Client Secret"}
+  },
   "api": {
     "base_url": "{connection.api_domain}/crm/v8"
   },

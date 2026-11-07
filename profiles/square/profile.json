@@ -47,6 +47,10 @@
     "id": "merchant.id",
     "label": "merchant.business_name"
   },
+  "secrets": {
+    "client_secret": {"label": "Application secret", "where": "Square Developer Console > your application > OAuth > Application secret (Production or Sandbox)"},
+    "webhook_secret": {"label": "Signature key", "where": "Square Developer Console > your application > Webhooks > Subscriptions > your subscription > Signature key"}
+  },
   "api": {
     "base_url": "https://{settings.host}/v2"
   },

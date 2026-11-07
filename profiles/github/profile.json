@@ -25,6 +25,10 @@
     }
   },
   "account": {"from": "request", "url": "https://api.github.com/user", "id": "id", "label": "login"},
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "GitHub > Settings > Developer settings > OAuth Apps > your app > Generate a new client secret"},
+    "webhook_secret": {"label": "Webhook secret", "where": "The Secret you type when you add a webhook under the repository's or organisation's Settings > Webhooks"}
+  },
   "api": {
     "base_url": "https://api.github.com",
     "allowed_hosts": ["uploads.github.com"],

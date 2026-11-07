@@ -30,6 +30,9 @@
     "id": "data.gid",
     "label": "data.email"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Asana developer console (app.asana.com/0/my-apps) > your app > OAuth > Client secret"}
+  },
   "api": {
     "base_url": "https://app.asana.com/api/1.0"
   },

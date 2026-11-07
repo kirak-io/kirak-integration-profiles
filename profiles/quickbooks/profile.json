@@ -31,6 +31,9 @@
     "from": "connection",
     "id": "realm_id"
   },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Intuit developer portal > your app > Keys & credentials > Client Secret (Development and Production keys differ)"}
+  },
   "api": {
     "base_url": "https://quickbooks.api.intuit.com/v3/company/{connection.realm_id}"
   },

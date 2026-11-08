@@ -55,6 +55,18 @@
   "rate_limit": {
     "status": [
       429
+    ],
+    "limits": [
+      {
+        "name": "fifteen_minutes",
+        "used": {"header": "X-RateLimit-Usage", "pattern": "^\\s*(\\d+)\\s*,"},
+        "limit": {"header": "X-RateLimit-Limit", "pattern": "^\\s*(\\d+)\\s*,"}
+      },
+      {
+        "name": "day",
+        "used": {"header": "X-RateLimit-Usage", "pattern": ",\\s*(\\d+)\\s*$"},
+        "limit": {"header": "X-RateLimit-Limit", "pattern": ",\\s*(\\d+)\\s*$"}
+      }
     ]
   },
   "verify": {
@@ -64,7 +76,7 @@
   "notes": [
     "Access tokens last six hours. A refresh may return a new refresh token; store the latest.",
     "The athlete comes with the token response, so no lookup is needed.",
-    "Rate limits are sent as pairs (X-RateLimit-Limit: 200,2000 for 15 minutes and a day), which Kirak does not read.",
+    "Rate limits are sent as pairs, the 15-minute value then the daily one (X-RateLimit-Limit: 600,30000 and X-RateLimit-Usage: 314,27536); each is read as its own limit with a pattern. The 15-minute window resets at 0, 15, 30 and 45 minutes past the hour and the day at midnight UTC, with no reset header. X-ReadRateLimit-* is not read: the docs do not say which calls it covers (Strava rate-limit docs, checked 2026-11-08).",
     "Disconnect deauthorizes with POST access_token=<token> to /oauth/deauthorize (auth.revoke).",
     "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
   ],

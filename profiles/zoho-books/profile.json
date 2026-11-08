@@ -70,6 +70,12 @@
     "label": "name",
     "default": "is_default_org"
   },
+  "account": {
+    "from": "request",
+    "url": "{connection.api_domain}/books/v3/users/me?organization_id={connection.organization_id}",
+    "id": "user.user_id",
+    "label": "user.name"
+  },
   "secrets": {
     "client_secret": {
       "label": "Client secret",
@@ -104,7 +110,7 @@
     "Lists page with page and per_page (200 items by default); page_context.has_more_page says whether another page exists. The list key differs per endpoint (contacts, invoices, ...): pass items_path to paginate().",
     "100 requests per minute per organization, and a daily limit by plan (1000 on Free up to 10000); a limit answers 429.",
     "Access tokens last one hour; the refresh token does not rotate and lasts until revoked (at most 20 per user, the 21st invalidates the oldest).",
-    "The current user (GET /users/me) needs organization_id, so the profile has no account section.",
+    "Who connected is read from GET /users/me of the active organization (user.user_id, user.name); its response shape was read from a summary of the docs page, not its sample JSON. The id is the user's id in that organization.",
     "Written from the vendor docs on 2026-11-06; not yet checked against a live account."
   ],
   "examples": [

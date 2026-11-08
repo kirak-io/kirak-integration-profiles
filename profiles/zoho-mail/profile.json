@@ -98,9 +98,15 @@
       "path": "/messages/view?limit=20"
     },
     {
-      "title": "Send an email (body: {\"fromAddress\": \"<the account's address>\", \"toAddress\": \"someone@example.com\", \"subject\": \"Hello\", \"content\": \"Sent from my app\"})",
+      "title": "Send an email",
       "method": "POST",
-      "path": "/messages"
+      "path": "/messages",
+      "body": {
+        "fromAddress": "<the account's address>",
+        "toAddress": "someone@example.com",
+        "subject": "Hello",
+        "content": "Sent from my app"
+      }
     }
   ]
 }

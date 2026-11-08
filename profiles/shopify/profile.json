@@ -47,13 +47,13 @@
   "api": {
     "base_url": "https://{connection.shop}.myshopify.com/admin/api/2025-01"
   },
-  "rate_limit": {"status": [429], "retry_after": "Retry-After", "used_limit": "X-Shopify-Shop-Api-Call-Limit"},
+  "rate_limit": {"status": [429], "retry_after": "Retry-After", "used": {"header": "X-Shopify-Shop-Api-Call-Limit", "pattern": "(\\d+)\\s*/"}, "limit": {"header": "X-Shopify-Shop-Api-Call-Limit", "pattern": "/\\s*(\\d+)"}},
   "verify": {
     "method": "GET",
     "path": "/shop.json"
   },
   "notes": [
-    "Rate limits: Shopify reports usage in X-Shopify-Shop-Api-Call-Limit as used/limit in one value (for example 32/40), read through rate_limit.used_limit; 429 with Retry-After is handled (Shopify REST docs, checked 2026-10-26). The header sends no reset time.",
+    "Rate limits: Shopify reports usage in X-Shopify-Shop-Api-Call-Limit as used/limit in one value (for example 32/40), read with a pattern each for used and limit; 429 with Retry-After is handled (Shopify REST docs, checked 2026-10-26). The header sends no reset time.",
     "The shop is given at connect time: connect.shop. The API host is the shop's own myshopify.com host.",
     "The token request sends expiring=1 (auth.token_params), so Shopify issues an expiring offline token with a refresh token; refreshes go to the connected shop's host (refresh_url uses {connection.shop}).",
     "Not verified against the vendor docs in this session: check the facts before release."

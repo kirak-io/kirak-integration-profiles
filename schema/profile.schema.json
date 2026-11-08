@@ -42,7 +42,7 @@
           "if": {"required": ["format"], "properties": {"format": {"const": "none"}}},
           "then": {"required": ["credential"]}
         },
-        "authorize_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra query parameters on the authorize URL, such as access_type or prompt."},
+        "authorize_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra query parameters on the authorize URL, such as access_type or prompt. {\"response_mode\": \"form_post\"} makes the provider send the callback as a form POST, which the callback route accepts (Sign in with Apple)."},
         "grants": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["authorization_code", "client_credentials"]}, "description": "The grants the service supports for this profile: authorization_code (a user connects; the default) and client_credentials (an app-level token, no user). An instance chooses one with grant in kirak.json."},
         "token_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on the code exchange (the token request at connect), such as Shopify's expiring. They cannot replace the grant's own fields."},
         "refresh_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on the refresh request. They cannot replace the grant's own fields."},
@@ -250,16 +250,16 @@
     "rate_limit": {
       "type": "object",
       "additionalProperties": false,
-      "description": "How the service reports limits: the statuses that mean limited, and the headers that say when to retry.",
-      "not": {"required": ["limits"], "anyOf": [{"required": ["remaining"]}, {"required": ["limit"]}, {"required": ["used_limit"]}, {"required": ["reset"]}, {"required": ["reset_epoch"]}]},
+      "description": "How the service reports limits: the statuses that mean limited, and the headers that say when to retry. remaining, limit, used, reset and reset_epoch (here or in a limits entry) are each a header name, read whole, or {\"header\": ..., \"pattern\": ...} for a number inside text: a regular expression searched in the header's value (its first 512 characters), whose first capture group (the whole match when it has none) is read, such as {\"header\": \"Sforce-Limit-Info\", \"pattern\": \"api-usage=\\d+/(\\d+)\"} for the limit in api-usage=18/5000. A value that is missing or does not match is not read.",
+      "not": {"required": ["limits"], "anyOf": [{"required": ["remaining"]}, {"required": ["limit"]}, {"required": ["used"]}, {"required": ["reset"]}, {"required": ["reset_epoch"]}]},
       "properties": {
         "status": {"type": "array", "items": {"type": "integer", "minimum": 400, "maximum": 599}, "uniqueItems": true, "description": "HTTP statuses that mean the app is limited."},
         "retry_after": {"type": "string", "description": "Response header that says how long to wait before retrying."},
-        "remaining": {"type": "string", "description": "Response header with the calls left in the window."},
-        "limit": {"type": "string", "description": "Response header with the call limit of the window."},
-        "used_limit": {"type": "string", "description": "Response header with the calls used and the limit in one value, used/limit (Shopify's X-Shopify-Shop-Api-Call-Limit: 32/40). The calls left are the limit less the used. For a service that sends no remaining and limit headers."},
-        "reset": {"type": "string", "description": "Response header with when the window resets: seconds, a duration (6m0s, 120ms), an HTTP date or an ISO 8601 time."},
-        "reset_epoch": {"type": "string", "description": "Response header with the reset time as a Unix epoch."},
+        "remaining": {"$ref": "#/definitions/header_value", "description": "Response header with the calls left in the window."},
+        "limit": {"$ref": "#/definitions/header_value", "description": "Response header with the call limit of the window."},
+        "used": {"$ref": "#/definitions/header_value", "description": "Response header with the calls used in the window. Without remaining, the calls left are the limit less the used (Shopify's X-Shopify-Shop-Api-Call-Limit 32/40, Salesforce's Sforce-Limit-Info api-usage=18/5000, each read with a pattern)."},
+        "reset": {"$ref": "#/definitions/header_value", "description": "Response header with when the window resets: seconds, a duration (6m0s, 120ms), an HTTP date or an ISO 8601 time."},
+        "reset_epoch": {"$ref": "#/definitions/header_value", "description": "Response header with the reset time as a Unix epoch."},
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -275,18 +275,18 @@
         "limits": {
           "type": "array",
           "minItems": 1,
-          "description": "Several limits reported at once, each with its own headers (OpenAI: requests and tokens). A call is held or refused when any of them is spent. Instead of the section's own remaining / limit / used_limit / reset / reset_epoch.",
+          "description": "Several limits reported at once, each with its own headers (OpenAI: requests and tokens). A call is held or refused when any of them is spent. Instead of the section's own remaining / limit / used / reset / reset_epoch.",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "required": ["name"],
             "properties": {
               "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$", "description": "The limit's name, as client.quota and the logs show it: requests, tokens, day."},
-              "remaining": {"type": "string", "description": "Response header with the calls left in the window."},
-              "limit": {"type": "string", "description": "Response header with the call limit of the window."},
-              "used_limit": {"type": "string", "description": "Response header with the calls used and the limit in one value, used/limit (Shopify's X-Shopify-Shop-Api-Call-Limit: 32/40). The calls left are the limit less the used. For a service that sends no remaining and limit headers."},
-              "reset": {"type": "string", "description": "Response header with when the window resets: seconds, a duration (6m0s, 120ms), an HTTP date or an ISO 8601 time."},
-              "reset_epoch": {"type": "string", "description": "Response header with the reset time as a Unix epoch."}
+              "remaining": {"$ref": "#/definitions/header_value", "description": "Response header with the calls left in the window."},
+              "limit": {"$ref": "#/definitions/header_value", "description": "Response header with the call limit of the window."},
+              "used": {"$ref": "#/definitions/header_value", "description": "Response header with the calls used in the window. Without remaining, the calls left are the limit less the used (Shopify's X-Shopify-Shop-Api-Call-Limit 32/40, Salesforce's Sforce-Limit-Info api-usage=18/5000, each read with a pattern)."},
+              "reset": {"$ref": "#/definitions/header_value", "description": "Response header with when the window resets: seconds, a duration (6m0s, 120ms), an HTTP date or an ISO 8601 time."},
+              "reset_epoch": {"$ref": "#/definitions/header_value", "description": "Response header with the reset time as a Unix epoch."}
             }
           }
         },
@@ -434,6 +434,21 @@
     }
   },
   "definitions": {
+    "header_value": {
+      "description": "Where a rate-limit value is read: a response header's name, when its whole value is the number or time; or the header and a regular expression whose first capture group (its whole match when it has none) is the value, for a number inside text: {\"header\": \"Sforce-Limit-Info\", \"pattern\": \"api-usage=\\\\d+/(\\\\d+)\"}. A value that is missing or does not match is not read.",
+      "anyOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["header", "pattern"],
+          "properties": {
+            "header": {"type": "string", "minLength": 1, "description": "The response header to read."},
+            "pattern": {"type": "string", "minLength": 1, "description": "A regular expression searched in the header's value (its first 512 characters); the first capture group is the value."}
+          }
+        }
+      ]
+    },
     "secret": {
       "type": "object",
       "description": "One secret: what the service calls it and where to get it. Never its value, which is read from the environment.",

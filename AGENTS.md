@@ -313,6 +313,7 @@ Set `authorize_url` and `token_url`. Configure only what deviates from standard 
 | Vendor rejects PKCE | `"pkce": false` |
 | Scopes delimited by commas | `"scope_separator": ","` |
 | Scopes configured in vendor app dashboard | `"scope_param": false` |
+| Vendor sends the code back as a form POST (`response_mode=form_post`) | `"authorize_params": { "response_mode": "form_post" }` (the callback takes GET and POST) |
 | Separate token refresh endpoint | `"refresh_url": "https://..."` |
 | Every refresh invalidates previous refresh token | `"refresh_rotates": true` |
 | Explicit scope needed for refresh token | `"scopes": { "offline": "offline_access" }` |
@@ -417,6 +418,23 @@ Therefore:
 - `refresh_url`, `revoke_url`, `api.base_url`, `api.allowed_hosts`, and `default_headers` **cannot** use `{connect.<name>}`.
 - You must bridge the value into `connection` using `"from": "connect"`.
 
+#### Mapping a Value to a Host (`map`)
+When the vendor names the user's region with a code (Zoho's `location=eu` on the callback) and each region has
+its own API host, a connection value can map the code to the host instead of taking it whole. A `map` replaces
+the `pattern`: only its own values are ever produced, and a code that is not in it fails the connect. List only
+the codes and hosts the vendor documents.
+
+```json
+"connection": {
+  "api_host": {
+    "from": "callback",
+    "key": "location",
+    "map": {"us": "projects.zoho.com", "eu": "projects.zoho.eu", "ca": "projects.zohocloud.ca"}
+  }
+},
+"api": {"base_url": "https://{connection.api_host}/api/v3"}
+```
+
 #### Example: Dynamic Multi-Tenant Subdomain (Shopify Pattern)
 
 ```json
@@ -494,6 +512,7 @@ When a single OAuth grant gives access to multiple organizations, workspaces, or
 - `base_url`: Root endpoint for all relative proxy paths.
 - `allowed_hosts`: Additional vendor domains reachable via proxy (e.g. `uploads.vendor.com`, regional CDNs).
 - `default_headers`: Headers automatically attached to every proxied call (e.g. `X-API-Version`, `Accept`).
+- `default_params`: Query parameters added to every call, with the same placeholders and checks as `default_headers`; a call's own parameter of the same name wins. Use it when the vendor needs an id on every request, such as Zoho Books' `organization_id` from the active site: `"default_params": {"organization_id": "{connection.organization_id}"}`.
 
 #### Error Protocol Handling (`api.errors`)
 Detects errors returned inside HTTP 200 responses:
@@ -530,8 +549,17 @@ Configures automatic pagination in the Kirak proxy:
 Declares rate-limit headers so the proxy automatically tracks quotas and handles `429` backoff:
 - `status`: Array of HTTP statuses indicating throttling (usually `[429]`, sometimes `[403, 429]`).
 - `retry_after`: Response header indicating seconds to wait.
-- `remaining` / `limit` / `reset`: Headers indicating quota status.
-- `used_limit`: For paired usage headers like Shopify's `X-Shopify-Shop-Api-Call-Limit: 32/40`.
+- `remaining` / `limit` / `reset` / `reset_epoch`: Headers indicating quota status.
+- `used`: Calls already used; without `remaining`, Kirak counts the calls left as `limit` less `used`.
+- Each of these is a header name, when the header's whole value is the number or time, or
+  `{"header": "...", "pattern": "..."}` when the number sits inside text: the pattern is a regular expression
+  searched in the value, and its first capture group (the whole match when it has none) is read. Test every
+  pattern against the vendor's documented sample values; a value that does not match is simply not read.
+  - Shopify `X-Shopify-Shop-Api-Call-Limit: 32/40`: `"used": {"header": "X-Shopify-Shop-Api-Call-Limit", "pattern": "(\\d+)\\s*/"}`,
+    `"limit": {"header": "X-Shopify-Shop-Api-Call-Limit", "pattern": "/\\s*(\\d+)"}`.
+  - Salesforce `Sforce-Limit-Info: api-usage=18/5000`: patterns `api-usage=(\\d+)/` and `api-usage=\\d+/(\\d+)`.
+  - Two windows in one header (Strava `X-RateLimit-Limit: 600,30000`, 15 minutes then a day): two `limits`
+    entries, one reading `^\\s*(\\d+)\\s*,` and one `,\\s*(\\d+)\\s*$`.
 - `bucket`: For route-bucketed rate limits (e.g., Discord's `X-RateLimit-Bucket`).
 
 ---
@@ -588,7 +616,7 @@ When a provider uses an unusual API pattern that cannot be expressed cleanly:
   - Token expiration windows and refresh token rotation.
   - Multi-tenancy quirks or unusual permission models.
   - Verification status line (mandatory as the last entry).
-- **`examples`:** 2 to 3 typical API calls showing common read operations:
+- **`examples`:** 2 to 3 typical API calls showing common read operations. A POST, PUT or PATCH example carries its JSON `body` (GraphQL, search and write calls), so the call is complete as shown:
 
 ```json
 "examples": [
@@ -601,6 +629,12 @@ When a provider uses an unusual API pattern that cannot be expressed cleanly:
     "title": "Get issue details",
     "method": "GET",
     "path": "/issues/{issue_id}"
+  },
+  {
+    "title": "Search issues",
+    "method": "POST",
+    "path": "/issues/search",
+    "body": {"query": "status = open", "limit": 20}
   }
 ]
 ```

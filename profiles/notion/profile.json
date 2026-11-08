@@ -39,6 +39,6 @@
     "PKCE is not documented for this integration type, so it is off."
   ],
   "examples": [
-    {"title": "Search pages the integration can see", "method": "POST", "path": "/search"}
+    {"title": "Search pages the integration can see", "method": "POST", "path": "/search", "body": {"query": ""}}
   ]
 }

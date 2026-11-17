@@ -1,0 +1,13 @@
+{
+  "description": "Read and write candidates, applications and jobs in an Ashby account and receive signed webhooks.",
+  "category": "hr",
+  "tags": [
+    "recruiting",
+    "ats",
+    "hiring"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

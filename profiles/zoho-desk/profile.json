@@ -1,0 +1,131 @@
+{
+  "profile_version": 1,
+  "name": "zoho-desk",
+  "title": "Zoho Desk",
+  "website": "https://www.zoho.com/desk/",
+  "docs_url": "https://desk.zoho.com/DeskAPIDocument",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.accounts_host}/oauth/v2/auth",
+    "token_url": "{connection.accounts_server}/oauth/v2/token",
+    "authorize_params": {
+      "access_type": "offline",
+      "prompt": "consent"
+    },
+    "token_auth": "body",
+    "pkce": false,
+    "scope_separator": ",",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Zoho-oauthtoken "
+    }
+  },
+  "settings": {
+    "accounts_host": {
+      "description": "Where users sign in. Zoho sends a user of another data center on to theirs, and the callback says which (accounts-server), so the default serves every region.",
+      "default": "accounts.zoho.com",
+      "pattern": "^accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "Desk.basic.READ",
+      "Desk.tickets.READ"
+    ],
+    "known": {
+      "Desk.basic.READ": "Read basic data, such as organizations, agents and departments",
+      "Desk.tickets.READ": "Read tickets and related data",
+      "Desk.tickets.ALL": "Read and write tickets and related data",
+      "Desk.tickets.CREATE": "Create tickets",
+      "Desk.tickets.UPDATE": "Update tickets and related data",
+      "Desk.contacts.READ": "Read contacts, accounts and related data",
+      "Desk.contacts.WRITE": "Write contacts, accounts and related data",
+      "Desk.tasks.ALL": "Read and write tasks and related data",
+      "Desk.search.READ": "Search data",
+      "Desk.events.ALL": "Read and write event subscriptions",
+      "Desk.articles.READ": "Read articles"
+    }
+  },
+  "connection": {
+    "accounts_server": {
+      "from": "callback",
+      "key": "accounts-server",
+      "pattern": "^https://accounts\\.zoho\\.(com|eu|in|com\\.au|jp|com\\.cn|ca|sa|uk)$"
+    },
+    "api_host": {
+      "from": "callback",
+      "key": "location",
+      "map": {"us": "desk.zoho.com", "eu": "desk.zoho.eu", "in": "desk.zoho.in", "au": "desk.zoho.com.au", "jp": "desk.zoho.jp", "cn": "desk.zoho.com.cn", "sa": "desk.zoho.sa", "ca": "desk.zohocloud.ca"}
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://{connection.api_host}/api/v1/myinfo",
+    "id": "id",
+    "label": "emailId"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "Client Secret",
+      "where": "Zoho API Console > your Server-based Application > Client Secret"
+    }
+  },
+  "api": {
+    "base_url": "https://{connection.api_host}/api/v1",
+    "errors": {
+      "code_path": "errorCode",
+      "token_invalid": [
+        "INVALID_OAUTH"
+      ],
+      "scope_missing": [
+        "SCOPE_MISMATCH"
+      ]
+    }
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "from",
+    "size_param": "limit",
+    "max_size": 50,
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ]
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/myinfo"
+  },
+  "notes": [
+    "Zoho OAuth as in the other Zoho profiles: each data center has its own accounts host, the callback names the user's (accounts-server), and the token request takes the client id and secret in the body. Access tokens last 1 hour; access_type=offline returns a refresh token.",
+    "Calls take 'Authorization: Zoho-oauthtoken <token>' (Desk also accepts Bearer).",
+    "Each data center has its own Desk host. The callback names the user's data center as location, and connection.api_host maps it to the Desk host. Mapped: us, eu, in, au, jp, cn, sa, ca. Not mapped: Singapore (desk.zoho.sg) and UAE (desk.zoho.ae), whose location codes are not in the docs read; a user there fails to connect until they are added. The Desk docs also say the base URL comes back as api_domain in the token response; how api_domain maps to a Desk host is not shown, so the profile uses location.",
+    "A token is bound to one Desk organization: a user with several picks one at consent. Calls then need no orgId; a different orgId answers OAUTH_ORG_MISMATCH.",
+    "Errors carry errorCode and message: INVALID_OAUTH for an invalid or expired token, SCOPE_MISMATCH for a missing scope.",
+    "Over a limit answers 429 with errorCode THRESHOLD_EXCEEDED (daily calls) or TOO_MANY_REQUESTS (concurrent calls). Calls cost credits per endpoint. No rate-limit headers are documented.",
+    "Lists page with from and limit (default 10, at most 50 unless an endpoint says more); items are under data. from is 1-based, so pass params={\"from\": 1} to paginate(\"zoho-desk\", \"/tickets\").",
+    "Who connected is the agent from GET /myinfo (id, emailId).",
+    "Webhook signing was not found in the API reference read, so the profile declares no webhooks.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List tickets",
+      "method": "GET",
+      "path": "/tickets?from=1&limit=50"
+    },
+    {
+      "title": "List the user's organizations",
+      "method": "GET",
+      "path": "/organizations"
+    },
+    {
+      "title": "The connected agent",
+      "method": "GET",
+      "path": "/myinfo"
+    }
+  ]
+}

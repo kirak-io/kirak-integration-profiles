@@ -1,0 +1,78 @@
+{
+  "profile_version": 1,
+  "name": "greenhouse",
+  "title": "Greenhouse",
+  "website": "https://www.greenhouse.com",
+  "docs_url": "https://harvestdocs.greenhouse.io/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://auth.greenhouse.io/authorize",
+    "token_url": "https://auth.greenhouse.io/token",
+    "grants": [
+      "authorization_code",
+      "client_credentials"
+    ],
+    "token_auth": "basic",
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "harvest:job_posts:list"
+    ],
+    "known": {
+      "harvest:job_posts:list": "List job posts",
+      "harvest:candidates:list": "List candidates"
+    }
+  },
+  "secrets": {
+    "client_secret": {"label": "Client Secret", "where": "Greenhouse > API Credentials > Create new API credentials > Harvest V3 (OAuth) > Client Secret"}
+  },
+  "api": {
+    "base_url": "https://harvest.greenhouse.io/v3"
+  },
+  "pagination": {
+    "style": "link_header",
+    "size_param": "per_page",
+    "max_size": 500
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "reset_epoch": "X-RateLimit-Reset"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/job_posts?per_page=1"
+  },
+  "notes": [
+    "This is Harvest v3. Greenhouse deprecated the v1/v2 API (Basic auth with an API key) with removal on 2026-08-31; OAuth is the only v3 method.",
+    "Customer-built integrations use client credentials: set \"grant\": \"client_credentials\" on the instance. The token acts as the integration user (organization-wide access) unless a sub (user id) is sent, which this profile does not send.",
+    "Partner integrations use the authorization code grant; Greenhouse issues the Client ID and Client Secret through partner support, and scope changes go through partner support too.",
+    "The token endpoint takes the client id and secret as HTTP Basic. Greenhouse's partner guide shows grant_type and code as query parameters on the token request; Kirak sends them as a form body, which is not confirmed against a live account.",
+    "Access tokens last 1 hour, refresh tokens 14 days, and each refresh returns a new refresh token (an exchanged one is rejected).",
+    "PKCE is not documented for partner or custom credentials, so it is off.",
+    "Scopes are harvest:<resource>:<action>, space-separated. Custom integrations set their scopes on the credential in Greenhouse; the list endpoints need a Site Admin authorizing user.",
+    "Lists page by cursor through the Link header (rel=next only); when following a cursor it must be the only query parameter, which the next link already is. per_page is 1 to 500 (default 100).",
+    "Limits use a fixed 30-second window; X-RateLimit-Reset is a UTC epoch time and a 429 carries Retry-After in seconds.",
+    "No who-am-I endpoint is documented for v3, so the profile records no account and verify lists one job post.",
+    "Webhook signing for v3 is not documented (the v1/v2 recruiting webhooks are a different system), so the profile declares no webhooks.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List candidates",
+      "method": "GET",
+      "path": "/candidates"
+    },
+    {
+      "title": "List job posts",
+      "method": "GET",
+      "path": "/job_posts"
+    }
+  ]
+}

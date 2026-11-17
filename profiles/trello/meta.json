@@ -1,0 +1,13 @@
+{
+  "description": "Read and update boards, lists and cards in Trello with a user's token and receive signed webhooks.",
+  "category": "project-management",
+  "tags": [
+    "boards",
+    "cards",
+    "kanban"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "profile_version": 1,
+  "name": "netsuite",
+  "title": "NetSuite",
+  "website": "https://www.netsuite.com",
+  "docs_url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158074210415.html",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://system.netsuite.com/app/login/oauth2/authorize.nl",
+    "token_url": "https://{connection.account_id}.suitetalk.api.netsuite.com/services/rest/auth/oauth2/v1/token",
+    "revoke_url": "https://{connection.account_id}.suitetalk.api.netsuite.com/services/rest/auth/oauth2/v1/revoke",
+    "revoke": {
+      "method": "POST",
+      "client_auth": "basic",
+      "format": "form",
+      "token_param": "token",
+      "token": "refresh"
+    },
+    "token_auth": "basic",
+    "pkce": true
+  },
+  "scopes": {
+    "default": [
+      "rest_webservices"
+    ],
+    "known": {
+      "rest_webservices": "Call the SuiteTalk REST web services (records, SuiteQL)",
+      "restlets": "Call RESTlets",
+      "suite_analytics": "Use SuiteAnalytics Connect"
+    }
+  },
+  "connection": {
+    "account_id": {
+      "from": "callback",
+      "key": "company",
+      "pattern": "^[0-9]{1,16}$"
+    },
+    "role": {
+      "from": "callback",
+      "key": "role",
+      "pattern": "^[0-9]{1,16}$"
+    },
+    "entity": {
+      "from": "callback",
+      "key": "entity",
+      "pattern": "^[0-9]{1,16}$"
+    }
+  },
+  "account": {
+    "from": "connection",
+    "id": "account_id"
+  },
+  "secrets": {
+    "client_secret": {"label": "client secret", "where": "NetSuite > Setup > Integration > Manage Integrations > New > save the record > client secret (shown only the first time you save)"}
+  },
+  "api": {
+    "base_url": "https://{connection.account_id}.suitetalk.api.netsuite.com/services/rest",
+    "errors": {
+      "code_path": "o:errorDetails.0.o:errorCode",
+      "token_invalid": [
+        "INVALID_LOGIN"
+      ]
+    }
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "links[rel=next].href",
+    "size_param": "limit",
+    "max_size": 1000,
+    "items_path": "items",
+    "more": "hasMore",
+    "total": "totalResults"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/record/v1/metadata-catalog?select=customer"
+  },
+  "notes": [
+    "Users sign in at the generic authorize URL (system.netsuite.com), which NetSuite documents for an unknown account; the callback names the account (company), role and entity, and every later call goes to the account's own host <account ID>.suitetalk.api.netsuite.com.",
+    "The account id is taken as digits only. How a sandbox id such as 1234567_SB1 becomes a host is not documented, so a sandbox account fails the connect.",
+    "The token endpoint takes the client id and secret as HTTP Basic (the docs call the encoding base64url). PKCE uses S256 and becomes required for new integrations as of 2027.1.",
+    "Scopes are space-separated: rest_webservices, restlets, suite_analytics (and mcp, which must be alone). Each must be enabled on the integration record.",
+    "Access tokens last 60 minutes; refresh tokens 7 days for a confidential client. A refresh answers a new access token only. An expired refresh token answers invalid_grant.",
+    "Revoking sends the refresh token to /revoke, which also revokes its access tokens.",
+    "The first grant auto-installs the integration in the account; its State must be Enabled. Sandbox refreshes drop authorizations.",
+    "Record lists page with limit and offset (offset a multiple of limit, 1000 by default); links has rel next, items holds the page, hasMore says whether more follow. SuiteQL is POST /query/v1/suiteql with Prefer: transient and a body {\"q\": ...}.",
+    "Concurrency is an account-wide governance limit shared with RESTlets; over it answers 429 with CONCURRENCY_LIMIT_EXCEEDED. No rate-limit headers are documented.",
+    "Errors carry o:errorDetails, a list of {detail, o:errorCode}; INVALID_LOGIN answers 401.",
+    "Who connected is the account id from the callback; NetSuite documents no who-am-I endpoint.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List customers",
+      "method": "GET",
+      "path": "/record/v1/customer?limit=100"
+    },
+    {
+      "title": "Run a SuiteQL query",
+      "method": "POST",
+      "path": "/query/v1/suiteql?limit=10",
+      "body": {"q": "SELECT id FROM customer"}
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "profile_version": 1,
+  "name": "front",
+  "title": "Front",
+  "website": "https://front.com",
+  "docs_url": "https://dev.frontapp.com/docs/oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.frontapp.com/oauth/authorize",
+    "token_url": "https://app.frontapp.com/oauth/token",
+    "token_auth": "basic",
+    "pkce": false,
+    "scope_param": false,
+    "expires_at_path": "expires_at"
+  },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Front > Settings > Company > Developers > your app > Features > OAuth > Client secret"},
+    "webhook_secret": {"label": "token", "where": "Front > Settings > Company > Developers > your app > Features > Application webhooks > token provided during webhook configuration"}
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api2.frontapp.com/me",
+    "id": "id",
+    "label": "name"
+  },
+  "api": {
+    "base_url": "https://api2.frontapp.com"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "_pagination.next",
+    "size_param": "limit",
+    "max_size": 100
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "retry-after",
+    "remaining": "x-ratelimit-remaining",
+    "limit": "x-ratelimit-limit",
+    "reset_epoch": "x-ratelimit-reset",
+    "scope": "connection"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "x-front-signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "base64",
+      "signed": "{timestamp}:{body}",
+      "timestamp": {
+        "header": "x-front-request-timestamp",
+        "tolerance": 300,
+        "unit": "ms"
+      }
+    },
+    "event": {
+      "path": "type"
+    },
+    "handshake": {
+      "kind": "header",
+      "header": "x-front-challenge"
+    },
+    "account_path": "authorization.id"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/me"
+  },
+  "notes": [
+    "Front supports only the authorization code grant. The token endpoint takes the client id and secret as HTTP Basic. PKCE is not documented, so it is off.",
+    "Permissions are set on the app (features, namespaces and per-resource read, write, delete, send), not asked for as a scope string, so the profile sends no scope. The user who authorizes must be a Front admin.",
+    "Access tokens last 60 minutes and the token response gives expires_at. Refresh tokens last 6 months; a refresh returns the same refresh token except in its last 24 hours, when a new one starts a new 6 months.",
+    "Calls go to https://api2.frontapp.com, which always works. Front may return resource URLs on the company's own host (<company>.api.frontapp.com); call those through api2 instead.",
+    "Lists page with limit (default 50, at most 100) and page_token; follow _pagination.next until it is null. A short page does not mean the end.",
+    "Limits are per company by plan (50 to 200 requests per minute; OAuth partner integrations get 120). Every response carries x-ratelimit-limit, -remaining and -reset (a Unix time); over it answers 429 with retry-after in seconds.",
+    "Application webhooks are signed in x-front-signature as base64 HMAC-SHA256 of the x-front-request-timestamp value (milliseconds), a colon, and the raw body. The docs name the key both as the token from the webhook configuration and as the application secret; confirm which against a live delivery. The 5-minute window is Kirak's choice; Front documents none.",
+    "Front validates a webhook URL by sending an x-front-challenge header that must be echoed back within 10 seconds; the header handshake answers it with the value as text, before the signature check.",
+    "Who connected is the company from GET /me (id cmp_..., name). The docs describe /me for API tokens; that it answers OAuth tokens the same way is not confirmed.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Token identity (the company)",
+      "method": "GET",
+      "path": "/me"
+    }
+  ]
+}

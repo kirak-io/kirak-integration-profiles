@@ -1,0 +1,13 @@
+{
+  "description": "Read and write persons, employments and compensations in a Personio company and receive signed webhooks.",
+  "category": "hr",
+  "tags": [
+    "hris",
+    "employees",
+    "people"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

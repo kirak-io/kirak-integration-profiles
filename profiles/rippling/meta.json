@@ -1,0 +1,13 @@
+{
+  "description": "Read a customer's Rippling company, workers and users as an App Shop partner app.",
+  "category": "hr",
+  "tags": [
+    "hris",
+    "payroll",
+    "employees"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

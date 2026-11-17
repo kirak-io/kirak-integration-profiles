@@ -1,0 +1,13 @@
+{
+  "description": "Read jobs, job posts and candidates from a Greenhouse Recruiting account through Harvest v3.",
+  "category": "hr",
+  "tags": [
+    "recruiting",
+    "ats",
+    "hiring"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

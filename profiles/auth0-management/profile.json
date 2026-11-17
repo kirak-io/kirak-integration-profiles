@@ -11,7 +11,7 @@
       "client_credentials"
     ],
     "token_auth": "body",
-    "token_params": {
+    "client_credentials_params": {
       "audience": "https://{settings.domain}/api/v2/"
     }
   },
@@ -50,7 +50,7 @@
   },
   "notes": [
     "App-level only: the instance needs \"grant\": \"client_credentials\" in kirak.json; users do not connect.",
-    "The token request sends audience https://<domain>/api/v2/, filled from the domain setting.",
+    "The token request sends audience https://<domain>/api/v2/ (auth.client_credentials_params), filled from the domain setting.",
     "Pages start at 0 (page=0): the profile's pagination first is 0.",
     "The M2M application's granted scopes decide what the token can do; the verify request needs read:tenant_settings.",
     "Tokens last 24 hours (expires_in 86400); Kirak asks for a new one before they expire.",

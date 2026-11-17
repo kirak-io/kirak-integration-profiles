@@ -1,0 +1,89 @@
+{
+  "profile_version": 1,
+  "name": "business-central",
+  "title": "Microsoft Dynamics 365 Business Central",
+  "website": "https://dynamics.microsoft.com/business-central/",
+  "docs_url": "https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-develop-connect-apps",
+  "settings": {
+    "tenant": {
+      "description": "The Entra tenant in the sign-in URLs: organizations (any work account) or the customer's tenant id or domain.",
+      "default": "organizations",
+      "pattern": "^(common|organizations|[0-9A-Za-z][0-9A-Za-z.-]{0,253})$"
+    },
+    "environment": {
+      "description": "The Business Central environment name, such as production.",
+      "default": "production",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    }
+  },
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://login.microsoftonline.com/{settings.tenant}/oauth2/v2.0/authorize",
+    "token_url": "https://login.microsoftonline.com/{settings.tenant}/oauth2/v2.0/token",
+    "pkce": true,
+    "token_auth": "body"
+  },
+  "scopes": {
+    "default": [
+      "https://api.businesscentral.dynamics.com/.default"
+    ],
+    "offline": "offline_access",
+    "known": {
+      "https://api.businesscentral.dynamics.com/.default": "The Business Central permissions granted to the app registration (Financials.ReadWrite.All)",
+      "offline_access": "Keep access (returns a refresh token)"
+    }
+  },
+  "sites": {
+    "url": "https://api.businesscentral.dynamics.com/v2.0/{settings.environment}/api/v2.0/companies",
+    "items_path": "value",
+    "id": "id",
+    "label": "displayName"
+  },
+  "connection": {
+    "company_id": {
+      "from": "site",
+      "path": "id",
+      "pattern": "^[0-9a-fA-F-]{36}$"
+    }
+  },
+  "secrets": {
+    "client_secret": {"label": "Client secret value", "where": "Azure portal > App registrations > your app > Certificates & secrets > New client secret > Value (shown once)"}
+  },
+  "api": {
+    "base_url": "https://api.businesscentral.dynamics.com/v2.0/{settings.environment}/api/v2.0/companies({connection.company_id})"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/customers"
+  },
+  "notes": [
+    "Sign-in is Microsoft Entra ID v2.0 with the delegated permission Financials.ReadWrite.All, asked for as https://api.businesscentral.dynamics.com/.default; offline_access is added for a refresh token. The user needs a Business Central license.",
+    "The API URL names the environment, not the tenant: https://api.businesscentral.dynamics.com/v2.0/<environment>/api/v2.0. The tenant is only in the sign-in URLs. GET https://api.businesscentral.dynamics.com/environments/v1.2 lists environments.",
+    "Every resource is under a company. The connection lists the user's companies as its sites (GET .../companies) and calls go to the active one, switched with set_site.",
+    "Entra's token endpoint takes the client secret in the body; PKCE is not documented on the Business Central pages and is on as Entra recommends.",
+    "Access tokens last about an hour by default (a day at most).",
+    "Throttling answers 429; retry with backoff. A request is aborted after 10 minutes with 504. Retry-After and numeric limits are not documented.",
+    "Errors carry an error code such as BadRequest_NotFound or Authentication_InvalidCredentials; the JSON shape is not documented.",
+    "Multi-page results must be fetched with the continuation links; their names are not on the pages read, so the profile declares no pagination.",
+    "No who-am-I call is documented, so the profile records no account beyond the chosen company.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List customers",
+      "method": "GET",
+      "path": "/customers"
+    },
+    {
+      "title": "Open sales invoices over 1000",
+      "method": "GET",
+      "path": "/salesInvoices?$filter=status eq 'Open' and totalAmountExcludingTax gt 1000.00"
+    }
+  ]
+}

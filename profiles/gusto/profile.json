@@ -1,0 +1,80 @@
+{
+  "profile_version": 1,
+  "name": "gusto",
+  "title": "Gusto",
+  "website": "https://gusto.com",
+  "docs_url": "https://docs.gusto.com/app-integrations/docs",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.api_host}/oauth/authorize",
+    "token_url": "https://{settings.api_host}/oauth/token",
+    "token_auth": "body",
+    "token_format": "json",
+    "pkce": false,
+    "scope_param": false,
+    "refresh_rotates": true
+  },
+  "settings": {
+    "api_host": {
+      "description": "api.gusto-demo.com while you build (the demo environment), api.gusto.com once Gusto approves the app for production.",
+      "default": "api.gusto.com",
+      "pattern": "^api\\.gusto(-demo)?\\.com$"
+    }
+  },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Gusto Developer Portal (dev.gusto.com) > Applications > your application > client secret"}
+  },
+  "api": {
+    "base_url": "https://{settings.api_host}",
+    "errors": {
+      "code_path": "errors.0.category",
+      "token_invalid": [
+        "invalid_token"
+      ],
+      "scope_missing": [
+        "missing_oauth_scopes"
+      ]
+    }
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "per"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/v1/token_info"
+  },
+  "notes": [
+    "Gusto has a demo environment (api.gusto-demo.com) for building and production (api.gusto.com) after approval; the api_host setting picks one for the API and OAuth. The docs show the OAuth URLs on api.gusto.com and say every call during development goes to api.gusto-demo.com.",
+    "Scopes are set on the app during Gusto's review, not asked for in the authorize request, so the profile sends no scope.",
+    "The token request is JSON with client_id and client_secret in the body. PKCE is not documented, so it is off.",
+    "Access tokens last 2 hours. A refresh token is single-use: each refresh returns a new one.",
+    "Since API version 2023-05-01 a grant covers one company.",
+    "Paths start with /v1 for every version. The version comes from X-Gusto-API-Version (YYYY-MM-DD); without it the app's minimum version is used, which the profile relies on.",
+    "Lists page with page and per (25 by default); totals come in the X-Total-Count and X-Total-Pages headers. A few endpoints page by cursor instead (starting_after_uuid and limit, with X-Has-Next-Page).",
+    "200 requests per minute per OAuth grant over a rolling window; over it answers 429. No rate-limit headers are documented.",
+    "Errors are {errors: [{error_key, category, message}]}; an invalid or expired token answers 401 (category invalid_token), a missing scope 403 (missing_oauth_scopes).",
+    "verify calls /v1/token_info; its response fields are not documented, so the profile records no account.",
+    "Webhooks are not declared: Gusto posts a verification_token to confirm a subscription, but no signature header or algorithm is documented.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Token details",
+      "method": "GET",
+      "path": "/v1/token_info"
+    },
+    {
+      "title": "List a company's employees",
+      "method": "GET",
+      "path": "/v1/companies/{company_uuid}/employees?page=1&per=25"
+    }
+  ]
+}

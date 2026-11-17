@@ -1,0 +1,13 @@
+{
+  "description": "Read and write tables in a Microsoft Dataverse environment, the data platform behind Dynamics 365 Sales, Customer Service and Power Apps.",
+  "category": "crm",
+  "tags": [
+    "dynamics-365",
+    "microsoft",
+    "power-platform"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

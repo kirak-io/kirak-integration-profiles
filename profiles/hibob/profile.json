@@ -1,0 +1,78 @@
+{
+  "profile_version": 1,
+  "name": "hibob",
+  "title": "HiBob",
+  "website": "https://www.hibob.com",
+  "docs_url": "https://apidocs.hibob.com/",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "basic",
+      "username": "{settings.service_user_id}"
+    }
+  },
+  "settings": {
+    "service_user_id": {
+      "description": "The service user's ID, from Bob's Service Users page.",
+      "pattern": "^[A-Za-z0-9_-]{1,128}$"
+    }
+  },
+  "secrets": {
+    "api_key": {"label": "Token", "where": "Bob > Service Users > your service user > Token (copy it when generated; it cannot be shown again)"},
+    "webhook_secret": {"label": "secret", "where": "Bob > Webhooks > your webhook configuration > secret"}
+  },
+  "api": {
+    "base_url": "https://api.hibob.com/v1"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "cursor",
+    "next": "response_metadata.next_cursor",
+    "size_param": "limit",
+    "max_size": 200
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "reset_epoch": "X-RateLimit-Reset"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "Bob-Signature",
+      "algorithm": "hmac-sha512",
+      "encoding": "base64"
+    },
+    "event": {
+      "path": "type"
+    }
+  },
+  "verify": {
+    "method": "POST",
+    "path": "/people/search",
+    "body": {"fields": ["root.id"]}
+  },
+  "notes": [
+    "Uses a Bob service user: HTTP Basic with the service user's ID as the user name (the service_user_id setting) and its token as the password (the api_key secret). A new service user has no permissions until it is added to a permission group.",
+    "Bob also has OAuth 2.0 for approved Marketplace partners (token URL https://auth.app.hibob.com/oauth2/v1/apps/token, access tokens of 5 minutes, rotating refresh tokens). It is not in this profile: the authorize step starts at each app's own installation URL with app_id instead of client_id.",
+    "The base URL is production. A sandbox server exists for accounts that bought it; its host is not documented.",
+    "Some list endpoints page by cursor: limit (default 50, at most 200) and cursor, with the next one in response_metadata.next_cursor (null on the last page). POST /search endpoints take them in the body under pagination. POST /people/search is not paged: it returns every matching employee in employees.",
+    "Limits are per endpoint per minute (/people/search allows 50); over it answers 429 with Retry-After. X-RateLimit-Reset is a Unix epoch time.",
+    "More than 50 answers of 401, or 50 of 403, within 10 seconds block the caller's IP for 5 minutes, so do not retry 401 or 403.",
+    "verify searches people for root.id only; it returns every active employee the service user can see, so it is not small on a big company. No company or current-user endpoint is documented, so the profile records no account.",
+    "Webhooks are signed in Bob-Signature as base64 HMAC-SHA512 of the raw body, keyed with the webhook's secret from the Bob UI. Bob sends a ping (Ping test) that must answer 200. The event name is in type.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Search people for name fields",
+      "method": "POST",
+      "path": "/people/search",
+      "body": {"fields": ["root.id", "root.firstName"]}
+    }
+  ]
+}

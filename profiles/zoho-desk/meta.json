@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage tickets, contacts and tasks in a user's Zoho Desk organization.",
+  "category": "support",
+  "tags": [
+    "helpdesk",
+    "tickets",
+    "zoho"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

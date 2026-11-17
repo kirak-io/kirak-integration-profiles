@@ -1,0 +1,13 @@
+{
+  "description": "Read and write ServiceNow tables such as incidents, changes and users through the Table API.",
+  "category": "support",
+  "tags": [
+    "itsm",
+    "incidents",
+    "service-desk"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

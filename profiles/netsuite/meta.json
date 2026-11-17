@@ -1,0 +1,13 @@
+{
+  "description": "Read and write records and run SuiteQL in a customer's NetSuite account through SuiteTalk REST.",
+  "category": "finance",
+  "tags": [
+    "erp",
+    "accounting",
+    "oracle"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

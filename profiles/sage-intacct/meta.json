@@ -1,0 +1,13 @@
+{
+  "description": "Read and write general ledger, order entry and other objects in a Sage Intacct company through the REST API.",
+  "category": "finance",
+  "tags": [
+    "accounting",
+    "erp",
+    "sage"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

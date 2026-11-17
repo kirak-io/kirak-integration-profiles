@@ -1,0 +1,110 @@
+{
+  "profile_version": 1,
+  "name": "deel",
+  "title": "Deel",
+  "website": "https://www.deel.com",
+  "docs_url": "https://developer.deel.com/api/stable/oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.deel.com/oauth2/authorize",
+    "token_url": "https://app.deel.com/oauth2/tokens",
+    "token_auth": "basic",
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "organizations:read"
+    ],
+    "known": {
+      "organizations:read": "Read the organization",
+      "contracts:read": "Read contracts",
+      "contracts:write": "Create and change contracts",
+      "people:read": "Read people",
+      "timesheets:read": "Read timesheets",
+      "groups:read": "Read groups",
+      "accounting:read": "Read accounting data",
+      "invoice-adjustments:read": "Read invoice adjustments"
+    }
+  },
+  "secrets": {
+    "client_secret": {"label": "Client Secret", "where": "Deel > More > Developer > Apps > Create new app > Client Secret (shown once)"},
+    "webhook_secret": {"label": "signing key", "where": "Deel > Settings > Developer Center > Webhooks > Create Webhook > signing key (shown once)"}
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.letsdeel.com/rest/organizations",
+    "id": "data.0.id",
+    "label": "data.0.name"
+  },
+  "api": {
+    "base_url": "https://api.letsdeel.com/rest",
+    "default_headers": {
+      "x-client-id": "{client_id}"
+    }
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "cursor",
+    "next": "page.cursor",
+    "size_param": "limit",
+    "max_size": 100,
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "scope": "connection"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "x-deel-signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex",
+      "signed": "{method}{body}"
+    },
+    "event": {
+      "path": "data.meta.event_type"
+    },
+    "delivery_id": {
+      "path": "data.meta.event_id"
+    },
+    "account_path": "data.meta.organization_id"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/organizations"
+  },
+  "notes": [
+    "Every call with an OAuth token needs the x-client-id header as well as the Bearer token; without it Deel answers 401. The profile sends the app's client id in it.",
+    "The token endpoint takes the client id and secret as HTTP Basic. PKCE is not documented, so it is off.",
+    "Access tokens last 30 days and refresh tokens 90 days. A refresh token is single-use: each refresh returns a new one, and reusing an old one can revoke the whole grant.",
+    "Scopes are {resource}:read and {resource}:write, space-separated; each endpoint's reference names the one it needs.",
+    "This profile targets production. Deel's sandbox (https://api-staging.letsdeel.com/rest) has its own credentials; its OAuth host is not documented.",
+    "Lists page by cursor: pass page.cursor back as cursor; it is null on the last page. limit is 1 to 100. This is documented on the groups endpoint; a best-practices page shows page and limit instead.",
+    "5 requests per second per organization, shared by all tokens; over it answers 429. Deel returns no rate-limit headers; Retry-After is read in case it is sent.",
+    "Webhooks are signed in x-deel-signature as hex HMAC-SHA256 with the webhook's signing key. The webhook quickstart signs \"POST\" followed by the raw body, which this profile follows; the best-practices page signs the raw body alone. x-deel-hmac-label names the signing key.",
+    "Who connected is the organization from GET /organizations (data[0].id and name).",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected organization",
+      "method": "GET",
+      "path": "/organizations"
+    },
+    {
+      "title": "List contracts",
+      "method": "GET",
+      "path": "/contracts"
+    },
+    {
+      "title": "List groups",
+      "method": "GET",
+      "path": "/groups?limit=50"
+    }
+  ]
+}

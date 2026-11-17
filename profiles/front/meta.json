@@ -1,0 +1,13 @@
+{
+  "description": "Read and act on conversations, contacts and inboxes in a customer's Front company and receive application webhooks.",
+  "category": "support",
+  "tags": [
+    "shared-inbox",
+    "customer-support",
+    "email"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

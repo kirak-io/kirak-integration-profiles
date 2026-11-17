@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage conversations, customers and mailboxes in a Help Scout account and receive signed webhooks.",
+  "category": "support",
+  "tags": [
+    "helpdesk",
+    "customer-support",
+    "shared-inbox"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

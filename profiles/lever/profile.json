@@ -1,0 +1,96 @@
+{
+  "profile_version": 1,
+  "name": "lever",
+  "title": "Lever",
+  "website": "https://www.lever.co",
+  "docs_url": "https://hire.lever.co/developer/documentation",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://auth.lever.co/authorize",
+    "token_url": "https://auth.lever.co/oauth/token",
+    "authorize_params": {
+      "audience": "https://api.lever.co/v1/"
+    },
+    "token_auth": "body",
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "opportunities:read:admin"
+    ],
+    "offline": "offline_access",
+    "known": {
+      "opportunities:read:admin": "Read opportunities (candidates in the pipeline)",
+      "users:read:admin": "Read users",
+      "webhooks:write:admin": "Create and manage webhooks",
+      "confidential:access:admin": "Access confidential postings and opportunities",
+      "offline_access": "Keep access (returns a refresh token)"
+    }
+  },
+  "secrets": {
+    "client_secret": {"label": "Client secret", "where": "Lever > Settings > Integrations and API > your registered app > client secret"},
+    "webhook_secret": {"label": "Signing token", "where": "Lever > Settings > Integrations and API > Webhooks tab > signing token (Super Admin only)"}
+  },
+  "api": {
+    "base_url": "https://api.lever.co/v1"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "offset",
+    "next": "next",
+    "more": "hasNext",
+    "size_param": "limit",
+    "max_size": 100,
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ]
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "path": "signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex",
+      "signed": "{body.token}{body.triggeredAt}"
+    },
+    "event": {
+      "path": "event"
+    },
+    "delivery_id": {
+      "path": "token"
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/archive_reasons"
+  },
+  "notes": [
+    "OAuth is for integrations used by Lever customers; Lever does not issue API keys for development. Test with a Lever Integrator Sandbox account (sandbox API https://api.sandbox.lever.co/v1, audience https://api.sandbox.lever.co/v1/); this profile targets production.",
+    "The authorize request must carry audience https://api.lever.co/v1/; the profile sends it.",
+    "The token endpoint takes client_id and client_secret in the form body. PKCE is not documented, so it is off.",
+    "Access tokens last 1 hour. Refresh tokens expire after a year or after 90 days unused; a refresh returns a new refresh token, which replaces the old one.",
+    "Scopes are space-separated, at most 20 per app; a write:admin scope includes its read:admin endpoints.",
+    "Lists page with limit (1 to 100) and an opaque offset token: pass back next while hasNext is true. Items are under data.",
+    "Rate limit: a token bucket per key of 10 requests per second, with bursts to 20; over it answers 429. No rate-limit headers are documented.",
+    "Errors are JSON {code, message} with the HTTP status (401 bad credentials, 403 not allowed).",
+    "Webhooks carry their signature in the body: signature is HMAC-SHA256 (hex) of token followed by triggeredAt, keyed with the signing token. Lever adds it only once a signing token has been generated. token is a random value per delivery, used here as the delivery id.",
+    "No current-user endpoint was found in the docs read, so the profile records no account; verify lists archive reasons, the docs' own key check. The scope that endpoint needs is not documented.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List the users who can access a posting",
+      "method": "GET",
+      "path": "/postings/{posting_id}/users"
+    },
+    {
+      "title": "List archive reasons",
+      "method": "GET",
+      "path": "/archive_reasons"
+    }
+  ]
+}

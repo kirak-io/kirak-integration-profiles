@@ -321,6 +321,9 @@ Set `authorize_url` and `token_url`. Configure only what deviates from standard 
 | Token expiry sent as ISO timestamp or epoch | `"expires_at_path": "expires_at"` |
 | Custom token header (not `Authorization: Bearer`) | `"key": { "in": "header", "name": "X-Custom-Token" }` |
 | App-level access without user login | `"grants": ["authorization_code", "client_credentials"]` |
+| Extra field on the code exchange only | `"token_params": { "expiring": "1" }` |
+| Extra field on the client credentials request only | `"client_credentials_params": { "username": "{settings.username}" }` (settings only) |
+| Scope names the instance's own host | `"scopes": { "default": ["https://{settings.environment_host}/user_impersonation"] }` (settings only) |
 
 #### Private Key JWT (`private_key_jwt`)
 Used by Apple, Box, and enterprise platforms where the client signs a JWT assertion with a private key:
@@ -594,6 +597,7 @@ Map the vendor's signature verification recipe field-by-field:
 #### Webhook Handshakes (`webhooks.handshake`)
 Some providers perform an automated verification challenge when registering the webhook endpoint:
 - **`query`**: Echoes a query parameter as plain text (e.g., Facebook / Instagram `hub.challenge`).
+- **`header`**: Echoes a request header as plain text (e.g., Front `x-front-challenge`).
 - **`body`**: Echoes a JSON body field back as JSON (e.g., Slack `{"challenge": "..."}`).
 - **`hmac`**: Answers a challenge with an HMAC digest (e.g., Zoom `endpoint.url_validation`).
 - **`fixed`**: Answers with a static JSON payload (e.g., Discord ping `{"type": 1}`).

@@ -1,0 +1,13 @@
+{
+  "description": "Read and write customers, invoices and other records in a Business Central company through the API v2.0.",
+  "category": "finance",
+  "tags": [
+    "erp",
+    "accounting",
+    "microsoft"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

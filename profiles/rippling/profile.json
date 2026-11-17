@@ -1,0 +1,90 @@
+{
+  "profile_version": 1,
+  "name": "rippling",
+  "title": "Rippling",
+  "website": "https://www.rippling.com",
+  "docs_url": "https://developer.rippling.com/documentation/rest-api/essentials/quickstart",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.rippling.com/apps/PLATFORM/{settings.app_name}/authorize",
+    "token_url": "https://api.rippling.com/api/o/token/",
+    "token_auth": "basic",
+    "pkce": false,
+    "scope_param": false,
+    "refresh_rotates": true
+  },
+  "settings": {
+    "app_name": {
+      "description": "Your app's name in its Rippling App Authorize URL: APPNAME in https://app.rippling.com/apps/PLATFORM/APPNAME/authorize.",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "companies.read"
+    ],
+    "known": {
+      "companies.read": "Read the company",
+      "employee:read": "Read employees",
+      "employee:name": "Read employee names",
+      "employee:workEmail": "Read employee work emails",
+      "employee:department:read": "Read employee departments"
+    }
+  },
+  "secrets": {
+    "client_secret": {"label": "client secret", "where": "Rippling app listing > Integration > Credentials > Production client secret (Sandbox credentials appear after deploy)"}
+  },
+  "account": {
+    "from": "request",
+    "url": "https://rest.ripplingapis.com/companies/",
+    "id": "results.0.id",
+    "label": "results.0.name"
+  },
+  "api": {
+    "base_url": "https://rest.ripplingapis.com",
+    "allowed_hosts": [
+      "api.rippling.com"
+    ]
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "next_link",
+    "size_param": "limit",
+    "max_size": 100,
+    "items_path": "results"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ]
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/companies/"
+  },
+  "notes": [
+    "For App Shop partner apps. Each app has its own authorize URL, set by the app_name setting. Scopes are set on the listing (Integration > Scopes) and customers cannot deselect them, so the authorize request sends no scope; default lists the scope verify needs.",
+    "The token endpoint takes the client id and secret as HTTP Basic. PKCE is not documented, so it is off.",
+    "One access token gives access to one Rippling company. Its lifetime is expires_in (the docs' sample is 36 hours). A refresh token is single-use, with a 1-hour grace period after first use; each refresh returns a new one.",
+    "After the customer installs, a partner app must call POST https://api.rippling.com/platform/api/mark_app_installed with the access token; api.rippling.com is an allowed host so the client can make that call by full URL.",
+    "Uninstalling revokes the token: calls then answer 403 {\"detail\": \"The token has been revoked\"}.",
+    "The REST v2 API is https://rest.ripplingapis.com; V1 (api.rippling.com) is for resources v2 does not have yet. The version is pinned per token or with the Rippling-Api-Version header (YYYY-MM-DD); the profile sends none.",
+    "Lists page with limit (1 to 100, default 50) and a cursor; follow next_link, a full URL, until it is null.",
+    "600 requests per 10 seconds per token and endpoint path; over it answers 429. No rate-limit headers are documented.",
+    "Who connected is the company from GET /companies/ (results[0].id and name).",
+    "Webhooks are not declared: Rippling's partner webhooks are form-encoded and carry only an optional Bearer token the partner supplies, with no signature.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected company",
+      "method": "GET",
+      "path": "/companies/"
+    },
+    {
+      "title": "List users",
+      "method": "GET",
+      "path": "/users?limit=25"
+    }
+  ]
+}

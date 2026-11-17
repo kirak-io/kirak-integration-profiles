@@ -1,0 +1,76 @@
+{
+  "profile_version": 1,
+  "name": "ashby",
+  "title": "Ashby",
+  "website": "https://www.ashbyhq.com",
+  "docs_url": "https://developers.ashbyhq.com/",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "basic"
+    }
+  },
+  "secrets": {
+    "api_key": {"label": "API key", "where": "Ashby > Admin > API Keys (app.ashbyhq.com/admin/api/keys) > new key, with the permissions your app needs"},
+    "webhook_secret": {"label": "Secret Token", "where": "Ashby > Admin > Integrations > Webhooks > New > Secret Token"}
+  },
+  "api": {
+    "base_url": "https://api.ashbyhq.com",
+    "errors": {
+      "success_path": "success",
+      "code_path": "errorInfo.code",
+      "scope_missing": [
+        "missing_endpoint_permission"
+      ]
+    }
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "cursor",
+    "next": "nextCursor",
+    "more": "moreDataAvailable",
+    "size_param": "limit",
+    "items_path": "results"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "Ashby-Signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex",
+      "prefix": "sha256="
+    },
+    "event": {
+      "path": "action"
+    }
+  },
+  "verify": {
+    "method": "POST",
+    "path": "/apiKey.info",
+    "body": {}
+  },
+  "notes": [
+    "The API key is the HTTP Basic user name, with an empty password. Each key carries per-module read and write permissions; a call outside them answers 403 with missing_endpoint_permission.",
+    "Endpoints are RPC style (/candidate.list, /application.info) and most take POST with a JSON body, including the paging fields: pass cursor (the previous nextCursor) and limit in the body while moreDataAvailable is true. Results are under results.",
+    "Most errors answer HTTP 200 with success false; errorInfo.code names the error. Some pages show an errors list instead of errorInfo. A missing key answers 401, a wrong or deactivated key 403.",
+    "The API version comes from the Ashby-Version header (such as 2026-01-01) or else the key's own version. The docs also show Accept: application/json; version=1; the profile sends neither and uses the key's version.",
+    "verify calls apiKey.info, which needs the apiKeysRead permission and is marked removed in version 2026-09-01: with a key on a later version, verify fails and a different cheap call is needed.",
+    "Rate limits are not documented (the docs page answers 404).",
+    "Webhooks are signed in Ashby-Signature as sha256=<hex HMAC-SHA256 of the raw body>, keyed with the webhook's Secret Token. Ashby pings the endpoint when a webhook is created or edited and disables the webhook if the ping fails. The event name is in action.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List candidates",
+      "method": "POST",
+      "path": "/candidate.list",
+      "body": {"limit": 25}
+    },
+    {
+      "title": "List applications",
+      "method": "POST",
+      "path": "/application.list",
+      "body": {"limit": 25}
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "profile_version": 1,
+  "name": "personio",
+  "title": "Personio",
+  "website": "https://www.personio.com",
+  "docs_url": "https://developer.personio.de/reference/authentication",
+  "auth": {
+    "type": "oauth2",
+    "token_url": "https://api.personio.de/v2/auth/token",
+    "grants": [
+      "client_credentials"
+    ],
+    "token_auth": "body"
+  },
+  "scopes": {
+    "default": [
+      "personio:persons:read"
+    ],
+    "known": {
+      "personio:persons:read": "Read persons",
+      "personio:persons:write": "Create and change persons",
+      "personio:employment:read": "Read employments",
+      "personio:compensations:read": "Read compensations",
+      "personio:compensations:write": "Create and change compensations",
+      "personio:recruiting:read": "Read recruiting data",
+      "personio:jobs:read": "Read jobs",
+      "personio:salary-bands:read": "Read salary bands",
+      "personio:webhooks:read": "Read webhooks",
+      "personio:webhooks:write": "Create and change webhooks"
+    }
+  },
+  "secrets": {
+    "client_secret": {"label": "client_secret", "where": "Personio > Marketplace > Connected integrations > Create custom integration > API credentials > client_secret"}
+  },
+  "api": {
+    "base_url": "https://api.personio.de/v2"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "_meta.links.next.href",
+    "size_param": "limit",
+    "max_size": 50,
+    "items_path": "_data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/persons?limit=1"
+  },
+  "notes": [
+    "App-level only: Personio supports the client_credentials grant alone, so the instance needs \"grant\": \"client_credentials\" in kirak.json and a company's credentials; users do not connect.",
+    "The token request is a form with client_id and client_secret in the body. Tokens (papi-...) last 24 hours; there is no refresh token, so Kirak asks for a new one. POST /v2/auth/revoke (form field token) revokes one; how that call authenticates is not documented, so the profile declares no revoke.",
+    "Without a scope the token gets every scope of the credentials; the profile asks for the default scopes only.",
+    "The token endpoint allows 150 requests per minute; past that, 1 per second for the next 60 seconds. Other endpoint limits are per endpoint (compensations: 5 per second per company) and answer 429, sometimes with Retry-After.",
+    "Personio strongly recommends X-Personio-App-ID (and X-Personio-Partner-ID for marketplace partners) on every call, in UPPER_SNAKE_CASE values you choose. Set them in the instance's headers; the profile sends none.",
+    "Lists page by cursor: limit (persons: 1 to 50, default 10), items in _data, the next page's URL in _meta.links.next.href.",
+    "Errors are application/problem+json with an errors list (title, detail, type); the token endpoint answers OAuth errors (error, error_description).",
+    "Webhooks are not declared: Personio signs them in a way Kirak does not check yet (an ISO-8601 timestamp in X-Personio-Webhook-Timestamp, and two comma-separated signatures while a secret is rotated). An app that takes Personio webhooks verifies them itself: hex HMAC-SHA256 of the timestamp value, a dot, and the raw body, keyed with the signing secret returned once when the webhook is created.",
+    "No company or current-user endpoint is documented, so the profile records no account; verify reads one person.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List persons",
+      "method": "GET",
+      "path": "/persons?limit=50"
+    }
+  ]
+}

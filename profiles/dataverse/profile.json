@@ -1,0 +1,94 @@
+{
+  "profile_version": 1,
+  "name": "dataverse",
+  "title": "Microsoft Dataverse (Dynamics 365)",
+  "website": "https://www.microsoft.com/power-platform/dataverse",
+  "docs_url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/overview",
+  "settings": {
+    "tenant": {
+      "description": "The Entra tenant in the sign-in URLs: organizations (any work account) or the customer's tenant id or domain.",
+      "default": "organizations",
+      "pattern": "^(common|organizations|[0-9A-Za-z][0-9A-Za-z.-]{0,253})$"
+    },
+    "environment_host": {
+      "description": "The Dataverse environment's host, as in its Web API endpoint: contoso.crm.dynamics.com, contoso.crm4.dynamics.com or contoso.api.crm.dynamics.com.",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}\\.(api\\.)?crm(2|3|4|5|6|7|8|9|11|12|14|15|16|17|19|20|21|22)?\\.dynamics\\.com$"
+    }
+  },
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://login.microsoftonline.com/{settings.tenant}/oauth2/v2.0/authorize",
+    "token_url": "https://login.microsoftonline.com/{settings.tenant}/oauth2/v2.0/token",
+    "pkce": true,
+    "token_auth": "body"
+  },
+  "scopes": {
+    "default": [
+      "https://{settings.environment_host}/user_impersonation"
+    ],
+    "offline": "offline_access",
+    "known": {
+      "https://{settings.environment_host}/user_impersonation": "Access the environment's data as the signed-in user",
+      "offline_access": "Keep access (returns a refresh token)"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://{settings.environment_host}/api/data/v9.2/WhoAmI",
+    "id": "UserId"
+  },
+  "secrets": {
+    "client_secret": {"label": "Client secret value", "where": "Microsoft Entra admin center > App registrations > your app > Certificates & secrets > New client secret > Value (shown once)"}
+  },
+  "api": {
+    "base_url": "https://{settings.environment_host}/api/data/v9.2",
+    "default_headers": {
+      "Accept": "application/json",
+      "OData-MaxVersion": "4.0",
+      "OData-Version": "4.0"
+    },
+    "errors": {
+      "code_path": "error.code"
+    }
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "@odata.nextLink",
+    "items_path": "value"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/WhoAmI"
+  },
+  "notes": [
+    "The default scope is the environment's own: https://<environment_host>/user_impersonation, filled from the setting (Microsoft's guide for delegated access; a confidential client may set scope to https://<environment host>/.default in kirak.json instead). offline_access is added for a refresh token.",
+    "One instance serves one environment (the environment_host setting), on the commercial regional hosts Microsoft lists (crm, crm2 to crm22); government and China clouds use other domains and are not covered. Apps that let each user pick an environment would use the Global Discovery Service (https://globaldisco.crm.dynamics.com/api/discovery/v2.0/Instances, ApiUrl per environment); that is not in this profile.",
+    "Sign-in is Microsoft Entra ID v2.0. A guest user from another tenant must sign in with the resource tenant's id. Refresh tokens come only with offline_access.",
+    "The client secret goes in the token request body; Entra recommends PKCE (S256) for every app type.",
+    "Every request carries Accept: application/json, OData-MaxVersion: 4.0 and OData-Version: 4.0, as Microsoft asks.",
+    "Lists page with the Prefer: odata.maxpagesize=<n> header (up to 5000, the default); follow @odata.nextLink unchanged and send the same Prefer each time. $top is ignored with maxpagesize and $skip is not supported.",
+    "Service protection limits are per user per web server: 6000 requests and 20 minutes of execution time per 5-minute window, and 52 concurrent requests. Over them answers 429 with Retry-After in seconds.",
+    "Errors are {\"error\": {\"code\", \"message\"}}; the code is often empty, so the HTTP status is the better signal.",
+    "Who connected is the Dataverse user from WhoAmI (UserId); WhoAmI returns no name, so there is no label.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Who am I",
+      "method": "GET",
+      "path": "/WhoAmI"
+    },
+    {
+      "title": "List the service document (entity sets)",
+      "method": "GET",
+      "path": "/"
+    }
+  ]
+}

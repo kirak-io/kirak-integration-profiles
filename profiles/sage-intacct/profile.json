@@ -1,0 +1,83 @@
+{
+  "profile_version": 1,
+  "name": "sage-intacct",
+  "title": "Sage Intacct",
+  "website": "https://www.sage.com/en-us/sage-business-cloud/intacct/",
+  "docs_url": "https://developer.sage.com/intacct/docs/1/sage-intacct-rest-api/authorization-and-security/oauth2",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://api.intacct.com/ia/api/v1/oauth2/authorize",
+    "token_url": "https://api.intacct.com/ia/api/v1/oauth2/token",
+    "revoke_url": "https://api.intacct.com/ia/api/v1/oauth2/revoke",
+    "grants": [
+      "authorization_code",
+      "client_credentials"
+    ],
+    "client_credentials_params": {
+      "username": "{settings.username}"
+    },
+    "token_auth": "body",
+    "pkce": true
+  },
+  "settings": {
+    "username": {
+      "description": "For client credentials only: the Web Services user to act as, userId@companyId, or userId@companyId|entityId for one entity.",
+      "pattern": "^[A-Za-z0-9._-]{1,80}@[A-Za-z0-9._-]{1,80}(\\|[A-Za-z0-9 ._-]{1,80})?$"
+    }
+  },
+  "scopes": {
+    "default": [],
+    "offline": "offline_access",
+    "known": {
+      "offline_access": "Keep access (returns a refresh token)"
+    }
+  },
+  "secrets": {
+    "client_secret": {"label": "client secret", "where": "Sage Developer Console > Applications > your Sage Intacct application > client secret (available after Sage approves the application)"}
+  },
+  "api": {
+    "base_url": "https://api.intacct.com/ia/api/v1",
+    "errors": {
+      "code_path": "ia::error.code"
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429,
+      503
+    ],
+    "retry_after": "X-IA-Throttle-Limit-Retry-After",
+    "remaining": "X-IA-Minute-Rate-Limit-Remaining",
+    "limit": "X-IA-Minute-Rate-Limit",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/objects/general-ledger/account"
+  },
+  "notes": [
+    "Registering an application needs a Sage Intacct web services license (sender ID and password), and the company being called must authorize that sender ID (Company Security tab), or an admin user approves the OAuth request.",
+    "The token request is a form with client_id and client_secret in the body. PKCE (S256) is supported. The only documented scope is offline_access, which returns a refresh token.",
+    "Access tokens are JWTs that carry the user and company ids; the samples show expires_in 43200 (12 hours) and 28800 with PKCE. A refresh may name an entity_id for entity-level access; the profile does not send one.",
+    "Revoking a token revokes every other token of that user and company too.",
+    "Client credentials (\"grant\": \"client_credentials\" on the instance, no user connects) act as a Web Services user: set the username setting (userId@companyId), sent as username on the token request. The company must add that user (Company > Admin > Web Services Users) and authorize the client (Company > Setup > Company > Security > Authorized Client Applications). Sage's sample sends this request as JSON; Kirak sends a form, which is not confirmed against a live account.",
+    "The version is in the path (v1). Errors carry ia::error with code (such as invalidRequest, or GW-00xx from the gateway), message and supportId.",
+    "Throttling answers 429 (and 503 under load). Limit headers come back once a soft limit is reached: X-IA-Minute-Rate-Limit and -Remaining, hourly and CPU limits, and X-IA-Throttle-Limit-Retry-After. Performance tiers set monthly transactions and concurrency (Tier 1: 6 per app, 8 per company).",
+    "List and query results come in ia::result with paging in ia::meta (start, pageSize, next); the list endpoints' paging parameters are not on the pages read, so the profile declares no pagination.",
+    "No who-am-I endpoint was found, so the profile records no account.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List general ledger accounts",
+      "method": "GET",
+      "path": "/objects/general-ledger/account"
+    },
+    {
+      "title": "Query account groups",
+      "method": "POST",
+      "path": "/services/core/query",
+      "body": {"object": "general-ledger/account-group", "fields": ["key", "id", "href"]}
+    }
+  ]
+}

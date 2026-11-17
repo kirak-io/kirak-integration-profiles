@@ -22,10 +22,10 @@
       "then": {"required": ["jwt"]},
       "properties": {
         "type": {"enum": ["oauth2", "api_key"], "description": "oauth2 for a user's own account; api_key for one app key or one key per user."},
-        "authorize_url": {"$ref": "#/definitions/endpoint", "description": "The authorize endpoint. May hold {settings.x}, {connect.x} or {connection.x}."},
-        "token_url": {"$ref": "#/definitions/endpoint", "description": "The token endpoint. May hold placeholders, and a {connection.x} value from the callback or the connect call (Zoho's data center); when that value is the whole host, its pattern must list the allowed hosts."},
-        "refresh_url": {"$ref": "#/definitions/endpoint", "description": "The refresh endpoint. Defaults to token_url."},
-        "revoke_url": {"$ref": "#/definitions/endpoint", "description": "The revoke endpoint, when the service has one. Alone, it means the RFC 7009 request: POST a form with token and token_type_hint, the client authenticated as token_auth says. May hold {client_id} in its path (GitHub)."},
+        "authorize_url": {"allOf": [{"$ref": "#/definitions/endpoint"}], "description": "The authorize endpoint. May hold {settings.x}, {connect.x} or {connection.x}."},
+        "token_url": {"allOf": [{"$ref": "#/definitions/endpoint"}], "description": "The token endpoint. May hold placeholders, and a {connection.x} value from the callback or the connect call (Zoho's data center); when that value is the whole host, its pattern must list the allowed hosts."},
+        "refresh_url": {"allOf": [{"$ref": "#/definitions/endpoint"}], "description": "The refresh endpoint. Defaults to token_url."},
+        "revoke_url": {"allOf": [{"$ref": "#/definitions/endpoint"}], "description": "The revoke endpoint, when the service has one. Alone, it means the RFC 7009 request: POST a form with token and token_type_hint, the client authenticated as token_auth says. May hold {client_id} in its path (GitHub)."},
         "revoke": {
           "type": "object",
           "additionalProperties": false,
@@ -44,7 +44,8 @@
         },
         "authorize_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra query parameters on the authorize URL, such as access_type or prompt. {\"response_mode\": \"form_post\"} makes the provider send the callback as a form POST, which the callback route accepts (Sign in with Apple)."},
         "grants": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["authorization_code", "client_credentials"]}, "description": "The grants the service supports for this profile: authorization_code (a user connects; the default) and client_credentials (an app-level token, no user). An instance chooses one with grant in kirak.json."},
-        "token_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on the code exchange (the token request at connect), such as Shopify's expiring. They cannot replace the grant's own fields."},
+        "token_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on the code exchange (the token request at connect), such as Shopify's expiring. They cannot replace the grant's own fields. A client credentials request takes client_credentials_params instead."},
+        "client_credentials_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on a client credentials token request (an app-level instance), such as Auth0's audience or Sage Intacct's username. Values may hold {settings.x}. They cannot replace the grant's own fields."},
         "refresh_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on the refresh request. They cannot replace the grant's own fields."},
         "pkce": {"type": "boolean", "description": "Use S256 PKCE. Set it when the service documents it; without a value the default is true."},
         "token_auth": {"enum": ["basic", "body", "private_key_jwt", "none"], "description": "How the client proves itself at the token endpoint: basic (default) or body send the client id and secret; private_key_jwt sends a JWT signed with the app's private key (KIRAK_INTEGRATION_<NAME>_PRIVATE_KEY), as auth.jwt describes; none is a public client: only the client id is sent, with PKCE, and there is no client secret."},
@@ -106,7 +107,7 @@
       "additionalProperties": false,
       "description": "The scopes the profile asks for by default, the scope that grants a refresh token, and what each known scope means.",
       "properties": {
-        "default": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Scopes requested when kirak.json does not set scope."},
+        "default": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Scopes requested when kirak.json does not set scope. A scope may hold {settings.x}, for a scope that names the instance's own host (Dataverse's https://{settings.environment_host}/user_impersonation)."},
         "offline": {"type": "string", "minLength": 1, "description": "A scope that makes the service return a refresh token; always added when the service needs it."},
         "known": {"type": "object", "description": "What each known scope means, keyed by scope name.", "additionalProperties": {"type": "string", "minLength": 1}}, "satisfied_by": {"type": "object", "description": "For the granted-scope check: a requested scope counts as granted when one of these scopes is, because the service grants it under another name (Google: email as https://www.googleapis.com/auth/userinfo.email) or a wider scope implies it (Shopify: write_products implies read_products).", "additionalProperties": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}}
       }
@@ -116,10 +117,10 @@
       "additionalProperties": false,
       "description": "The secrets the app sets for this service, under Kirak's names, each read from KIRAK_INTEGRATION_<NAME>_<SECRET>. Declare exactly the ones the profile uses: client_secret when token_auth is basic or body (the default), when call_with is client_secret, or when a revoke or the webhooks use it; private_key when token_auth is private_key_jwt; webhook_secret when the webhooks are checked with it; api_key for every api_key profile. An empty object when the profile uses none (a public client with no webhooks). Non-secret values go in settings.",
       "properties": {
-        "client_secret": {"$ref": "#/definitions/secret", "description": "The OAuth client secret. Required."},
-        "private_key": {"$ref": "#/definitions/secret", "description": "The PEM private key that signs the client's JWT (token_auth private_key_jwt). Required."},
-        "webhook_secret": {"$ref": "#/definitions/secret", "description": "The secret that checks webhook signatures. Needed only when the app takes webhooks, so never required."},
-        "api_key": {"$ref": "#/definitions/secret", "description": "The app's key. Required when the instance's key_owner is app; with key_owner user each user saves their own, and the text tells them where to find it."}
+        "client_secret": {"allOf": [{"$ref": "#/definitions/secret"}], "description": "The OAuth client secret. Required."},
+        "private_key": {"allOf": [{"$ref": "#/definitions/secret"}], "description": "The PEM private key that signs the client's JWT (token_auth private_key_jwt). Required."},
+        "webhook_secret": {"allOf": [{"$ref": "#/definitions/secret"}], "description": "The secret that checks webhook signatures. Needed only when the app takes webhooks, so never required."},
+        "api_key": {"allOf": [{"$ref": "#/definitions/secret"}], "description": "The app's key. Required when the instance's key_owner is app; with key_owner user each user saves their own, and the text tells them where to find it."}
       }
     },
     "settings": {
@@ -155,7 +156,7 @@
       "required": ["url", "id"],
       "description": "For a token that reaches several sites, organisations or tenants (Atlassian sites, Xero organisations): the request that lists them. Every site is saved with the connection, the default (else the first) is active, and the app can make another active later; connection values with from site are read from the active one.",
       "properties": {
-        "url": {"$ref": "#/definitions/endpoint", "description": "The URL that lists the sites, called with the new access token. It may use {settings.x}, and {connection.x} values from the callback, the connect call or the token response (Zoho Books' api_domain), not values read by a request or from a site."},
+        "url": {"allOf": [{"$ref": "#/definitions/endpoint"}], "description": "The URL that lists the sites, called with the new access token. It may use {settings.x}, and {connection.x} values from the callback, the connect call or the token response (Zoho Books' api_domain), not values read by a request or from a site."},
         "method": {"enum": ["GET", "POST"], "description": "The HTTP method. Default GET."},
         "body": {"type": "object", "description": "A JSON body sent with POST. Fixed text: no placeholders are filled in it."},
         "items_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the list in the response. Default: the response is the list."},
@@ -195,7 +196,7 @@
       "description": "How to learn who connected: the account id and a label to show.",
       "properties": {
         "from": {"enum": ["id_token", "token", "connection", "request"], "description": "Where the account id comes from: the id token, the token response, the connection, or a request."},
-        "url": {"$ref": "#/definitions/endpoint", "description": "For from request: the endpoint to read the account from."}, "method": {"enum": ["GET", "POST"], "description": "For from request: the HTTP method, POST for a service whose endpoints take POST only (Dropbox). Default GET."},
+        "url": {"allOf": [{"$ref": "#/definitions/endpoint"}], "description": "For from request: the endpoint to read the account from."}, "method": {"enum": ["GET", "POST"], "description": "For from request: the HTTP method, POST for a service whose endpoints take POST only (Dropbox). Default GET."},
         "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path to the account id in that source."},
         "label": {"type": "string", "pattern": "^([A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*|[^{}]*(\\{[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*\\}[^{}]*)+)$", "description": "A label for the account shown to users: a dotted path (email), or a template of dotted paths in braces ({first_name} {last_name}). A missing value is left out; an empty label is none."},
         "body": {"type": "object", "description": "For from request: a JSON body sent with POST, such as a GraphQL query ({\"query\": \"{ viewer { id email } }\"}). Fixed text: no placeholders are filled in it."}
@@ -255,11 +256,11 @@
       "properties": {
         "status": {"type": "array", "items": {"type": "integer", "minimum": 400, "maximum": 599}, "uniqueItems": true, "description": "HTTP statuses that mean the app is limited."},
         "retry_after": {"type": "string", "description": "Response header that says how long to wait before retrying."},
-        "remaining": {"$ref": "#/definitions/header_value", "description": "Response header with the calls left in the window."},
-        "limit": {"$ref": "#/definitions/header_value", "description": "Response header with the call limit of the window."},
-        "used": {"$ref": "#/definitions/header_value", "description": "Response header with the calls used in the window. Without remaining, the calls left are the limit less the used (Shopify's X-Shopify-Shop-Api-Call-Limit 32/40, Salesforce's Sforce-Limit-Info api-usage=18/5000, each read with a pattern)."},
-        "reset": {"$ref": "#/definitions/header_value", "description": "Response header with when the window resets: seconds, a duration (6m0s, 120ms), an HTTP date or an ISO 8601 time."},
-        "reset_epoch": {"$ref": "#/definitions/header_value", "description": "Response header with the reset time as a Unix epoch."},
+        "remaining": {"allOf": [{"$ref": "#/definitions/header_value"}], "description": "Response header with the calls left in the window."},
+        "limit": {"allOf": [{"$ref": "#/definitions/header_value"}], "description": "Response header with the call limit of the window."},
+        "used": {"allOf": [{"$ref": "#/definitions/header_value"}], "description": "Response header with the calls used in the window. Without remaining, the calls left are the limit less the used (Shopify's X-Shopify-Shop-Api-Call-Limit 32/40, Salesforce's Sforce-Limit-Info api-usage=18/5000, each read with a pattern)."},
+        "reset": {"allOf": [{"$ref": "#/definitions/header_value"}], "description": "Response header with when the window resets: seconds, a duration (6m0s, 120ms), an HTTP date or an ISO 8601 time."},
+        "reset_epoch": {"allOf": [{"$ref": "#/definitions/header_value"}], "description": "Response header with the reset time as a Unix epoch."},
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -282,11 +283,11 @@
             "required": ["name"],
             "properties": {
               "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$", "description": "The limit's name, as client.quota and the logs show it: requests, tokens, day."},
-              "remaining": {"$ref": "#/definitions/header_value", "description": "Response header with the calls left in the window."},
-              "limit": {"$ref": "#/definitions/header_value", "description": "Response header with the call limit of the window."},
-              "used": {"$ref": "#/definitions/header_value", "description": "Response header with the calls used in the window. Without remaining, the calls left are the limit less the used (Shopify's X-Shopify-Shop-Api-Call-Limit 32/40, Salesforce's Sforce-Limit-Info api-usage=18/5000, each read with a pattern)."},
-              "reset": {"$ref": "#/definitions/header_value", "description": "Response header with when the window resets: seconds, a duration (6m0s, 120ms), an HTTP date or an ISO 8601 time."},
-              "reset_epoch": {"$ref": "#/definitions/header_value", "description": "Response header with the reset time as a Unix epoch."}
+              "remaining": {"allOf": [{"$ref": "#/definitions/header_value"}], "description": "Response header with the calls left in the window."},
+              "limit": {"allOf": [{"$ref": "#/definitions/header_value"}], "description": "Response header with the call limit of the window."},
+              "used": {"allOf": [{"$ref": "#/definitions/header_value"}], "description": "Response header with the calls used in the window. Without remaining, the calls left are the limit less the used (Shopify's X-Shopify-Shop-Api-Call-Limit 32/40, Salesforce's Sforce-Limit-Info api-usage=18/5000, each read with a pattern)."},
+              "reset": {"allOf": [{"$ref": "#/definitions/header_value"}], "description": "Response header with when the window resets: seconds, a duration (6m0s, 120ms), an HTTP date or an ISO 8601 time."},
+              "reset_epoch": {"allOf": [{"$ref": "#/definitions/header_value"}], "description": "Response header with the reset time as a Unix epoch."}
             }
           }
         },
@@ -373,16 +374,18 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["kind"],
-          "description": "A request the service makes to check the URL. Kinds query and body are answered before the signature is checked; kinds hmac and fixed only after it.",
+          "description": "A request the service makes to check the URL. Kinds query, header and body are answered before the signature is checked; kinds hmac and fixed only after it.",
           "allOf": [
             {"if": {"properties": {"kind": {"const": "query"}}}, "then": {"required": ["param"]}},
+            {"if": {"properties": {"kind": {"const": "header"}}}, "then": {"required": ["header"]}},
             {"if": {"properties": {"kind": {"const": "body"}}}, "then": {"required": ["match", "answer"]}},
             {"if": {"properties": {"kind": {"const": "hmac"}}}, "then": {"required": ["match", "value", "echo", "hmac"]}},
             {"if": {"properties": {"kind": {"const": "fixed"}}}, "then": {"required": ["match", "answer"]}}
           ],
           "properties": {
-            "kind": {"enum": ["query", "body", "hmac", "fixed"], "description": "query: a query parameter is echoed back as text. body: a JSON body field is echoed back as JSON (Slack's challenge). hmac: a signed delivery that matches gets back a body value and its HMAC with the webhook secret (Zoom's endpoint.url_validation). fixed: a signed delivery that matches gets back the declared object (Discord's PING: {\"type\": 1})."},
+            "kind": {"enum": ["query", "header", "body", "hmac", "fixed"], "description": "query: a query parameter is echoed back as text. header: a request header is echoed back as text (Front's x-front-challenge). body: a JSON body field is echoed back as JSON (Slack's challenge). hmac: a signed delivery that matches gets back a body value and its HMAC with the webhook secret (Zoom's endpoint.url_validation). fixed: a signed delivery that matches gets back the declared object (Discord's PING: {\"type\": 1})."},
             "param": {"type": "string", "minLength": 1, "description": "For kind query: the query parameter."},
+            "header": {"type": "string", "minLength": 1, "description": "For kind header: the request header whose value is echoed back."},
             "match": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "integer"]}, "description": "For kinds body, hmac and fixed: body fields and the values that mark a handshake, such as {\"type\": \"url_verification\"}. For hmac the keys may be dotted."},
             "answer": {"type": ["string", "object"], "minLength": 1, "description": "For kind body: the field to echo back. For kind fixed: the object to answer with, such as {\"type\": 1}."},
             "value": {"type": "string", "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$", "description": "For kind hmac: dotted path to the value to sign, such as payload.plainToken."},

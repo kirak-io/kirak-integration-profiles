@@ -1,0 +1,13 @@
+{
+  "description": "Read employee data from a HiBob (Bob) account with a service user and receive signed webhooks.",
+  "category": "hr",
+  "tags": [
+    "hris",
+    "employees",
+    "people"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

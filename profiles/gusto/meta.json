@@ -1,0 +1,13 @@
+{
+  "description": "Read companies, employees and payroll data from a customer's Gusto account.",
+  "category": "hr",
+  "tags": [
+    "payroll",
+    "hris",
+    "employees"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "profile_version": 1,
+  "name": "helpscout",
+  "title": "Help Scout",
+  "website": "https://www.helpscout.com",
+  "docs_url": "https://developer.helpscout.com/mailbox-api/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://secure.helpscout.net/authentication/authorizeClientApplication",
+    "token_url": "https://api.helpscout.net/v2/oauth2/token",
+    "grants": [
+      "authorization_code",
+      "client_credentials"
+    ],
+    "token_auth": "body",
+    "pkce": false,
+    "scope_param": false
+  },
+  "secrets": {
+    "client_secret": {"label": "App Secret", "where": "Help Scout > Your Profile > My apps > Create My App > App Secret"},
+    "webhook_secret": {"label": "secret", "where": "The secret you choose (40 characters or less) when creating the webhook: Settings > Workspace > Apps > Webhooks, or POST /v2/webhooks"}
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.helpscout.net/v2/users/me",
+    "id": "id",
+    "label": "{firstName} {lastName}"
+  },
+  "api": {
+    "base_url": "https://api.helpscout.net/v2"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "_links.next.href"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "X-RateLimit-Retry-After",
+    "remaining": "X-RateLimit-Remaining-Minute",
+    "limit": "X-RateLimit-Limit-Minute",
+    "scope": "integration"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "X-HelpScout-Signature",
+      "algorithm": "hmac-sha1",
+      "encoding": "base64"
+    },
+    "event": {
+      "header": "X-HelpScout-Event"
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "Help Scout has the authorization code grant (users connect) and client credentials (an app for your own account: set \"grant\": \"client_credentials\" on the instance).",
+    "The token endpoint takes client_id and client_secret in the form body. Scopes and PKCE are not documented, so the profile sends neither.",
+    "Access tokens last 2 days (expires_in 172800); an expired one answers 401. A refresh returns a new refresh token.",
+    "Lists are HAL: items under _embedded.<resource> (such as _embedded.conversations), the next page's URL in _links.next.href, absent on the last page. Pages hold 50 items (25 for conversations); no page-size parameter is documented.",
+    "The limit is per account and depends on the plan; writes and Search v3 calls count as 2. Over it answers 429; X-RateLimit-Retry-After says how many seconds to wait.",
+    "Errors carry logRef, message and _embedded.errors (path, message).",
+    "Webhooks are signed in X-HelpScout-Signature as base64 HMAC-SHA1 of the raw body, keyed with the secret you set on the webhook (up to 40 characters). The event is in X-HelpScout-Event. Answering 410 deactivates the webhook.",
+    "Who connected is the user from GET /users/me (id, firstName, lastName).",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/users/me"
+    },
+    {
+      "title": "List conversations",
+      "method": "GET",
+      "path": "/conversations"
+    }
+  ]
+}

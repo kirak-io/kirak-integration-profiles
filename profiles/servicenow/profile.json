@@ -1,0 +1,70 @@
+{
+  "profile_version": 1,
+  "name": "servicenow",
+  "title": "ServiceNow",
+  "website": "https://www.servicenow.com",
+  "docs_url": "https://www.servicenow.com/docs/bundle/yokohama-api-reference/page/integrate/inbound-rest/concept/c_TableAPI.html",
+  "settings": {
+    "instance": {
+      "description": "The instance name: acme for acme.service-now.com.",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    }
+  },
+  "auth": {
+    "type": "oauth2",
+    "token_url": "https://{settings.instance}.service-now.com/oauth_token.do",
+    "grants": [
+      "client_credentials"
+    ],
+    "token_auth": "body"
+  },
+  "secrets": {
+    "client_secret": {"label": "client_secret", "where": "ServiceNow instance > System OAuth > Application Registry > New > Create an OAuth API endpoint for external clients > Client Secret"}
+  },
+  "api": {
+    "base_url": "https://{settings.instance}.service-now.com/api/now",
+    "default_headers": {
+      "Accept": "application/json"
+    }
+  },
+  "pagination": {
+    "style": "link_header",
+    "size_param": "sysparm_limit"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "limit": "X-RateLimit-Limit",
+    "reset_epoch": "X-RateLimit-Reset",
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/table/sys_user?sysparm_limit=1&sysparm_fields=sys_id"
+  },
+  "notes": [
+    "App-level only for now: the instance needs \"grant\": \"client_credentials\" in kirak.json. ServiceNow also supports the authorization code grant, but its authorize endpoint was not on the documentation pages that could be read, so users connecting their own accounts is not in this profile.",
+    "The token endpoint is https://<instance>.service-now.com/oauth_token.do and takes client_id and client_secret in the form body. Client credentials must be enabled for the OAuth application on the instance.",
+    "The instance admin activates the OAuth 2.0 plugin, sets com.snc.platform.security.oauth.is.active to true, and creates the endpoint under System OAuth > Application Registry (security_admin role).",
+    "Access tokens last 30 minutes by default (expires_in 1799); refresh tokens 100 days.",
+    "OAuth scopes can limit a token to particular REST APIs (REST API Auth Scope); the default scope seen in the docs is useraccount.",
+    "Table API: /api/now/table/<table> (or /api/now/v2/table/<table>). Lists page with sysparm_limit and sysparm_offset and a Link header (next, prev, first, last); X-Total-Count gives the total. The limit is applied before ACLs, so a page can come back short.",
+    "Rate limits are rules an admin sets per hour, per user or role; over one answers 429 with Retry-After, X-RateLimit-Limit and X-RateLimit-Reset (a Unix time). The 429 body is {\"error\": {\"message\", \"detail\"}, \"status\": \"failure\"}.",
+    "Self-signed certificates are not supported.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List active incidents",
+      "method": "GET",
+      "path": "/table/incident?sysparm_query=active=true&sysparm_limit=10"
+    },
+    {
+      "title": "Get one record",
+      "method": "GET",
+      "path": "/table/incident/{sys_id}"
+    }
+  ]
+}

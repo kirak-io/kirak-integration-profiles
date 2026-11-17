@@ -1,0 +1,74 @@
+{
+  "profile_version": 1,
+  "name": "trello",
+  "title": "Trello",
+  "website": "https://trello.com",
+  "docs_url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/api-introduction/",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "query",
+      "name": "token"
+    }
+  },
+  "settings": {
+    "api_key": {
+      "description": "Your Power-Up's API key, which Trello treats as public: Trello Power-Up admin portal > your Power-Up > Trello Auth > API key.",
+      "pattern": "^[A-Za-z0-9]{16,64}$"
+    }
+  },
+  "secrets": {
+    "api_key": {"label": "token", "where": "The user's token from https://trello.com/1/authorize?key=<API key>&scope=read&expiration=never&response_type=token (Generate a new API Key first at trello.com/apps/admin > your Power-Up > Trello Auth)"},
+    "webhook_secret": {"label": "application secret", "where": "trello.com/apps/admin > your Power-Up > Trello Auth tab > the application secret"}
+  },
+  "api": {
+    "base_url": "https://api.trello.com/1",
+    "default_params": {
+      "key": "{settings.api_key}"
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "x-rate-limit-api-token-remaining",
+    "limit": "x-rate-limit-api-token-max",
+    "scope": "connection"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "X-Trello-Webhook",
+      "algorithm": "hmac-sha1",
+      "encoding": "base64",
+      "signed": "{body}{url}"
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/members/me"
+  },
+  "notes": [
+    "Every call carries the Power-Up's API key (key, from the api_key setting; Trello documents it as public) and a user's token (token, the api_key secret) as query parameters.",
+    "A user grants a token through https://trello.com/1/authorize with key, scope (read, write, account, comma-separated), expiration (1hour, 1day, 30days, never) and response_type=token; with return_url and callback_method=fragment the token comes back in the URL hash, which a server cannot read, so this profile takes the token as a key rather than running that flow. A return_url must match one of the key's allowed origins.",
+    "Trello also documents OAuth 1.0 and OAuth 2.0; neither is in this profile (the OAuth 2.0 pages were not read).",
+    "Limits: 300 requests per 10 seconds per API key and 100 per 10 seconds per token, plus 100 per 900 seconds on /1/members, /1/search and /1/membersSearch (verify calls /members/me). Over them answers 429 with a JSON error such as API_TOKEN_LIMIT_EXCEEDED. Retry-After is not documented.",
+    "Lists return at most 1000 items; older ones are read with before (a date or the id of the last card or action) and newer with since. There is no generic page cursor, so the profile declares no pagination.",
+    "Webhooks are signed in X-Trello-Webhook as base64 HMAC-SHA1 of the raw body followed by the callback URL exactly as registered, keyed with the application secret. Kirak signs with the app's public webhook URL, so register the webhook with that exact URL. Trello checks the URL with a HEAD request that must answer 200.",
+    "A revoked token answers 401 invalid token; the user must authorize again.",
+    "The response fields of /members/me are not documented on the pages read, so the profile records no account.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The token's member",
+      "method": "GET",
+      "path": "/members/me"
+    },
+    {
+      "title": "The member's boards",
+      "method": "GET",
+      "path": "/members/me/boards"
+    }
+  ]
+}

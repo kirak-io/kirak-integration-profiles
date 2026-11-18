@@ -1,0 +1,75 @@
+{
+  "profile_version": 1,
+  "name": "activecampaign",
+  "title": "ActiveCampaign",
+  "website": "https://www.activecampaign.com",
+  "docs_url": "https://developers.activecampaign.com/reference/overview",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Api-Token"
+    }
+  },
+  "settings": {
+    "api_host": {
+      "description": "The host of the API URL from Settings > Developer, such as youraccountname.api-us1.com.",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}\\.api-us1\\.com$"
+    }
+  },
+  "secrets": {
+    "api_key": {
+      "label": "API key",
+      "where": "ActiveCampaign > Settings > Developer > API key"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://{settings.api_host}/api/3/users/me",
+    "id": "user.id",
+    "label": "user.email"
+  },
+  "api": {
+    "base_url": "https://{settings.api_host}/api/3"
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "size_param": "limit",
+    "max_size": 100,
+    "total": "meta.total"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "RateLimit-Remaining",
+    "limit": "RateLimit-Limit",
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "ActiveCampaign documents API keys only (the Api-Token header); each user has their own key.",
+    "Each account has its own API URL, shown in Settings > Developer; ActiveCampaign asks integrations to use that URL, not build it from the account name, and says api-us1.com is not guaranteed for every account. The setting accepts *.api-us1.com only, the one form the docs show; another host fails validation until it is added.",
+    "Lists page with limit (default 20, at most 100) and offset (from 0); meta.total gives the count. The list key differs per endpoint: pass items_path to paginate().",
+    "5 requests per second per account; over it answers 429 with Retry-After.",
+    "Webhooks are not declared: their signature is a header you name yourself (is_signature), HMAC-SHA256 of the body, with an encoding the docs do not give; payloads are form posts and are never retried.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/users/me"
+    },
+    {
+      "title": "List contacts",
+      "method": "GET",
+      "path": "/contacts?limit=100"
+    }
+  ]
+}

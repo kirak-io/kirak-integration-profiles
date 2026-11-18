@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage bookings, event types and schedules in a user's Cal.com account.",
+  "category": "workspace",
+  "tags": [
+    "scheduling",
+    "calendar",
+    "bookings"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

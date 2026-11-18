@@ -1,0 +1,102 @@
+{
+  "profile_version": 1,
+  "name": "meta",
+  "title": "Meta (Facebook and Instagram)",
+  "website": "https://developers.facebook.com",
+  "docs_url": "https://developers.facebook.com/docs/facebook-login/guides/advanced/manual-flow",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.facebook.com/v27.0/dialog/oauth",
+    "token_url": "https://graph.facebook.com/v27.0/oauth/access_token",
+    "token_auth": "body",
+    "pkce": false,
+    "scope_separator": ","
+  },
+  "scopes": {
+    "default": [
+      "pages_show_list"
+    ],
+    "known": {
+      "pages_show_list": "List the Pages the user manages",
+      "pages_read_engagement": "Read Page content and engagement",
+      "pages_manage_posts": "Publish to Pages",
+      "instagram_basic": "Read Instagram professional account basics",
+      "instagram_content_publish": "Publish to Instagram",
+      "instagram_manage_comments": "Manage Instagram comments",
+      "instagram_manage_insights": "Read Instagram insights",
+      "ads_read": "Read ads",
+      "ads_management": "Manage ads",
+      "business_management": "Manage business assets"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://graph.facebook.com/v27.0/me?fields=id,name",
+    "id": "id",
+    "label": "name"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "App secret",
+      "where": "Meta for Developers > My Apps > your app > App settings > Basic > App secret"
+    }
+  },
+  "api": {
+    "base_url": "https://graph.facebook.com/v27.0",
+    "errors": {
+      "code_path": "error.code",
+      "token_invalid": [
+        "190"
+      ],
+      "scope_missing": [
+        "10"
+      ]
+    }
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "after",
+    "next": "paging.cursors.after",
+    "items_path": "data"
+  },
+  "webhooks": {
+    "secret": "client_secret",
+    "signature": {
+      "header": "X-Hub-Signature-256",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex",
+      "prefix": "sha256="
+    },
+    "handshake": {
+      "kind": "query",
+      "param": "hub.challenge"
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/me?fields=id"
+  },
+  "notes": [
+    "Facebook Login for Pages, Instagram professional accounts linked to a Page, and the Marketing API, on Graph API v27.0 (the latest the docs name; versions change quarterly). Permissions beyond the user's own data need App Review and Business Verification.",
+    "The docs show the code exchange as GET https://graph.facebook.com/v27.0/oauth/access_token with client_secret in the query; Kirak POSTs the same fields as a form, which is not confirmed against a live account.",
+    "There is no refresh token. The code gives a short-lived token (about 1 to 2 hours); exchanging it for a long-lived one (about 60 days, grant_type=fb_exchange_token, server side) is not automated by Kirak, so connections need reconnecting when the token expires. Page tokens from GET /{user-id}/accounts made from a long-lived user token do not expire by time.",
+    "Scopes are comma-separated. Revoking is DELETE /{user-id}/permissions (the whole app) or /permissions/{name}; the profile declares no revoke.",
+    "Who connected is the user from GET /me (id, name).",
+    "Lists page by cursor: paging.cursors.after as after; items under data.",
+    "Throttling answers an error code (4 app, 17 user, 32 Pages, 613, and 80000-series business use case codes) rather than a documented status, with X-App-Usage and X-Business-Use-Case-Usage headers holding JSON percentages, so the profile declares no rate limit. Errors are {error: {message, type, code, error_subcode, fbtrace_id}}; code 190 is an expired or invalid token. code 190 is declared as a token error and 10 (permission denied) as a missing scope.",
+    "Webhooks: Meta checks the URL with hub.challenge (answered here; the hub.verify_token is not checked), and signs deliveries in X-Hub-Signature-256 as sha256=<hex> with the App secret.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/me?fields=id,name"
+    },
+    {
+      "title": "The user's Pages and their tokens",
+      "method": "GET",
+      "path": "/me/accounts"
+    }
+  ]
+}

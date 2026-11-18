@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage an Amazon seller's orders, listings, inventory and reports.",
+  "category": "commerce",
+  "tags": [
+    "marketplace",
+    "seller",
+    "fulfillment"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

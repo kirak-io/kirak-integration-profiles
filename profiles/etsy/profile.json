@@ -1,0 +1,82 @@
+{
+  "profile_version": 1,
+  "name": "etsy",
+  "title": "Etsy",
+  "website": "https://www.etsy.com",
+  "docs_url": "https://developer.etsy.com/documentation/essentials/authentication",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.etsy.com/oauth/connect",
+    "token_url": "https://api.etsy.com/v3/public/oauth/token",
+    "token_auth": "none",
+    "pkce": true,
+    "refresh_token_lifetime_days": 90
+  },
+  "scopes": {
+    "default": [
+      "shops_r"
+    ],
+    "known": {
+      "address_r": "Read the member's shipping addresses",
+      "address_w": "Update and delete the member's shipping addresses",
+      "email_r": "Read the member's email address",
+      "listings_d": "Delete the member's listings",
+      "listings_r": "Read the member's inactive and expired listings",
+      "listings_w": "Create and edit the member's listings",
+      "profile_r": "Read the member's private profile",
+      "profile_w": "Update the member's private profile",
+      "shops_r": "Read the member's shop, even if not yet public",
+      "shops_w": "Update the member's shop",
+      "transactions_r": "Read the member's purchase and sales data",
+      "transactions_w": "Update the member's sales data"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.etsy.com/v3/application/users/me",
+    "id": "user_id"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "shared secret",
+      "where": "Etsy > Your apps (etsy.com/developers/your-apps) > your app > Shared secret"
+    }
+  },
+  "api": {
+    "base_url": "https://api.etsy.com/v3",
+    "default_headers": {
+      "x-api-key": "{client_id}:{client_secret}"
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "retry-after",
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/application/users/me"
+  },
+  "notes": [
+    "Etsy's client id is the app's keystring. The token endpoint takes the keystring and PKCE only (a public client, token_auth none), but every v3 API call also carries x-api-key: <keystring>:<shared secret>, so the shared secret is the profile's client secret, sent only in that header.",
+    "PKCE (S256) is required on every flow. Access tokens last 1 hour and refresh tokens 90 days; each is prefixed with the user's numeric id.",
+    "Scopes are space-separated; getting /v3/application/users/me (user_id and shop_id) needs shops_r, so it is the default scope.",
+    "Limits are per API key: queries per second, then per rolling day. Over either answers 429 with retry-after. Successful answers carry x-limit-per-second and x-limit-per-day.",
+    "Webhooks (order, listing and inventory events) are signed in the Standard Webhooks way (webhook-id, webhook-timestamp, webhook-signature with a whsec_ secret), but the docs do not show the webhook-signature header's format, so they are not declared here.",
+    "Written from the vendor docs on 2026-11-18; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/application/users/me"
+    },
+    {
+      "title": "A shop's receipts",
+      "method": "GET",
+      "path": "/application/shops/{shop_id}/receipts"
+    }
+  ]
+}

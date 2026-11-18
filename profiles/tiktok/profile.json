@@ -1,0 +1,106 @@
+{
+  "profile_version": 1,
+  "name": "tiktok",
+  "title": "TikTok",
+  "website": "https://www.tiktok.com",
+  "docs_url": "https://developers.tiktok.com/doc/login-kit-web",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.tiktok.com/v2/auth/authorize/",
+    "token_url": "https://open.tiktokapis.com/v2/oauth/token/",
+    "revoke_url": "https://open.tiktokapis.com/v2/oauth/revoke/",
+    "revoke": {
+      "method": "POST",
+      "client_auth": "body",
+      "format": "form",
+      "token_param": "token",
+      "token": "access"
+    },
+    "client_id_param": "client_key",
+    "token_auth": "body",
+    "pkce": false,
+    "scope_separator": ",",
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "user.info.basic"
+    ],
+    "known": {
+      "user.info.basic": "Read the user's open id, avatar and display name",
+      "user.info.profile": "Read the user's bio, profile links and verification",
+      "user.info.stats": "Read follower, like and video counts",
+      "video.list": "Read the user's public videos",
+      "video.upload": "Upload videos as drafts",
+      "video.publish": "Post videos directly to the user's profile"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name",
+    "id": "data.user.open_id",
+    "label": "data.user.display_name"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "client secret",
+      "where": "TikTok for Developers > Manage apps > your app > Credentials > client secret"
+    }
+  },
+  "api": {
+    "base_url": "https://open.tiktokapis.com/v2",
+    "errors": {
+      "code_path": "error.code",
+      "token_invalid": [
+        "access_token_invalid"
+      ],
+      "scope_missing": [
+        "scope_not_authorized",
+        "scope_permission_missed"
+      ]
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "connection"
+  },
+  "webhooks": {
+    "secret": "client_secret",
+    "signature": {
+      "header": "TikTok-Signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex",
+      "signed": "{timestamp}.{body}",
+      "parts": {
+        "signature": "s",
+        "timestamp": "t"
+      },
+      "timestamp": {
+        "tolerance": 300
+      }
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/user/info/?fields=open_id"
+  },
+  "notes": [
+    "TikTok Login Kit and the Display and Content Posting APIs. TikTok's own name for the client id is client_key, which the authorize URL and token requests carry (auth.client_id_param). The TikTok API for Business (ads) is a separate product and is not in this profile.",
+    "The token endpoint takes client_key and client_secret in the form body. PKCE is required only for mobile and desktop apps, so it is off for this web flow.",
+    "Access tokens last 2 hours and refresh tokens 180 days (the refresh page's sample shows other numbers; expires_in is read). Each refresh returns a new refresh token and the old one stops working. Revoking posts the access token to /v2/oauth/revoke/.",
+    "Scopes are comma-separated. Redirect URIs must be https, without query or fragment.",
+    "Who connected is the user from GET /v2/user/info/ (data.user.open_id, display_name), which needs user.info.basic.",
+    "600 requests per minute per endpoint (user info, video list, video query) over a sliding window; over it answers 429 with rate_limit_exceeded. Errors carry error.code (access_token_invalid, scope_not_authorized, ...).",
+    "Webhooks are signed in TikTok-Signature (t=<timestamp>,s=<hex>) as HMAC-SHA256 of the timestamp, a dot and the raw body, keyed with the client secret. TikTok sets no age limit; the 5-minute window is Kirak's choice.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/user/info/?fields=open_id,display_name,avatar_url"
+    }
+  ]
+}

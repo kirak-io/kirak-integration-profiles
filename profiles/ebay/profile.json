@@ -1,0 +1,94 @@
+{
+  "profile_version": 1,
+  "name": "ebay",
+  "title": "eBay",
+  "website": "https://www.ebay.com",
+  "docs_url": "https://developer.ebay.com/develop/guides/sell/authorization",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://auth.ebay.com/oauth2/authorize",
+    "token_url": "https://api.ebay.com/identity/v1/oauth2/token",
+    "revoke_url": "https://api.ebay.com/identity/v1/oauth2/token/revoke",
+    "redirect_uri": "{settings.runame}",
+    "token_auth": "basic",
+    "pkce": false,
+    "refresh_expires_in_path": "refresh_token_expires_in"
+  },
+  "settings": {
+    "runame": {
+      "description": "The app's RuName (eBay Redirect URL name) for production, which eBay takes as redirect_uri; its accept URL is Kirak's callback.",
+      "pattern": "^[A-Za-z0-9_-]{1,255}$"
+    }
+  },
+  "scopes": {
+    "default": [
+      "https://api.ebay.com/oauth/api_scope/commerce.identity.readonly"
+    ],
+    "known": {
+      "https://api.ebay.com/oauth/api_scope": "Public eBay data (the base scope)",
+      "https://api.ebay.com/oauth/api_scope/commerce.identity.readonly": "Read the user's basic account details",
+      "https://api.ebay.com/oauth/api_scope/commerce.identity.email.readonly": "Read the user's email address",
+      "https://api.ebay.com/oauth/api_scope/commerce.identity.name.readonly": "Read the user's first and last name",
+      "https://api.ebay.com/oauth/api_scope/commerce.identity.address.readonly": "Read the user's address",
+      "https://api.ebay.com/oauth/api_scope/commerce.identity.phone.readonly": "Read the user's phone number",
+      "https://api.ebay.com/oauth/api_scope/commerce.identity.status.readonly": "Read the user's account status",
+      "https://api.ebay.com/oauth/api_scope/sell.account": "Manage the seller's account settings",
+      "https://api.ebay.com/oauth/api_scope/sell.inventory": "Manage the seller's inventory and offers"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://apiz.ebay.com/commerce/identity/v1/user/",
+    "id": "userId",
+    "label": "username"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "Cert ID (client secret)",
+      "where": "eBay Developers Program > Your Account > Application Keys > Production keyset > Cert ID (Client Secret)"
+    }
+  },
+  "api": {
+    "base_url": "https://api.ebay.com",
+    "allowed_hosts": [
+      "apiz.ebay.com"
+    ],
+    "errors": {
+      "code_path": "errors.0.errorId",
+      "token_invalid": [
+        "1001"
+      ],
+      "scope_missing": [
+        "1100"
+      ]
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "integration"
+  },
+  "notes": [
+    "eBay takes the app's RuName as redirect_uri on the consent URL and the code exchange, not a URL (auth.redirect_uri from the runame setting). The RuName's Auth Accepted URL is set to Kirak's callback in the developer portal.",
+    "The client id (App ID) and secret (Cert ID) go in HTTP Basic on the token endpoint. Access tokens last 2 hours; refresh tokens about 18 months (refresh_token_expires_in, 47304000 seconds in the docs' sample). A refresh returns no new refresh token. Revoking posts the token to /identity/v1/oauth2/token/revoke, the RFC 7009 way.",
+    "Scopes are full URLs, space-separated; an app may ask only for the scopes eBay assigned to its keyset (Application Keys > OAuth Scopes).",
+    "Who connected is GET https://apiz.ebay.com/commerce/identity/v1/user/ (userId, the immutable id; username), which needs commerce.identity.readonly. For some US users eBay returns the immutable id in username as well.",
+    "This profile is for production. For the Sandbox, set authorize_url (auth.sandbox.ebay.com), token_url and revoke_url (api.sandbox.ebay.com), base_url and allowed_hosts (apiz.sandbox.ebay.com) in kirak.json, with the Sandbox keyset and RuName.",
+    "Sell APIs live under api.ebay.com (base_url) and the Identity API under apiz.ebay.com (allowed_hosts). There is no verify request: the one call every token can make is on apiz.ebay.com, not the base URL.",
+    "Errors are {errors: [{errorId, domain, category, message}]}: 1001 is an invalid access token (401), 1100 is insufficient permissions (403), 2001 is too many requests (429). Call limits are per application per day.",
+    "Written from the vendor docs on 2026-11-18; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/commerce/identity/v1/user/"
+    },
+    {
+      "title": "The seller's inventory items",
+      "method": "GET",
+      "path": "/sell/inventory/v1/inventory_item"
+    }
+  ]
+}

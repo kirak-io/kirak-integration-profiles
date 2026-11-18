@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage products, orders and customers in a BigCommerce store with a store-level API account.",
+  "category": "commerce",
+  "tags": [
+    "ecommerce",
+    "store",
+    "orders"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

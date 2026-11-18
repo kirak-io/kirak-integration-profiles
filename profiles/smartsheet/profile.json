@@ -1,0 +1,94 @@
+{
+  "profile_version": 1,
+  "name": "smartsheet",
+  "title": "Smartsheet",
+  "website": "https://www.smartsheet.com",
+  "docs_url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.smartsheet.com/b/authorize",
+    "token_url": "https://api.smartsheet.com/2.0/token",
+    "revoke_url": "https://api.smartsheet.com/2.0/token",
+    "revoke": {
+      "method": "DELETE",
+      "credential": "bearer",
+      "token": "access"
+    },
+    "token_auth": "body",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "READ_SHEETS"
+    ],
+    "known": {
+      "READ_SHEETS": "Read sheets",
+      "WRITE_SHEETS": "Edit sheets",
+      "CREATE_SHEETS": "Create sheets",
+      "DELETE_SHEETS": "Delete sheets",
+      "SHARE_SHEETS": "Share sheets",
+      "READ_USERS": "Read users",
+      "READ_CONTACTS": "Read contacts",
+      "ADMIN_WEBHOOKS": "Manage webhooks",
+      "ADMIN_WORKSPACES": "Manage workspaces"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.smartsheet.com/2.0/users/me",
+    "id": "id",
+    "label": "email"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "App secret",
+      "where": "Smartsheet > Account > Developer Tools > your app > App secret"
+    }
+  },
+  "api": {
+    "base_url": "https://api.smartsheet.com/2.0",
+    "errors": {
+      "code_path": "errorCode",
+      "token_invalid": [
+        "1002",
+        "1003"
+      ],
+      "scope_missing": [
+        "4008"
+      ]
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "Smartsheet.com accounts. Smartsheet Gov and Smartsheet Regions Europe use separate tokens, and their hosts are not on the pages read.",
+    "Scopes are space-separated and at least one is required; Get current user works whatever the scopes.",
+    "The token request takes client_id and the client_secret in the form body (Smartsheet also accepts a SHA-256 hash of the secret and the code instead). PKCE is not documented, so it is off.",
+    "Access tokens last about 7 days; a refresh returns a new access and refresh token. Revoking is DELETE /2.0/token with the access token.",
+    "Who connected is the user from GET /2.0/users/me (id, email; account.id and account.name too).",
+    "Over the limit answers 429 with errorCode 4003. Errors are {errorCode, message, refId} with numeric codes: 1002 (invalid token) and 1003 (expired) are declared as token errors, 4008 as a missing scope.",
+    "Webhooks are not declared: Smartsheet verifies a callback URL by expecting its challenge echoed in a Smartsheet-Hook-Response header or a smartsheetHookResponse body field, which Kirak's handshakes do not produce. Deliveries are signed in Smartsheet-Hmac-SHA256 (hex HMAC-SHA256 of the body with the webhook's sharedSecret).",
+    "Pagination and the numeric rate limits are on pages that could not be read.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/users/me"
+    },
+    {
+      "title": "List sheets",
+      "method": "GET",
+      "path": "/sheets"
+    }
+  ]
+}

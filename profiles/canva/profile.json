@@ -1,0 +1,88 @@
+{
+  "profile_version": 1,
+  "name": "canva",
+  "title": "Canva",
+  "website": "https://www.canva.com",
+  "docs_url": "https://www.canva.dev/docs/connect/authentication/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.canva.com/api/oauth/authorize",
+    "token_url": "https://api.canva.com/rest/v1/oauth/token",
+    "revoke_url": "https://api.canva.com/rest/v1/oauth/revoke",
+    "token_auth": "basic",
+    "pkce": true,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "profile:read"
+    ],
+    "known": {
+      "profile:read": "Read the user's profile",
+      "design:meta:read": "Read design metadata",
+      "design:content:read": "Read design content",
+      "design:content:write": "Create and change designs",
+      "asset:read": "Read assets",
+      "asset:write": "Upload assets",
+      "folder:read": "Read folders",
+      "comment:read": "Read comments",
+      "comment:write": "Write comments",
+      "brandtemplate:meta:read": "Read brand template metadata"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.canva.com/rest/v1/users/me",
+    "id": "team_user.user_id"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "client secret",
+      "where": "Canva Developer Portal (canva.com/developers/apps) > your integration > Outside Canva > Configuration > Credentials > client secret (cnvca...)"
+    }
+  },
+  "api": {
+    "base_url": "https://api.canva.com/rest/v1",
+    "errors": {
+      "code_path": "code",
+      "token_invalid": [
+        "invalid_access_token",
+        "revoked_access_token"
+      ],
+      "scope_missing": [
+        "missing_scope"
+      ]
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "Canva's REST APIs (formerly Connect APIs). PKCE (S256) is required; the token endpoint takes the client id and secret as HTTP Basic, and token calls must come from the server.",
+    "Scopes are space-separated and must be enabled on the integration first; asset:write does not grant asset:read.",
+    "Access tokens last about 4 hours. Each refresh token can be used once; a refresh returns a new one. Revoking a refresh token also revokes the user's consent.",
+    "Who connected is the user from GET /users/me (team_user.user_id; team_id too), limited to 10 requests per minute per user.",
+    "Limits are per endpoint; over them answers 429 (too_many_requests). Errors are {code, message}.",
+    "Webhooks (notifications) are not declared: their signature uses Ed25519 keys from /connect/keys in a format the pages read do not describe.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/users/me"
+    },
+    {
+      "title": "The user's display name",
+      "method": "GET",
+      "path": "/users/me/profile"
+    }
+  ]
+}

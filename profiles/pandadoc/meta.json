@@ -1,0 +1,13 @@
+{
+  "description": "Create, send and track documents and templates in a user's PandaDoc workspace.",
+  "category": "content",
+  "tags": [
+    "e-signature",
+    "documents",
+    "proposals"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "profile_version": 1,
+  "name": "woocommerce",
+  "title": "WooCommerce",
+  "website": "https://woocommerce.com",
+  "docs_url": "https://woocommerce.github.io/woocommerce-rest-api-docs/",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "basic",
+      "username": "{settings.consumer_key}"
+    }
+  },
+  "settings": {
+    "store_host": {
+      "description": "The store's host name, such as shop.example.com (the site that serves /wp-json).",
+      "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$"
+    },
+    "consumer_key": {
+      "description": "The REST API key's Consumer key (ck_...).",
+      "pattern": "^ck_[A-Za-z0-9]{1,64}$"
+    }
+  },
+  "secrets": {
+    "api_key": {
+      "label": "Consumer secret",
+      "where": "WordPress admin > WooCommerce > Settings > Advanced > REST API > Add key > Consumer secret (hidden after you leave the page)"
+    },
+    "webhook_secret": {
+      "label": "Secret",
+      "where": "WooCommerce > Settings > Advanced > Webhooks > your webhook > Secret"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.store_host}/wp-json/wc/v3",
+    "errors": {
+      "code_path": "code"
+    }
+  },
+  "pagination": {
+    "style": "link_header",
+    "size_param": "per_page"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "X-WC-Webhook-Signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "base64"
+    },
+    "event": {
+      "header": "X-WC-Webhook-Topic"
+    },
+    "delivery_id": {
+      "header": "X-WC-Webhook-Delivery-ID"
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/system_status"
+  },
+  "notes": [
+    "Each store is its own WordPress site: the store_host setting names it. A self-hosted store's host can be anything, so the free tier's egress allowlist cannot list it: WooCommerce works on paid instances only.",
+    "Over HTTPS the REST API key is HTTP Basic: the Consumer key (a setting) as the user name and the Consumer secret (the api_key secret) as the password. Plain HTTP needs OAuth 1.0a signing, which this profile does not do; use HTTPS.",
+    "The store's /wc-auth/v1/authorize endpoint can create keys for an app and POST them to a callback URL; Kirak does not receive keys that way, so the store owner creates the key.",
+    "Pretty permalinks must be on (Settings > Permalinks) for /wp-json to work.",
+    "Lists page with page and per_page (10 by default); X-WP-Total and X-WP-TotalPages give the counts and the Link header the next page.",
+    "Rate limits are not documented. Errors are {code, message, data: {status}}.",
+    "Webhooks are signed in X-WC-Webhook-Signature as base64 HMAC-SHA256 of the body, keyed with the webhook's secret; X-WC-Webhook-Topic names the event (order.updated). A webhook is disabled after 5 failed deliveries in a row.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "System status",
+      "method": "GET",
+      "path": "/system_status"
+    },
+    {
+      "title": "List orders",
+      "method": "GET",
+      "path": "/orders?per_page=50"
+    }
+  ]
+}

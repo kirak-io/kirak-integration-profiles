@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage products, orders and customers in a WooCommerce store and receive signed webhooks (paid instances).",
+  "category": "commerce",
+  "tags": [
+    "ecommerce",
+    "wordpress",
+    "orders"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

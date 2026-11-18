@@ -1,0 +1,13 @@
+{
+  "description": "Manage sources, destinations and tracking plans in a Segment workspace through the Public API.",
+  "category": "data",
+  "tags": [
+    "customer-data",
+    "cdp",
+    "twilio"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

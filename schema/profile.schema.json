@@ -42,10 +42,25 @@
           "if": {"required": ["format"], "properties": {"format": {"const": "none"}}},
           "then": {"required": ["credential"]}
         },
-        "authorize_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra query parameters on the authorize URL, such as access_type or prompt. {\"response_mode\": \"form_post\"} makes the provider send the callback as a form POST, which the callback route accepts (Sign in with Apple)."},
+        "authorize_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra query parameters on the authorize URL, such as access_type or prompt. {\"response_mode\": \"form_post\"} makes the provider send the callback as a form POST, which the callback route accepts (Sign in with Apple). Values may hold {settings.x}, such as Amazon's application_id."},
+        "authorize_omit": {"type": "array", "uniqueItems": true, "items": {"enum": ["client_id", "redirect_uri", "response_type"]}, "description": "Standard authorize URL fields the service does not take, left out (Amazon SP-API's consent URL takes application_id and state only). The state is always sent."},
+        "redirect_uri": {"type": "string", "minLength": 1, "description": "What is sent as redirect_uri on the authorize URL and the code exchange, for a service that takes a registered name instead of the callback URL (eBay's RuName, from {settings.runame}). Only {settings.x} placeholders. The callback URL is then registered with the service under that name."},
+        "code_param": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$", "description": "The callback query field that holds the authorization code, when it is not code (Amazon SP-API's spapi_oauth_code). The code exchange still sends it as code."},
+        "login_hop": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["next_param", "next_hosts"],
+          "description": "For a service that sends the browser to the app's log-in URL between consent and the callback, and waits for the app to send it back (Amazon SP-API). Kirak serves that URL at /integrations/<name>/callback/login: register it with the service. It sends the browser to the URL in next_param with the pass fields, the state and redirect_uri; only the browser that started the connect gets through.",
+          "properties": {
+            "next_param": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$", "description": "The query field with the URL to send the browser back to (Amazon's amazon_callback_uri)."},
+            "next_hosts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}, "description": "The hosts that URL may have: a host, or *.domain for its subdomains. It must be https."},
+            "pass": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"}, "description": "Query fields copied onto that URL when present (Amazon's amazon_state and version)."}
+          }
+        },
         "grants": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["authorization_code", "client_credentials"]}, "description": "The grants the service supports for this profile: authorization_code (a user connects; the default) and client_credentials (an app-level token, no user). An instance chooses one with grant in kirak.json."},
         "token_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on the code exchange (the token request at connect), such as Shopify's expiring. They cannot replace the grant's own fields. A client credentials request takes client_credentials_params instead."},
         "client_credentials_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on a client credentials token request (an app-level instance), such as Auth0's audience or Sage Intacct's username. Values may hold {settings.x}. They cannot replace the grant's own fields."},
+        "client_id_param": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$", "description": "The name the service gives the client id in the authorize URL and in token, refresh and revoke request bodies, such as TikTok's client_key. Default client_id. The value is always the instance's client_id; HTTP Basic and JWT client proofs are unchanged."},
         "refresh_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Extra fields on the refresh request. They cannot replace the grant's own fields."},
         "pkce": {"type": "boolean", "description": "Use S256 PKCE. Set it when the service documents it; without a value the default is true."},
         "token_auth": {"enum": ["basic", "body", "private_key_jwt", "none"], "description": "How the client proves itself at the token endpoint: basic (default) or body send the client id and secret; private_key_jwt sends a JWT signed with the app's private key (KIRAK_INTEGRATION_<NAME>_PRIVATE_KEY), as auth.jwt describes; none is a public client: only the client id is sent, with PKCE, and there is no client secret."},
@@ -211,14 +226,14 @@
       "properties": {
         "base_url": {"$ref": "#/definitions/endpoint"},
         "allowed_hosts": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Extra hosts the API may call, besides the host of base_url. Entries may use a *. wildcard for subdomains."},
-        "default_headers": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Headers every request carries, such as an API version."},
+        "default_headers": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Headers every request carries, such as an API version. Besides the placeholders, an oauth2 profile's values may hold {client_id} and {client_secret} (Etsy's x-api-key: {client_id}:{client_secret}), and any profile's {request_time}: the time of each request in UTC, ISO 8601 basic format (Amazon's x-amz-date: 20190430T123600Z)."},
         "default_params": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Query parameters every request carries, such as an organization id a service needs on every call (Zoho Books' organization_id). Filled with the same placeholders as default_headers; a request's own query param of the same name wins."},
         "errors": {
           "type": "object",
           "additionalProperties": false,
           "description": "How the service reports a failure, when its HTTP status does not say enough.",
           "properties": {
-            "code_path": {"type": "string", "minLength": 1, "description": "Where the service's error name is in the body, as a dotted path. Default: error."},
+            "code_path": {"type": "string", "minLength": 1, "description": "Where the service's error name is in the body, as a dotted path. Default: error. A numeric code (Meta's 190) is matched as its text, so token_invalid and scope_missing list it as \"190\"."},
             "success_path": {"type": "string", "minLength": 1, "description": "For a service that answers 200 for errors: a body field that is true on success, as a dotted path. Anything else is a failure."},
             "errors_path": {"type": "string", "minLength": 1, "description": "For a service that answers 200 with a list of errors (GraphQL: errors): a body field that is a non-empty list on failure, as a dotted path."},
             "token_invalid": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Error names that mean the token is no longer good: the call refreshes once, then the user must connect again."},

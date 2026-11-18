@@ -1,0 +1,79 @@
+{
+  "profile_version": 1,
+  "name": "clio",
+  "title": "Clio",
+  "website": "https://www.clio.com",
+  "docs_url": "https://docs.developers.clio.com/api-docs/clio-manage/authorization/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.clio.com/oauth/authorize",
+    "token_url": "https://app.clio.com/oauth/token",
+    "revoke_url": "https://app.clio.com/oauth/deauthorize",
+    "revoke": {
+      "method": "POST",
+      "credential": "bearer",
+      "format": "form",
+      "token_param": "token",
+      "token": "access"
+    },
+    "token_auth": "body",
+    "pkce": false,
+    "scope_param": false
+  },
+  "account": {
+    "from": "request",
+    "url": "https://app.clio.com/api/v4/users/who_am_i",
+    "id": "data.id",
+    "label": "data.name"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "secret",
+      "where": "Clio Developer Portal (developers.clio.com/apps) > your application > secret"
+    }
+  },
+  "api": {
+    "base_url": "https://app.clio.com/api/v4"
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "meta.paging.next",
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "reset_epoch": "X-RateLimit-Reset",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/who_am_i"
+  },
+  "notes": [
+    "Clio Manage on the US region (app.clio.com). Clio has EU, CA and AU regions with their own API hosts (eu.app.clio.com and so on), their own developer accounts and apps, and tokens that work only in their region; their OAuth hosts are not documented, so this profile serves US accounts.",
+    "Permissions are chosen on the application, not asked for in the authorize request. The token request takes client_id and client_secret in the form body; PKCE is not documented, so it is off.",
+    "Access tokens last 30 days; refresh tokens do not expire. Revoking posts the token to /oauth/deauthorize with it as the Bearer.",
+    "Who connected is the user from GET /api/v4/users/who_am_i (data.id, data.name).",
+    "Lists return up to 200 items; with order=id(asc) and no offset, follow meta.paging.next until it is absent. Offsets stop at 10,000 records.",
+    "50 requests per minute per token at peak hours (more off peak); X-RateLimit-* headers come with every response and a 429 carries Retry-After.",
+    "Webhooks are not declared: their secret comes in each webhook's handshake (X-Hook-Secret, echoed in a response header), not from a fixed setting.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/users/who_am_i"
+    },
+    {
+      "title": "List matters",
+      "method": "GET",
+      "path": "/matters?order=id(asc)"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "profile_version": 1,
+  "name": "klaviyo",
+  "title": "Klaviyo",
+  "website": "https://www.klaviyo.com",
+  "docs_url": "https://developers.klaviyo.com/en/docs/set_up_oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://www.klaviyo.com/oauth/authorize",
+    "token_url": "https://a.klaviyo.com/oauth/token",
+    "revoke_url": "https://a.klaviyo.com/oauth/revoke",
+    "revoke": {
+      "method": "POST",
+      "client_auth": "basic",
+      "format": "form",
+      "token_param": "token",
+      "token": "refresh"
+    },
+    "token_auth": "basic",
+    "pkce": true
+  },
+  "scopes": {
+    "default": [
+      "accounts:read"
+    ],
+    "known": {
+      "accounts:read": "Read the account (always required)",
+      "profiles:read": "Read profiles",
+      "profiles:write": "Create and change profiles",
+      "lists:read": "Read lists",
+      "lists:write": "Create and change lists",
+      "campaigns:read": "Read campaigns",
+      "campaigns:write": "Create and change campaigns",
+      "metrics:read": "Read metrics",
+      "events:write": "Create events"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://a.klaviyo.com/api/accounts",
+    "id": "data.0.id"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "client secret",
+      "where": "Klaviyo > Manage apps (klaviyo.com/manage-apps) > your app > client secret (shown once when created; you can generate a new one)"
+    },
+    "webhook_secret": {
+      "label": "secret_key",
+      "where": "The secret_key of your Klaviyo system webhook (where Klaviyo shows it is not documented)"
+    }
+  },
+  "api": {
+    "base_url": "https://a.klaviyo.com/api",
+    "default_headers": {
+      "revision": "2026-10-15"
+    },
+    "errors": {
+      "code_path": "errors.0.code"
+    }
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "links.next",
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "RateLimit-Remaining",
+    "reset": "RateLimit-Reset",
+    "scope": "connection"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "Klaviyo-Signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex",
+      "signed": "{body}{header.Klaviyo-Timestamp}"
+    },
+    "delivery_id": {
+      "header": "Klaviyo-Webhook-Id"
+    },
+    "account_path": "meta.klaviyo_account_id"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/accounts"
+  },
+  "notes": [
+    "Klaviyo requires PKCE (S256) for every app. The token endpoint (a.klaviyo.com; token calls through www.klaviyo.com are blocked) takes the client id and secret as HTTP Basic.",
+    "Scopes are space-separated, resource:read or resource:write; accounts:read is required and stays in the list. Ask for the least the app needs or Klaviyo rejects the app.",
+    "Access tokens last 1 hour; a refresh token lasts until the app is uninstalled, but one unused for 90 days is revoked. Refresh at most 10 times a minute. A refresh answering invalid_grant means the app was uninstalled. Revoking posts the refresh token to /oauth/revoke (access tokens cannot be revoked).",
+    "Every call carries the revision header (2026-10-15, the newest stable revision the docs list).",
+    "Who connected is the account from GET /api/accounts (data[0].id).",
+    "Lists page by cursor: follow links.next. Limits are per installed app and account, burst (1 second) and steady (1 minute), by endpoint tier; RateLimit-Remaining and -Reset come back, and a 429 carries Retry-After in seconds.",
+    "Errors are JSON:API {errors: [{id, status, code, title, detail}]}.",
+    "System webhooks (Advanced KDP customers and app partners only) are signed in Klaviyo-Signature with HMAC-SHA256 of the raw body followed by the Klaviyo-Timestamp value, keyed with the webhook's secret_key. The docs' sample is hex and the prose does not say; the timestamp is an HTTP date, so no age check runs. Where the secret_key is shown is not documented.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected account",
+      "method": "GET",
+      "path": "/accounts"
+    },
+    {
+      "title": "List profiles",
+      "method": "GET",
+      "path": "/profiles"
+    }
+  ]
+}

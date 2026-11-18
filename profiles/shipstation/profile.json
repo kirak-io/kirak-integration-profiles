@@ -1,0 +1,65 @@
+{
+  "profile_version": 1,
+  "name": "shipstation",
+  "title": "ShipStation",
+  "website": "https://www.shipstation.com",
+  "docs_url": "https://docs.shipstation.com/authentication",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "API-Key"
+    }
+  },
+  "secrets": {
+    "api_key": {
+      "label": "ShipStation V2 API Key",
+      "where": "ShipStation > Settings > API Settings > Generate API key (shown once)"
+    }
+  },
+  "api": {
+    "base_url": "https://api.shipstation.com/v2",
+    "errors": {
+      "code_path": "errors.0.error_code",
+      "token_invalid": [
+        "unauthorized"
+      ]
+    }
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "page_size"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/warehouses"
+  },
+  "notes": [
+    "Uses the ShipStation API V2 (api.shipstation.com/v2) with its API-Key header; V1 (ssapi.shipstation.com, Basic key and secret) is deprecated, and V1 and V2 keys do not work on each other's API. V2 is in early release.",
+    "One V2 key is active at a time; it is shown once. Keys starting with TEST_ are sandbox keys.",
+    "Lists page with page and page_size (labels: 25 by default); the response envelope's paging fields are not documented on the pages read.",
+    "Errors are {request_id, errors: [{error_source, error_type, error_code, message}]}; an invalid key answers 401 (unauthorized).",
+    "V2 rate limits are not documented on the pages read (V1 allowed 40 requests per minute per key).",
+    "Webhooks are not declared: no signature is documented; V2 webhooks can carry headers you set.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List warehouses",
+      "method": "GET",
+      "path": "/warehouses"
+    },
+    {
+      "title": "List labels",
+      "method": "GET",
+      "path": "/labels?page=1&page_size=25"
+    }
+  ]
+}

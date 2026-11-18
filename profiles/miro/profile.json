@@ -1,0 +1,74 @@
+{
+  "profile_version": 1,
+  "name": "miro",
+  "title": "Miro",
+  "website": "https://miro.com",
+  "docs_url": "https://developers.miro.com/docs/getting-started-with-oauth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://miro.com/oauth/authorize",
+    "token_url": "https://api.miro.com/v1/oauth/token",
+    "token_auth": "body",
+    "pkce": false,
+    "scope_param": false
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.miro.com/v1/oauth-token",
+    "id": "user.id",
+    "label": "user.name"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "client secret",
+      "where": "Miro > Your apps (miro.com/app/settings/user-profile/apps) > your app > App Credentials > client secret"
+    }
+  },
+  "api": {
+    "base_url": "https://api.miro.com/v2",
+    "errors": {
+      "code_path": "code"
+    },
+    "allowed_hosts": [
+      "api.miro.com"
+    ]
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "size_param": "limit",
+    "max_size": 50,
+    "items_path": "data",
+    "total": "total"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "reset_epoch": "X-RateLimit-Reset",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/boards?limit=1"
+  },
+  "notes": [
+    "Scopes (boards:read, boards:write, team:read, ...) are set on the app, not asked for in the authorize request.",
+    "The token request takes client_id and client_secret (the docs show them in the query for the code exchange and in the form body for refresh; Kirak sends the body). PKCE is not documented, so it is off.",
+    "Access tokens last 1 hour with a 60-day refresh token only when the app enables expiring tokens at creation; otherwise tokens do not expire. A refresh returns a new refresh token.",
+    "Who connected is the user from GET /v1/oauth-token (user.id, user.name; team.id too).",
+    "Boards page with limit (1 to 50, default 20) and offset; some item lists use a cursor (links.next) instead.",
+    "Limits are credits per user per app per minute by method level (50 to 2000 credits), with a global 100,000 credits per minute; X-RateLimit-Limit, -Remaining and -Reset (Unix time) come back and over it answers 429 (tooManyRequests). Errors are {status, code, message, type}.",
+    "Revoking is POST /v2/oauth/revoke with a JSON body of accessToken, clientId and clientSecret, which Kirak's revoke does not send; the profile declares no revoke. Webhooks are not documented on the pages read.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List boards",
+      "method": "GET",
+      "path": "/boards?limit=20"
+    }
+  ]
+}

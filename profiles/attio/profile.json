@@ -1,0 +1,88 @@
+{
+  "profile_version": 1,
+  "name": "attio",
+  "title": "Attio",
+  "website": "https://attio.com",
+  "docs_url": "https://docs.attio.com/rest-api/guides/authentication",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.attio.com/authorize",
+    "token_url": "https://app.attio.com/oauth/token",
+    "revoke_url": "https://app.attio.com/oauth/revoke",
+    "token_auth": "body",
+    "pkce": true,
+    "scope_param": false
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.attio.com/v2/self",
+    "id": "workspace_id",
+    "label": "workspace_name"
+  },
+  "secrets": {
+    "client_secret": {"label": "client secret", "where": "Attio developer console (build.attio.com) > your app > OAuth tab > client secret"},
+    "webhook_secret": {"label": "secret", "where": "Returned once as data.secret when the webhook is created with POST /v2/webhooks; also shown in the developer settings page"}
+  },
+  "api": {
+    "base_url": "https://api.attio.com/v2",
+    "errors": {
+      "code_path": "code"
+    }
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "size_param": "limit",
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "scope": "connection"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "Attio-Signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex"
+    },
+    "delivery_id": {
+      "header": "Idempotency-Key"
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/self"
+  },
+  "notes": [
+    "Scopes are set on the app in the developer console (Scopes tab), not asked for in the authorize request, so the profile sends no scope. Names are <area>:read or <area>:read-write, such as record_permission:read.",
+    "Tokens are workspace level by default (token_level=workspace). The token request takes client_id and client_secret in the body; PKCE (S256) is sent, as Attio supports it (it is required for user-level tokens).",
+    "Attio access tokens do not expire and there is no refresh token. Revoking posts the token to https://app.attio.com/oauth/revoke.",
+    "Who connected is the workspace from GET /v2/self (workspace_id, workspace_name); an inactive token answers 200 with active false.",
+    "Most lists page with limit and offset (stop when a page is shorter than limit); some use a cursor (pagination.next_cursor). List records is POST /v2/objects/{object}/records/query with limit (default 500) and offset in the body.",
+    "100 reads and 25 writes per second; over it answers 429 with Retry-After as an HTTP date. Errors are {status_code, type, code, message}.",
+    "Webhooks are signed in Attio-Signature (also X-Attio-Signature) as hex HMAC-SHA256 of the raw body, keyed with the webhook's secret. There is no timestamp. Idempotency-Key stays the same across retries. Only workspace-level tokens can manage webhooks (scope webhook:read-write).",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Token and workspace",
+      "method": "GET",
+      "path": "/self"
+    },
+    {
+      "title": "List company records",
+      "method": "POST",
+      "path": "/objects/companies/records/query",
+      "body": {"limit": 50, "offset": 0}
+    },
+    {
+      "title": "List notes",
+      "method": "GET",
+      "path": "/notes?limit=50"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "profile_version": 1,
+  "name": "google-ads",
+  "title": "Google Ads",
+  "website": "https://ads.google.com",
+  "docs_url": "https://developers.google.com/google-ads/api/rest/auth",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
+    "token_url": "https://oauth2.googleapis.com/token",
+    "revoke_url": "https://oauth2.googleapis.com/revoke",
+    "authorize_params": {
+      "access_type": "offline",
+      "prompt": "consent"
+    },
+    "pkce": true,
+    "token_auth": "body"
+  },
+  "scopes": {
+    "default": [
+      "https://www.googleapis.com/auth/adwords"
+    ],
+    "known": {
+      "https://www.googleapis.com/auth/adwords": "Manage the user's Google Ads accounts"
+    }
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "Client secret",
+      "where": "Google Cloud Console > APIs & Services > Credentials > your OAuth client > Client secret"
+    }
+  },
+  "api": {
+    "base_url": "https://googleads.googleapis.com/v26"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "page_token",
+    "next": "nextPageToken"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/customers:listAccessibleCustomers"
+  },
+  "notes": [
+    "Sign-in is Google OAuth (the same endpoints as the google profile) with the adwords scope.",
+    "Developer tokens were sunset on 2026-09-09: access is now per Google Cloud project (Test, Explorer, Basic, Standard), set in the Cloud Console's Google Ads API overview. The profile sends no developer-token header.",
+    "Calls to a client account through a manager account need a login-customer-id header with the manager's id, digits only; set it in the instance's headers when needed.",
+    "Version v26 is the one the docs' examples use. Queries are POST /customers/{id}/googleAds:search with {query, page_token}; pages hold up to 10,000 rows and nextPageToken gives the next. searchStream returns everything in one answer.",
+    "Daily operation quotas depend on the project's access level (Explorer 2,880 against production accounts, Basic 15,000, Standard unlimited); RESOURCE_EXHAUSTED answers 429.",
+    "Errors are a google.rpc.Status {code, message, details} with a GoogleAdsFailure in details.",
+    "verify lists the accessible customers; the response fields are not shown in the docs read, so the profile records no account.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List accessible customers",
+      "method": "GET",
+      "path": "/customers:listAccessibleCustomers"
+    },
+    {
+      "title": "Query campaigns",
+      "method": "POST",
+      "path": "/customers/{customer_id}/googleAds:search",
+      "body": {
+        "query": "SELECT campaign.id, campaign.name FROM campaign"
+      }
+    }
+  ]
+}

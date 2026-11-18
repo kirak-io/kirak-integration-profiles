@@ -1,0 +1,13 @@
+{
+  "description": "Read users, calls and conversation data from a customer's Gong account.",
+  "category": "crm",
+  "tags": [
+    "sales",
+    "revenue-intelligence",
+    "calls"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

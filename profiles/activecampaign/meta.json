@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage contacts, lists, deals and automations in an ActiveCampaign account with an API key.",
+  "category": "marketing",
+  "tags": [
+    "email-marketing",
+    "automation",
+    "contacts"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "profile_version": 1,
+  "name": "outreach",
+  "title": "Outreach",
+  "website": "https://www.outreach.io",
+  "docs_url": "https://developers.outreach.io/api/oauth/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://api.outreach.io/oauth/authorize",
+    "token_url": "https://api.outreach.io/oauth/token",
+    "token_auth": "body",
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "users.read"
+    ],
+    "known": {
+      "users.read": "Read users",
+      "prospects.read": "Read prospects",
+      "prospects.write": "Create and change prospects (no read)",
+      "prospects.all": "Read, write and delete prospects",
+      "accounts.read": "Read accounts",
+      "sequences.read": "Read sequences",
+      "tasks.read": "Read tasks",
+      "webhooks.all": "Manage webhooks"
+    }
+  },
+  "secrets": {
+    "client_secret": {"label": "client secret", "where": "Outreach Developer Portal > My apps > your app > API access > OAuth credentials > client secret (shown once; Regenerate for a new one)"},
+    "webhook_secret": {"label": "secret", "where": "The secret you set as the webhook's secret attribute when creating it with POST /api/v2/webhooks"}
+  },
+  "api": {
+    "base_url": "https://api.outreach.io/api/v2",
+    "default_headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "errors": {
+      "code_path": "errors.0.id",
+      "scope_missing": [
+        "unauthorizedOauthScope"
+      ]
+    }
+  },
+  "pagination": {
+    "style": "next_url",
+    "next": "links.next",
+    "size_param": "page[size]",
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "scope": "connection"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "Outreach-Webhook-Signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex"
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users?page[size]=1"
+  },
+  "notes": [
+    "Scopes are resource.level (read, write, delete or all), space-separated, and not additive: prospects.write does not grant read.",
+    "The token request takes client_id and client_secret in the form body. PKCE is not documented, so it is off. Access tokens last 2 hours and refresh tokens 14 days; each refresh issues a new refresh token (use the latest). Ask for a new access token at most once a minute per user, or Outreach may answer 429. A user and app pair can hold at most 100 refresh tokens.",
+    "Development credentials are for testing only; end users need production credentials, which come after Outreach reviews the app.",
+    "Every request carries Content-Type: application/vnd.api+json (JSON:API); without it Outreach answers 415.",
+    "Lists page by cursor: follow links.next; page[size] defaults to 50. count=false skips the total count and is faster.",
+    "About 10,000 requests per hour per user; X-RateLimit-Limit, -Remaining and -Reset come with every response, and over it answers 429 (rateLimitExceeded). Errors are {errors: [{id, title, detail}]}.",
+    "Webhooks are signed in Outreach-Webhook-Signature as hex HMAC-SHA256 of the body, keyed with the secret you set on the webhook (no timestamp); without a secret there is no signature. Outreach does not retry a delivery that answers an error.",
+    "The root GET /api/v2 describes the token and organization, but its fields are not documented, so the profile records no account; verify lists one user.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List users",
+      "method": "GET",
+      "path": "/users?page[size]=50"
+    },
+    {
+      "title": "List prospects",
+      "method": "GET",
+      "path": "/prospects?page[size]=50&count=false"
+    }
+  ]
+}

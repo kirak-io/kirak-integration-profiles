@@ -1,0 +1,13 @@
+{
+  "description": "Create shipments and labels and read orders in a ShipStation account through the V2 API.",
+  "category": "commerce",
+  "tags": [
+    "shipping",
+    "fulfillment",
+    "labels"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

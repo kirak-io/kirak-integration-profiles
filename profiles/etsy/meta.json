@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage an Etsy seller's shop, listings and orders.",
+  "category": "commerce",
+  "tags": [
+    "marketplace",
+    "listings",
+    "handmade"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

@@ -321,9 +321,15 @@ Set `authorize_url` and `token_url`. Configure only what deviates from standard 
 | Token expiry sent as ISO timestamp or epoch | `"expires_at_path": "expires_at"` |
 | Custom token header (not `Authorization: Bearer`) | `"key": { "in": "header", "name": "X-Custom-Token" }` |
 | App-level access without user login | `"grants": ["authorization_code", "client_credentials"]` |
+| Vendor names the client id differently (`client_key`) | `"client_id_param": "client_key"` (authorize URL and token request bodies) |
 | Extra field on the code exchange only | `"token_params": { "expiring": "1" }` |
 | Extra field on the client credentials request only | `"client_credentials_params": { "username": "{settings.username}" }` (settings only) |
 | Scope names the instance's own host | `"scopes": { "default": ["https://{settings.environment_host}/user_impersonation"] }` (settings only) |
+| Vendor takes a registered name as `redirect_uri` (eBay's RuName) | `"redirect_uri": "{settings.runame}"` (settings only; sent on the authorize URL and the code exchange) |
+| Code comes back in another callback field | `"code_param": "spapi_oauth_code"` |
+| Authorize URL keyed by another id, without the standard fields | `"authorize_params": { "application_id": "{settings.application_id}" }`, `"authorize_omit": ["client_id", "redirect_uri", "response_type"]` |
+| Vendor sends the browser to the app's log-in URL before the callback | `"login_hop": { "next_param": "amazon_callback_uri", "next_hosts": ["amazon.com"], "pass": ["amazon_state"] }` (served at `/integrations/<name>/callback/login`) |
+| Client id and secret, or the request time, in a header on every call | `"default_headers": { "x-api-key": "{client_id}:{client_secret}", "x-amz-date": "{request_time}" }` (headers only; `{client_secret}` makes the profile use `client_secret`) |
 
 #### Private Key JWT (`private_key_jwt`)
 Used by Apple, Box, and enterprise platforms where the client signs a JWT assertion with a private key:
@@ -409,11 +415,12 @@ Rules:
 > **SSRF Protection & Token Exfiltration Prevention:**
 > Kirak checks placeholder safety statically and at runtime. A placeholder value becomes part of the target URL where user tokens are sent. Loose regexes allow malicious actors to hijack requests.
 
-#### The Four Placeholder Scopes:
+#### The Placeholder Scopes:
 1. `{settings.<name>}`: Declared in the `settings` block; configured statically by the developer in `kirak.json`.
 2. `{connect.<name>}`: Declared in the `connect` block; provided ephemerally by the client when calling `POST /integrations/<name>/connect`.
 3. `{connection.<name>}`: Declared in the `connection` block; saved permanently with the connection in Kirak's database.
 4. `{client_id}`: The client ID of the OAuth app (only permitted in URL paths, queries, or headers of `oauth2` profiles; never in hostnames).
+5. `{client_secret}` and `{request_time}`: only in `api.default_headers`. The first is the OAuth app's client secret (`oauth2` profiles only); the second is the time of each request, in UTC, ISO 8601 basic format (`20190430T123600Z`).
 
 #### The "Ephemeral Connect Bridge" Rule:
 `{connect.<name>}` exists **only during the initial authorization flow** (until code exchange). It **does not exist** when subsequent API calls, token refreshes, or revocations run.

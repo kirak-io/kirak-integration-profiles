@@ -1,0 +1,104 @@
+{
+  "profile_version": 1,
+  "name": "pagerduty",
+  "title": "PagerDuty",
+  "website": "https://www.pagerduty.com",
+  "docs_url": "https://docs.pagerduty.com/developer/oauth-functionality",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://identity.pagerduty.com/oauth/authorize",
+    "token_url": "https://identity.pagerduty.com/oauth/token",
+    "token_auth": "body",
+    "pkce": true,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "read"
+    ],
+    "known": {
+      "read": "Read everything the user can see (Classic User OAuth)",
+      "write": "Read and write everything the user can (Classic User OAuth)",
+      "incidents.read": "Read incidents (Scoped OAuth)",
+      "incidents.write": "Manage incidents (Scoped OAuth)",
+      "services.read": "Read services (Scoped OAuth)"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.pagerduty.com/users/me",
+    "id": "user.id",
+    "label": "user.email"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "client secret",
+      "where": "PagerDuty > Integrations > Developer Tools > App Registration > your app > OAuth > client secret"
+    },
+    "webhook_secret": {
+      "label": "secret",
+      "where": "Returned when the webhook subscription is created (Webhook Subscriptions API or Integrations > Generic Webhooks (v3))"
+    }
+  },
+  "api": {
+    "base_url": "https://api.pagerduty.com",
+    "default_headers": {
+      "Accept": "application/vnd.pagerduty+json;version=2"
+    },
+    "errors": {
+      "code_path": "error.code"
+    }
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "size_param": "limit",
+    "max_size": 100,
+    "more": "more"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "ratelimit-remaining",
+    "limit": "ratelimit-limit",
+    "reset": "ratelimit-reset",
+    "scope": "connection"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "X-PagerDuty-Signature",
+      "algorithm": "hmac-sha256",
+      "encoding": "hex",
+      "parts": {
+        "signature": "v1"
+      }
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/me"
+  },
+  "notes": [
+    "Classic User OAuth asks for read or write; Scoped OAuth uses per-resource scopes (incidents.read, ...) and always needs PKCE. Scopes are space-separated; an unknown scope gives a token with only openid, so check the granted scope.",
+    "The token request takes client_id and client_secret in the form body. Classic tokens last 30 days (refresh 210 days); Scoped tokens 1 day (refresh 30 days). Each refresh returns a new refresh token to store. There is no revoke endpoint.",
+    "Who connected is the user from GET /users/me (user.id, user.email), which works with user tokens only.",
+    "Lists page with limit (at most 100) and offset while more is true; offset plus limit cannot pass 10,000. The list key differs per endpoint: pass items_path to paginate().",
+    "960 requests per minute per app and user; ratelimit-limit, -remaining and -reset (seconds) come back and over it answers 429 (code 2020).",
+    "Webhooks v3 are signed in X-PagerDuty-Signature as v1=<hex HMAC-SHA256 of the body> with the subscription's secret; several v1 entries, comma-separated, allow rotation and any one may match.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/users/me"
+    },
+    {
+      "title": "List incidents",
+      "method": "GET",
+      "path": "/incidents?limit=25"
+    }
+  ]
+}

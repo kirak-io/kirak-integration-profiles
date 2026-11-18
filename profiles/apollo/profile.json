@@ -1,0 +1,89 @@
+{
+  "profile_version": 1,
+  "name": "apollo",
+  "title": "Apollo.io",
+  "website": "https://www.apollo.io",
+  "docs_url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.apollo.io/#/oauth/authorize",
+    "token_url": "https://app.apollo.io/api/v1/oauth/token",
+    "token_auth": "body",
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "read_user_profile"
+    ],
+    "known": {
+      "read_user_profile": "Read the user's profile (added by default)",
+      "app_scopes": "The app's own scopes (added by default)",
+      "contacts_search": "Search contacts",
+      "person_read": "Read people",
+      "mixed_people_api_search": "Search people",
+      "people_match": "Enrich people",
+      "opportunity_write": "Create and change deals",
+      "webhook_result_read": "Read enrichment webhook results"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.apollo.io/api/v1/users/api_profile",
+    "id": "id",
+    "label": "email"
+  },
+  "secrets": {
+    "client_secret": {"label": "client secret", "where": "Apollo > Settings > Integrations > API Keys > OAuth registration > your app > client secret (shown only when generated)"}
+  },
+  "api": {
+    "base_url": "https://api.apollo.io/api/v1",
+    "errors": {
+      "code_path": "error_details.code"
+    }
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "per_page",
+    "max_size": 100
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "retry-after",
+    "remaining": "x-minute-requests-left",
+    "limit": "x-rate-limit-minute",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users/api_profile"
+  },
+  "notes": [
+    "Apollo's authorize URL is a hash route (https://app.apollo.io/#/oauth/authorize?...), as its docs write it. OAuth apps need Apollo's approval after registration, and the user who connects needs the permission to authorize third-party apps (or the Admin or Billing and Seat Manager profile).",
+    "The token request takes client_id and client_secret in the form body. PKCE is not documented, so it is off. Access tokens last 30 days; a refresh returns a new refresh token and revokes the old tokens.",
+    "Scopes are space-separated; read_user_profile and app_scopes are always added.",
+    "The OAuth guide shows the token and api_profile calls on app.apollo.io and the API reference on api.apollo.io; the profile calls the API on api.apollo.io.",
+    "Who connected is the user from GET /users/api_profile (id, email); it costs no credits.",
+    "Limits are per team, per endpoint, by minute, hour and day, and depend on the plan (Free: 50 per minute on general endpoints). x-rate-limit-minute and x-minute-requests-left are read; hourly and daily headers exist too. A 429 carries retry-after, except a platform limit, which says to wait 60 seconds in error_details.",
+    "Errors carry error_details.code (such as AUTH.AUTHENTICATION.CREDENTIALS_MISSING); the legacy error, error_code and message fields remain until 2027-02-16.",
+    "Search endpoints page with page and per_page (people search: 100 per page, at most 500 pages); the list key differs per endpoint: pass items_path to paginate().",
+    "Apollo sends webhooks only for enrichment results, to a webhook_url given per request, with no documented signature, so the profile declares no webhooks. Apollo also takes an x-api-key header for its own users; this profile is OAuth.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/users/api_profile"
+    },
+    {
+      "title": "Search people",
+      "method": "POST",
+      "path": "/mixed_people/api_search",
+      "body": {"page": 1, "per_page": 10}
+    }
+  ]
+}

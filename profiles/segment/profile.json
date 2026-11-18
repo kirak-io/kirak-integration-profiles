@@ -1,0 +1,73 @@
+{
+  "profile_version": 1,
+  "name": "segment",
+  "title": "Segment",
+  "website": "https://segment.com",
+  "docs_url": "https://docs.segmentapis.com/tag/Authentication",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "settings": {
+    "api_host": {
+      "description": "api.segmentapis.com (US workspaces) or eu1.api.segmentapis.com (EU).",
+      "default": "api.segmentapis.com",
+      "pattern": "^(eu1\\.)?api\\.segmentapis\\.com$"
+    }
+  },
+  "secrets": {
+    "api_key": {
+      "label": "Public API token",
+      "where": "Segment > Settings > Access Management > Tokens > +Create Token > Public API token"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.api_host}",
+    "errors": {
+      "code_path": "errors.0.type"
+    }
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "pagination.cursor",
+    "next": "data.pagination.next",
+    "size_param": "pagination.count",
+    "max_size": 1000
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/"
+  },
+  "notes": [
+    "Uses a Segment Public API token for one workspace (Bearer). Segment's partner OAuth (Enable with OAuth) is legacy and closed to new apps, so it is not in this profile.",
+    "The api_host setting picks the region: api.segmentapis.com (US) or eu1.api.segmentapis.com (EU).",
+    "Lists page with pagination.count (1 to 1000, default 200 where optional) and pagination.cursor; the next cursor is data.pagination.next. Items sit under data.<resource>: pass items_path to paginate().",
+    "Limits depend on the IP, the token and the request; X-RateLimit-Remaining comes back and a 429 may carry Retry-After. Errors are {errors: [{type, message, field}]}.",
+    "verify sends the test request GET / from the getting-started guide.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Test the token",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "title": "List sources",
+      "method": "GET",
+      "path": "/sources?pagination.count=50"
+    }
+  ]
+}

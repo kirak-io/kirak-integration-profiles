@@ -1,0 +1,13 @@
+{
+  "description": "Read organizations, projects, issues and releases in a user's Sentry account.",
+  "category": "developer-tools",
+  "tags": [
+    "error-monitoring",
+    "issues",
+    "observability"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

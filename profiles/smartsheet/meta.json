@@ -1,0 +1,13 @@
+{
+  "description": "Read and edit sheets, rows and workspaces in a user's Smartsheet account.",
+  "category": "project-management",
+  "tags": [
+    "spreadsheets",
+    "work-management",
+    "sheets"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

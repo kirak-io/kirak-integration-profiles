@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage matters, contacts and activities in a law firm's Clio Manage account (US region).",
+  "category": "crm",
+  "tags": [
+    "legal",
+    "practice-management",
+    "matters"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

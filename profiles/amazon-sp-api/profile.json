@@ -1,0 +1,158 @@
+{
+  "profile_version": 1,
+  "name": "amazon-sp-api",
+  "title": "Amazon Selling Partner API",
+  "website": "https://sellercentral.amazon.com",
+  "docs_url": "https://developer-docs.amazon.com/sp-api/docs/website-authorization-workflow",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://{settings.seller_central_host}/apps/authorize/consent",
+    "authorize_params": {
+      "application_id": "{settings.application_id}"
+    },
+    "authorize_omit": [
+      "client_id",
+      "redirect_uri",
+      "response_type"
+    ],
+    "scope_param": false,
+    "code_param": "spapi_oauth_code",
+    "login_hop": {
+      "next_param": "amazon_callback_uri",
+      "next_hosts": [
+        "amazon.com",
+        "*.amazon.com",
+        "amazon.ca",
+        "*.amazon.ca",
+        "amazon.com.mx",
+        "*.amazon.com.mx",
+        "amazon.com.br",
+        "*.amazon.com.br",
+        "amazon.ie",
+        "*.amazon.ie",
+        "amazon.com.be",
+        "*.amazon.com.be",
+        "amazon.nl",
+        "*.amazon.nl",
+        "amazon.se",
+        "*.amazon.se",
+        "amazon.co.za",
+        "*.amazon.co.za",
+        "amazon.pl",
+        "*.amazon.pl",
+        "amazon.eg",
+        "*.amazon.eg",
+        "amazon.com.tr",
+        "*.amazon.com.tr",
+        "amazon.sa",
+        "*.amazon.sa",
+        "amazon.ae",
+        "*.amazon.ae",
+        "amazon.in",
+        "*.amazon.in",
+        "amazon.sg",
+        "*.amazon.sg",
+        "amazon.com.au",
+        "*.amazon.com.au",
+        "amazon.co.jp",
+        "*.amazon.co.jp"
+      ],
+      "pass": [
+        "amazon_state",
+        "version"
+      ]
+    },
+    "token_url": "https://api.amazon.com/auth/o2/token",
+    "token_auth": "body",
+    "pkce": false,
+    "refresh_token_lifetime_days": 365,
+    "key": {
+      "in": "header",
+      "name": "x-amz-access-token"
+    }
+  },
+  "settings": {
+    "application_id": {
+      "description": "The app's application id from Solution Provider Portal, such as amzn1.sellerapps.app.2eca283f-....",
+      "pattern": "^amzn1\\.sellerapps\\.app\\.[A-Za-z0-9-]{1,64}$"
+    },
+    "seller_central_host": {
+      "description": "The Seller Central host of the sellers' Amazon store, such as sellercentral.amazon.com or sellercentral-europe.amazon.com.",
+      "default": "sellercentral.amazon.com",
+      "pattern": "^sellercentral(-europe)?\\.amazon\\.(com|ca|com\\.mx|com\\.br|ie|com\\.be|nl|se|co\\.za|pl|eg|com\\.tr|sa|ae|in|sg|com\\.au|co\\.jp)$"
+    },
+    "api_host": {
+      "description": "The SP-API endpoint of that store's region: sellingpartnerapi-na (North America and Brazil), -eu (Europe, Middle East, Africa and India) or -fe (Singapore, Australia and Japan).",
+      "default": "sellingpartnerapi-na.amazon.com",
+      "pattern": "^sellingpartnerapi-(na|eu|fe)\\.amazon\\.com$"
+    },
+    "user_agent": {
+      "description": "Your app's name, version and language, sent as User-Agent as the SP-API requires: My Selling Tool/2.0 (Language=Python).",
+      "pattern": "^[A-Za-z0-9 ._'@:;/+()=-]{3,500}$"
+    }
+  },
+  "scopes": {
+    "default": [],
+    "known": {}
+  },
+  "connection": {
+    "selling_partner_id": {
+      "from": "callback",
+      "key": "selling_partner_id",
+      "pattern": "^[A-Za-z0-9]{1,64}$"
+    }
+  },
+  "account": {
+    "from": "connection",
+    "id": "selling_partner_id"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "LWA client secret",
+      "where": "Solution Provider Portal > Develop Apps > your app > LWA credentials > View > Client secret"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.api_host}",
+    "default_headers": {
+      "User-Agent": "{settings.user_agent}",
+      "x-amz-date": "{request_time}"
+    },
+    "errors": {
+      "code_path": "errors.0.code"
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/sellers/v1/marketplaceParticipations"
+  },
+  "notes": [
+    "The website authorization workflow for a public seller app. The consent URL is the Seller Central host's /apps/authorize/consent with the application id and the state only (authorize_params and authorize_omit); version=beta can be added in kirak.json's authorize_params to authorize a Draft app.",
+    "After consent Amazon calls the app's log-in URI with amazon_callback_uri, amazon_state and selling_partner_id. Kirak serves it at /integrations/amazon-sp-api/callback/login (auth.login_hop) and sends the browser back to amazon_callback_uri, which must be https on an Amazon store domain, with amazon_state, the state and redirect_uri. Amazon then calls the callback with state, selling_partner_id and the code in spapi_oauth_code (auth.code_param).",
+    "Authorizations started from the Selling Partner Appstore, which carry no state Kirak sent, are not supported; sellers start from the app.",
+    "The code lasts five minutes and the whole flow ten. The token endpoint is Login with Amazon's (api.amazon.com/auth/o2/token), with the client id and secret in the body. Access tokens last 1 hour, refresh tokens 365 days: sellers reauthorize yearly.",
+    "There are no scopes: the roles the app was registered with apply. A role added later needs the seller to reauthorize.",
+    "Calls go to the region's endpoint (api_host) with the access token in x-amz-access-token, a User-Agent with the app's name, version and language, and x-amz-date (filled on each call). Restricted operations that return personal data need a restricted data token from the Tokens API instead, which this profile does not get.",
+    "Who connected is the selling_partner_id from the callback.",
+    "Rate limits are per operation (usage plans) per selling partner and app; over it answers 429, and x-amzn-RateLimit-Limit gives the rate applied. Errors are {errors: [{code, message, details}]}; an expired token and a missing role both answer 403.",
+    "Written from the vendor docs on 2026-11-18; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Marketplaces the seller sells in",
+      "method": "GET",
+      "path": "/sellers/v1/marketplaceParticipations"
+    },
+    {
+      "title": "Orders in a marketplace",
+      "method": "GET",
+      "path": "/orders/v0/orders?MarketplaceIds=ATVPDKIKX0DER&CreatedAfter=2026-01-01T00:00:00Z"
+    }
+  ]
+}

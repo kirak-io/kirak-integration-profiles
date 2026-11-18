@@ -1,0 +1,13 @@
+{
+  "description": "Query events, funnels and user profiles in a Mixpanel project with a service account.",
+  "category": "analytics",
+  "tags": [
+    "product-analytics",
+    "events",
+    "funnels"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

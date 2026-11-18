@@ -1,0 +1,59 @@
+{
+  "profile_version": 1,
+  "name": "mixpanel",
+  "title": "Mixpanel",
+  "website": "https://mixpanel.com",
+  "docs_url": "https://docs.mixpanel.com/reference/service-accounts",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "basic",
+      "username": "{settings.service_account_username}"
+    }
+  },
+  "settings": {
+    "service_account_username": {
+      "description": "The service account's username.",
+      "pattern": "^[A-Za-z0-9._@+-]{1,200}$"
+    },
+    "api_host": {
+      "description": "mixpanel.com (US), eu.mixpanel.com (EU) or in.mixpanel.com (India), matching the project's data residency.",
+      "default": "mixpanel.com",
+      "pattern": "^((eu|in)\\.)?mixpanel\\.com$"
+    }
+  },
+  "secrets": {
+    "api_key": {
+      "label": "secret",
+      "where": "Mixpanel > Organization settings > Service Accounts > new service account > secret (shown once)"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.api_host}/api"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/app/me"
+  },
+  "notes": [
+    "Uses a service account (HTTP Basic: username and secret). The Query API and most others need a project_id query parameter; pass it on those calls.",
+    "The api_host setting picks the residency for the Query and app APIs (mixpanel.com, eu.mixpanel.com, in.mixpanel.com). Ingestion (api.mixpanel.com and regional variants) and raw export (data.mixpanel.com) are other hosts, not in this profile's base URL.",
+    "Query API: 5 concurrent queries and 60 per hour per project; over it answers 429 with no Retry-After (Mixpanel suggests backoff from 2 seconds).",
+    "verify calls GET /api/app/me; its response fields are not documented, so the profile records no account. Partner OAuth is not documented.",
+    "Cohort sync webhooks are outbound to your URL with optional Basic auth and no signature, so the profile declares none.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Check the service account",
+      "method": "GET",
+      "path": "/app/me"
+    }
+  ]
+}

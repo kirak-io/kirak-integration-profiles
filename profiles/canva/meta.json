@@ -1,0 +1,13 @@
+{
+  "description": "Read and create designs, assets and folders in a user's Canva account.",
+  "category": "content",
+  "tags": [
+    "design",
+    "assets",
+    "creative"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

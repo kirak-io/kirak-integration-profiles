@@ -1,0 +1,13 @@
+{
+  "description": "Read and edit boards and their items in a user's Miro team.",
+  "category": "workspace",
+  "tags": [
+    "whiteboard",
+    "collaboration",
+    "boards"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

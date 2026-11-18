@@ -1,0 +1,79 @@
+{
+  "profile_version": 1,
+  "name": "pandadoc",
+  "title": "PandaDoc",
+  "website": "https://www.pandadoc.com",
+  "docs_url": "https://developers.pandadoc.com/reference/authentication-process",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.pandadoc.com/oauth2/authorize",
+    "token_url": "https://api.pandadoc.com/oauth2/access_token",
+    "token_auth": "body",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "read"
+    ],
+    "known": {
+      "read": "View templates and document details",
+      "write": "Create, send, delete and download documents"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.pandadoc.com/public/v1/members/current",
+    "id": "user_id",
+    "label": "email"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "client secret",
+      "where": "PandaDoc Developer Dashboard (Settings > API > Configuration) > your application > client secret"
+    }
+  },
+  "api": {
+    "base_url": "https://api.pandadoc.com/public/v1",
+    "errors": {
+      "code_path": "type"
+    }
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "count",
+    "max_size": 100,
+    "items_path": "results"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/members/current"
+  },
+  "notes": [
+    "OAuth apps need production API access (sandbox keys work for testing). The token request takes client_id and client_secret in the form body; PKCE is not documented, so it is off.",
+    "Scopes are read and write, space-separated (read+write is marked deprecated). Access tokens last a year (expires_in 31535999); a refresh returns a new pair.",
+    "Who connected is the member from GET /public/v1/members/current (user_id, email).",
+    "Lists such as documents page with page (from 1) and count (default 50, at most 100); items are under results.",
+    "Limits are per user per endpoint over a sliding minute (document details 600, list 2000, downloads 100; sandbox 10); over it answers 429 {type: throttled}. Errors are {type, detail}.",
+    "Webhooks are not declared: PandaDoc puts the signature in a signature query parameter (hex HMAC-SHA256 of the raw body with the shared key), which Kirak does not read. PandaDoc also takes 'Authorization: API-Key <key>' (legacy); this profile is OAuth.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected member",
+      "method": "GET",
+      "path": "/members/current"
+    },
+    {
+      "title": "List documents",
+      "method": "GET",
+      "path": "/documents?count=50"
+    }
+  ]
+}

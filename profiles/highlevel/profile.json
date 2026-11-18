@@ -1,0 +1,57 @@
+{
+  "profile_version": 1,
+  "name": "highlevel",
+  "title": "HighLevel",
+  "website": "https://www.gohighlevel.com",
+  "docs_url": "https://help.gohighlevel.com/support/solutions/articles/155000003054-private-integrations-everything-you-need-to-know",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "secrets": {
+    "api_key": {"label": "Private Integration Token", "where": "HighLevel > Settings > Private Integrations > Create New Integration > Private Integration Token (shown once)"}
+  },
+  "api": {
+    "base_url": "https://services.leadconnectorhq.com",
+    "default_headers": {
+      "Version": "v3"
+    }
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Max",
+    "scope": "integration"
+  },
+  "notes": [
+    "Uses a Private Integration Token (PIT), made at agency or sub-account level with the scopes it needs (up to 20 per level). It stays valid until rotated or revoked; a scheduled rotation keeps the old token working for seven days. HighLevel recommends rotating every 90 days.",
+    "HighLevel's marketplace apps use OAuth instead, but the authorize (install) URL is copied from each app's Auth page and its host is not documented, so this profile uses a PIT.",
+    "Calls go to https://services.leadconnectorhq.com with 'Authorization: Bearer <token>' and the Version header; the profile sends Version v3, the latest the API documents.",
+    "Access also depends on the plan, the token's scopes and the account's permissions; some endpoints (Create Sub-Account, Enable SaaS) need a higher plan.",
+    "100 requests per 10 seconds and 200,000 per day per app and location or company. X-RateLimit-Max and -Remaining are the 10-second window; X-RateLimit-Daily-Remaining and X-RateLimit-Daily-Reset (milliseconds) the day. A 429 carries no Retry-After: wait 10 seconds, or the daily reset when the day's budget is spent.",
+    "Errors are {statusCode, message} (with error on 401, 403 and 422).",
+    "Pagination differs per endpoint (Search Contacts: page and pageLimit in the body, or searchAfter), so the profile declares none.",
+    "Webhooks are not declared: HighLevel signs them with Ed25519 in X-GHL-Signature as base64, and Kirak's public_key check reads hex.",
+    "No identity call that works without a known user or location id is documented, so the profile has no verify request.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Get a user",
+      "method": "GET",
+      "path": "/users/{userId}"
+    },
+    {
+      "title": "Search contacts",
+      "method": "POST",
+      "path": "/contacts/search",
+      "body": {"locationId": "{locationId}", "pageLimit": 20}
+    }
+  ]
+}

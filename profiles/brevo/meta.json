@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage contacts, CRM data and campaigns in a customer's Brevo account through its API.",
+  "category": "marketing",
+  "tags": [
+    "email-marketing",
+    "contacts",
+    "campaigns"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

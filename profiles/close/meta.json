@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage leads, contacts, opportunities and activities in a user's Close organization.",
+  "category": "crm",
+  "tags": [
+    "pipeline",
+    "sales",
+    "leads"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

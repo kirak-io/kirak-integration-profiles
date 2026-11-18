@@ -1,0 +1,77 @@
+{
+  "profile_version": 1,
+  "name": "sentry",
+  "title": "Sentry",
+  "website": "https://sentry.io",
+  "docs_url": "https://docs.sentry.io/api/auth/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://sentry.io/oauth/authorize/",
+    "token_url": "https://sentry.io/oauth/token/",
+    "token_auth": "body",
+    "pkce": true
+  },
+  "scopes": {
+    "default": [
+      "org:read"
+    ],
+    "known": {
+      "org:read": "Read organizations",
+      "project:read": "Read projects",
+      "project:write": "Change projects",
+      "project:releases": "Manage releases",
+      "team:read": "Read teams",
+      "member:read": "Read members",
+      "event:read": "Read issues and events",
+      "event:write": "Update issues",
+      "event:admin": "Delete issues"
+    }
+  },
+  "account": {
+    "from": "token",
+    "id": "user.id",
+    "label": "user.email"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "client secret",
+      "where": "Sentry > Settings > Developer Settings > your application > client secret"
+    }
+  },
+  "api": {
+    "base_url": "https://sentry.io/api/0"
+  },
+  "pagination": {
+    "style": "link_header"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "X-Sentry-Rate-Limit-Remaining",
+    "limit": "X-Sentry-Rate-Limit-Limit",
+    "reset_epoch": "X-Sentry-Rate-Limit-Reset",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/organizations/"
+  },
+  "notes": [
+    "Uses Sentry's OAuth authorization code flow with PKCE (S256); access tokens last 30 days and come with a refresh token. Where OAuth applications for this flow are registered is not stated on the pages read. Sentry's public integrations use a separate install flow with 8-hour tokens, not covered here.",
+    "Scopes are space-separated (org:read, project:read, event:read, ...).",
+    "Who connected is the user in the token response (user.id, user.email). GET /api/0/organizations/ returns only the connected organization for OAuth tokens.",
+    "Calls go to sentry.io; organizations also have regional hosts (us.sentry.io, de.sentry.io) that the profile does not use.",
+    "Lists page with the Link header; Sentry marks the last page with results=\"false\" on rel=next, which Kirak's Link paging does not read, so it stops on an empty page instead.",
+    "Limits are per caller and endpoint; X-Sentry-Rate-Limit-Limit, -Remaining and -Reset (UTC epoch seconds) come with every response.",
+    "Webhooks are not declared: they belong to Sentry integration platform apps and are signed with that integration's client secret (Sentry-Hook-Signature, hex HMAC-SHA256 of the body).",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected organization",
+      "method": "GET",
+      "path": "/organizations/"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage incidents, services and schedules in a PagerDuty account and receive signed webhooks.",
+  "category": "developer-tools",
+  "tags": [
+    "incidents",
+    "on-call",
+    "alerting"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

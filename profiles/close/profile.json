@@ -1,0 +1,78 @@
+{
+  "profile_version": 1,
+  "name": "close",
+  "title": "Close",
+  "website": "https://www.close.com",
+  "docs_url": "https://developer.close.com/api/overview/oauth-authentication",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.close.com/oauth2/authorize/",
+    "token_url": "https://api.close.com/oauth2/token/",
+    "revoke_url": "https://api.close.com/oauth2/revoke/",
+    "revoke": {
+      "method": "POST",
+      "client_auth": "body",
+      "format": "form",
+      "token_param": "token",
+      "token": "refresh"
+    },
+    "token_auth": "body",
+    "pkce": false,
+    "scope_param": false,
+    "refresh_rotates": true
+  },
+  "account": {
+    "from": "token",
+    "id": "user_id"
+  },
+  "secrets": {
+    "client_secret": {"label": "Client Secret", "where": "Close > Settings > Developer > OAuth Apps > your app > Client Secret"}
+  },
+  "api": {
+    "base_url": "https://api.close.com/api/v1"
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "_skip",
+    "size_param": "_limit",
+    "items_path": "data",
+    "more": "has_more"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "retry-after",
+    "remaining": {"header": "RateLimit", "pattern": "remaining=(\\d+)"},
+    "limit": {"header": "RateLimit", "pattern": "limit=(\\d+)"},
+    "reset": {"header": "RateLimit", "pattern": "reset=(\\d+)"},
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/me/"
+  },
+  "notes": [
+    "Every Close OAuth app gets all.full_access offline_access; the authorize request carries no scope. New apps are private (only your own organization can authorize them) until Close publishes them.",
+    "The token request takes client_id and client_secret in the form body. PKCE is not documented, so it is off. Access tokens last expires_in seconds (3600 in the sample); each refresh returns a new refresh token and revokes the old one.",
+    "Revoking posts the refresh token to /oauth2/revoke/ with the client id and secret.",
+    "Who connected is the token response's user_id (organization_id is there too); the fields of GET /me/ are not documented.",
+    "Most lists page with _skip and _limit (100 by default; the maximum depends on the endpoint) and say has_more; items are under data. _skip is capped (35,000 for some organizations).",
+    "Limits are per endpoint group, per API key and three times that per organization. The RateLimit header reads limit=, remaining= and reset= (seconds); a 429 carries retry-after.",
+    "Webhooks are not declared: close-sig-hash is hex HMAC-SHA256 of close-sig-timestamp followed by the raw body, but its key is the subscription's signature_key decoded from hex, which Kirak's secret encodings (text, base64) do not cover.",
+    "Close also takes an API key as the HTTP Basic user name with an empty password; this profile is OAuth.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/me/"
+    },
+    {
+      "title": "List leads",
+      "method": "GET",
+      "path": "/lead/?_limit=100"
+    }
+  ]
+}

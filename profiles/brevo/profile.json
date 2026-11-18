@@ -1,0 +1,87 @@
+{
+  "profile_version": 1,
+  "name": "brevo",
+  "title": "Brevo",
+  "website": "https://www.brevo.com",
+  "docs_url": "https://developers.brevo.com/docs/oauth-integration-guide",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://oauth.brevo.com/realms/partner/oauth/authorize",
+    "token_url": "https://oauth.brevo.com/realms/partner/oauth/token",
+    "token_auth": "body",
+    "pkce": false,
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "contacts:read"
+    ],
+    "known": {
+      "contacts:read": "Read contacts",
+      "contacts:write": "Create and change contacts (no read)",
+      "crm:read": "Read CRM data",
+      "crm:write": "Create and change CRM data",
+      "campaigns.email:read": "Read email campaigns",
+      "transactional.email:write": "Send transactional email"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.brevo.com/v3/account",
+    "id": "organization_id",
+    "label": "companyName"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "client secret",
+      "where": "Brevo > your private OAuth app > client secret"
+    }
+  },
+  "api": {
+    "base_url": "https://api.brevo.com/v3",
+    "errors": {
+      "code_path": "code"
+    }
+  },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "size_param": "limit"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "x-sib-ratelimit-remaining",
+    "limit": "x-sib-ratelimit-limit",
+    "reset": "x-sib-ratelimit-reset",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/account"
+  },
+  "notes": [
+    "This profile is for using a customer's Brevo account through its API (contacts, CRM, campaigns). Sending the app's own email and SMS through Brevo is the notifications module's job, not this profile's.",
+    "OAuth apps: the token request takes client_id and client_secret in the form body (private apps; public apps use PKCE without a secret). Access tokens last 1 hour and refresh tokens 30 days; a refresh may return a new refresh token, which replaces the old one. Public apps need Brevo's review before other accounts can authorize them.",
+    "Scopes are {resource}:read or :write, space-separated; write does not imply read.",
+    "Who connected is the organization from GET /v3/account (organization_id, companyName).",
+    "Lists page with limit and offset (from 0); the defaults and maximum depend on the endpoint (contacts: 50, at most 1000). The list key differs per endpoint (contacts, ...): pass items_path to paginate().",
+    "Limits depend on the endpoint and plan (all other endpoints: 100 per hour on the general tier); x-sib-ratelimit-limit, -remaining and -reset come with every response, and over it answers 429.",
+    "Errors are {code, message}.",
+    "Webhooks are not declared: Brevo does not sign them (it offers IP allowlisting, Basic auth in the URL, a bearer token or custom headers).",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected account",
+      "method": "GET",
+      "path": "/account"
+    },
+    {
+      "title": "List contacts",
+      "method": "GET",
+      "path": "/contacts?limit=50&offset=0"
+    }
+  ]
+}

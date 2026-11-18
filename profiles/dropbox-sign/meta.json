@@ -1,0 +1,13 @@
+{
+  "description": "Send documents for e-signature and track signature requests in a user's Dropbox Sign account.",
+  "category": "content",
+  "tags": [
+    "e-signature",
+    "documents",
+    "hellosign"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

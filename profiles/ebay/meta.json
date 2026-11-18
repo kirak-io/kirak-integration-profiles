@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage a seller's eBay listings, inventory and orders.",
+  "category": "commerce",
+  "tags": [
+    "marketplace",
+    "listings",
+    "orders"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage prospects, accounts, sequences and tasks in a user's Outreach organization and receive signed webhooks.",
+  "category": "crm",
+  "tags": [
+    "sales-engagement",
+    "prospects",
+    "sequences"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

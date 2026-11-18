@@ -1,0 +1,13 @@
+{
+  "description": "Manage a user's Facebook Pages, linked Instagram professional accounts and ads through Facebook Login and the Graph API.",
+  "category": "social",
+  "tags": [
+    "facebook",
+    "instagram",
+    "ads"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

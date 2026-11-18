@@ -1,0 +1,13 @@
+{
+  "description": "Read a user's Apollo.io profile and search and enrich people and companies through OAuth.",
+  "category": "crm",
+  "tags": [
+    "sales",
+    "prospecting",
+    "enrichment"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

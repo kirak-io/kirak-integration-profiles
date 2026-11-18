@@ -1,0 +1,84 @@
+{
+  "profile_version": 1,
+  "name": "salesloft",
+  "title": "Salesloft",
+  "website": "https://salesloft.com",
+  "docs_url": "https://developers.salesloft.com/docs/platform/api-basics/oauth-authentication/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://accounts.salesloft.com/oauth/authorize",
+    "token_url": "https://accounts.salesloft.com/oauth/token",
+    "token_auth": "body",
+    "token_format": "json",
+    "pkce": false,
+    "scope_param": false,
+    "refresh_rotates": true
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.salesloft.com/v2/me",
+    "id": "data.id",
+    "label": "{data.name} ({data.email})"
+  },
+  "secrets": {
+    "client_secret": {"label": "Secret(Client Secret)", "where": "accounts.salesloft.com > Your Applications > OAuth Applications > your app > Secret(Client Secret)"},
+    "webhook_secret": {"label": "callback_token", "where": "The webhook subscription's callback_token"}
+  },
+  "api": {
+    "base_url": "https://api.salesloft.com/v2",
+    "default_headers": {
+      "Accept": "application/json"
+    }
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "per_page",
+    "max_size": 100,
+    "items_path": "data"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "remaining": "x-ratelimit-remaining-minute",
+    "scope": "integration"
+  },
+  "webhooks": {
+    "secret": "webhook_secret",
+    "signature": {
+      "header": "x-salesloft-signature",
+      "algorithm": "hmac-sha1",
+      "encoding": "hex"
+    },
+    "event": {
+      "header": "x-salesloft-event"
+    }
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/me"
+  },
+  "notes": [
+    "Scopes are chosen on the OAuth application, not asked for in the authorize request, so the profile sends no scope. Partner apps must use OAuth; Salesloft does not approve partner apps that use API keys.",
+    "The token request is JSON with client_id and client_secret in the body. PKCE is not documented, so it is off. Access tokens last 2 hours (expires_in 7200); each refresh returns a new refresh token and revokes the old ones.",
+    "Who connected is the user from GET /v2/me (id, name, email). The docs say responses carry their data under data; the reference's example shows the fields alone, so data.id is not confirmed against a live account.",
+    "Lists page with page (from 1) and per_page (1 to 100, usually 25 by default); metadata says next_page, null on the last page. Pages past 100 cost more against the rate limit.",
+    "600 cost per minute per team, each call costing 1 by default; x-ratelimit-remaining-minute and x-ratelimit-endpoint-cost come back. The 429 body and Retry-After are not documented.",
+    "403 and 404 answer {error}; 422 answers {errors: {field: [messages]}}.",
+    "Webhooks are signed in x-salesloft-signature as hex HMAC-SHA1 of the body, keyed with the subscription's callback_token; the event name is in x-salesloft-event. Where the callback_token is set or read is not documented. A failing delivery is retried three times, 15 seconds apart.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected user",
+      "method": "GET",
+      "path": "/me"
+    },
+    {
+      "title": "The user's team",
+      "method": "GET",
+      "path": "/team"
+    }
+  ]
+}

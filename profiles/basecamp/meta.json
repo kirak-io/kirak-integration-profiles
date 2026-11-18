@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage projects, to-dos and messages in a user's Basecamp accounts.",
+  "category": "project-management",
+  "tags": [
+    "projects",
+    "to-dos",
+    "37signals"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

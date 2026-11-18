@@ -1,0 +1,89 @@
+{
+  "profile_version": 1,
+  "name": "basecamp",
+  "title": "Basecamp",
+  "website": "https://basecamp.com",
+  "docs_url": "https://github.com/basecamp/bc-api/blob/master/sections/authentication.md",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://launchpad.37signals.com/authorization/new",
+    "token_url": "https://launchpad.37signals.com/authorization/token",
+    "token_auth": "body",
+    "pkce": false,
+    "scope_param": false
+  },
+  "settings": {
+    "user_agent": {
+      "description": "Your app's name and a link or email, sent as User-Agent as Basecamp requires: My App (dev@example.com).",
+      "pattern": "^[A-Za-z0-9 ._'@:/+()-]{3,200}$"
+    }
+  },
+  "sites": {
+    "url": "https://launchpad.37signals.com/authorization.json",
+    "items_path": "accounts",
+    "id": "id",
+    "label": "name",
+    "where": {
+      "product": "bc3"
+    }
+  },
+  "connection": {
+    "account_href": {
+      "from": "site",
+      "path": "href",
+      "pattern": "^https://3\\.basecampapi\\.com/[0-9]{1,20}$"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://launchpad.37signals.com/authorization.json",
+    "id": "identity.id",
+    "label": "identity.email_address"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "client_secret",
+      "where": "37signals Launchpad > Integrations (launchpad.37signals.com/integrations) > your app > client_secret"
+    }
+  },
+  "api": {
+    "base_url": "{connection.account_href}",
+    "default_headers": {
+      "User-Agent": "{settings.user_agent}"
+    },
+    "allowed_hosts": [
+      "launchpad.37signals.com"
+    ]
+  },
+  "pagination": {
+    "style": "link_header"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/projects.json"
+  },
+  "notes": [
+    "Basecamp (4 and 5, product bc3) through 37signals Launchpad. The token request takes client_id and client_secret (the docs do not say query or body; Kirak sends the body). PKCE and scopes are not documented.",
+    "Access tokens last 2 weeks; a refresh (grant_type refresh_token) returns a new pair.",
+    "The connection lists the user's Basecamp accounts (product bc3) from authorization.json as its sites; calls go to the active account's href (https://3.basecampapi.com/<account id>).",
+    "Every request needs a User-Agent naming the app and a link or email, or Basecamp answers 400; set it in the user_agent setting. POSTs need Content-Type: application/json; charset=utf-8.",
+    "Who connected is the Launchpad identity (identity.id, email_address); Basecamp says not to use it to identify people inside Basecamp.",
+    "Lists page with the Link header (rel=next); X-Total-Count gives the total. Limits change dynamically (about 50 requests per 10 seconds per IP); over them answers 429 with Retry-After.",
+    "Webhooks are not declared: Basecamp does not sign them.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List projects",
+      "method": "GET",
+      "path": "/projects.json"
+    }
+  ]
+}

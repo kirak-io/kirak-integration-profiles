@@ -1,0 +1,13 @@
+{
+  "description": "Read a user's TikTok profile and videos and post content for them through Login Kit.",
+  "category": "social",
+  "tags": [
+    "video",
+    "creators",
+    "content-posting"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

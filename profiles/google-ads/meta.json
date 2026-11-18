@@ -1,0 +1,13 @@
+{
+  "description": "Report on and manage campaigns in a user's Google Ads accounts through the Google Ads API.",
+  "category": "marketing",
+  "tags": [
+    "advertising",
+    "ppc",
+    "google"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

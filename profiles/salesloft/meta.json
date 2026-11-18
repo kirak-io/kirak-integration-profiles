@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage people, cadences, calls and activities in a user's Salesloft team and receive signed webhooks.",
+  "category": "crm",
+  "tags": [
+    "sales-engagement",
+    "cadences",
+    "calls"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

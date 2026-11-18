@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage contacts, accounts and deals in a Freshsales (Freshworks CRM) account with an API key.",
+  "category": "crm",
+  "tags": [
+    "pipeline",
+    "sales",
+    "freshworks"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

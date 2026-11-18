@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage projects, work items, repos and pipelines in an Azure DevOps organization.",
+  "category": "developer-tools",
+  "tags": [
+    "devops",
+    "work-items",
+    "microsoft"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

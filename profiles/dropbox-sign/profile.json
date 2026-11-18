@@ -1,0 +1,76 @@
+{
+  "profile_version": 1,
+  "name": "dropbox-sign",
+  "title": "Dropbox Sign",
+  "website": "https://sign.dropbox.com",
+  "docs_url": "https://developers.hellosign.com/docs/oauth/walkthrough/",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.hellosign.com/oauth/authorize",
+    "token_url": "https://app.hellosign.com/oauth/token",
+    "refresh_url": "https://app.hellosign.com/oauth/token?refresh",
+    "token_auth": "body",
+    "pkce": false,
+    "scope_param": false
+  },
+  "account": {
+    "from": "request",
+    "url": "https://api.hellosign.com/v3/account",
+    "id": "account.account_id",
+    "label": "account.email_address"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "secret",
+      "where": "Dropbox Sign > API Settings > your API app > secret (the app's client secret)"
+    }
+  },
+  "api": {
+    "base_url": "https://api.hellosign.com/v3",
+    "errors": {
+      "code_path": "error.error_name",
+      "token_invalid": [
+        "unauthorized"
+      ]
+    }
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "page_size",
+    "max_size": 100
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "reset_epoch": "X-Ratelimit-Reset",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/account"
+  },
+  "notes": [
+    "Scopes (basic_account_info, request_signature, account_access, signature_request_access, template_access, team_access, api_app_access) are set on the API app, not asked for in the authorize request. Changing them removes existing authorizations.",
+    "The app must be approved for production before other users can authorize it. The token request takes client_id and client_secret in the body; PKCE is not documented, so it is off.",
+    "Access tokens last about an hour (expires_in is read; one sample shows 86400). Refresh posts to /oauth/token?refresh with grant_type refresh_token.",
+    "Who connected is the account from GET /v3/account (account_id, email_address).",
+    "Lists page with page and page_size (1 to 100, default 20); list_info gives num_pages.",
+    "Over the limit answers 429 (exceeded_rate) with X-Ratelimit-Reset (Unix time) and no Retry-After. Errors are {error: {error_msg, error_name}}.",
+    "Events are not declared: Dropbox Sign posts them as multipart form data with the event JSON in a json field, signs event_time and event_type with the API key (event_hash), and expects the reply 'Hello API Event Received'; Kirak does not handle that format.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "The connected account",
+      "method": "GET",
+      "path": "/account"
+    },
+    {
+      "title": "List signature requests",
+      "method": "GET",
+      "path": "/signature_request/list?page=1&page_size=20"
+    }
+  ]
+}

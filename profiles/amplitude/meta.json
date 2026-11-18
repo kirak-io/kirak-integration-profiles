@@ -1,0 +1,13 @@
+{
+  "description": "Query charts, user activity and raw event exports in an Amplitude project.",
+  "category": "analytics",
+  "tags": [
+    "product-analytics",
+    "events",
+    "export"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "profile_version": 1,
+  "name": "customerio",
+  "title": "Customer.io",
+  "website": "https://customer.io",
+  "docs_url": "https://docs.customer.io/integrations/api/app/",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "settings": {
+    "api_host": {
+      "description": "api.customer.io for a US account, api-eu.customer.io for an EU account.",
+      "default": "api.customer.io",
+      "pattern": "^api(-eu)?\\.customer\\.io$"
+    }
+  },
+  "secrets": {
+    "api_key": {
+      "label": "Private API key",
+      "where": "Customer.io > Account Settings > API Credentials > Create API key > Private API key (sk_..., shown once)"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.api_host}/v1"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "start",
+    "next": "next",
+    "size_param": "limit"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/workspaces"
+  },
+  "notes": [
+    "Uses the App API with a private key (sk_us_... or sk_eu_...) as a Bearer token; new App API keys can no longer be made, and private keys replace them. Public keys (pk_) cannot call the App API.",
+    "The api_host setting picks the region: api.customer.io (US) or api-eu.customer.io (EU); the key's second part names its region.",
+    "Lists page by a start token: pass the response's next back as start. limit's default and maximum vary by endpoint.",
+    "10 requests per second (5 for some Design Studio calls, and 1 per 10 seconds for API-triggered broadcasts); over it answers 429 with Retry-After in seconds.",
+    "verify lists the workspaces (GET /v1/workspaces).",
+    "Reporting webhooks are not declared: x-cio-signature is HMAC-SHA256 of v0:<x-cio-timestamp>:<body> with the signing key, but its encoding (hex or base64) is not documented.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List workspaces",
+      "method": "GET",
+      "path": "/workspaces"
+    }
+  ]
+}

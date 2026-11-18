@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage profiles, lists, campaigns and events in a Klaviyo account and receive signed system webhooks.",
+  "category": "marketing",
+  "tags": [
+    "email-marketing",
+    "sms",
+    "ecommerce-marketing"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

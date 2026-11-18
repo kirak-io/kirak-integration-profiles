@@ -1,0 +1,77 @@
+{
+  "profile_version": 1,
+  "name": "gong",
+  "title": "Gong",
+  "website": "https://www.gong.io",
+  "docs_url": "https://help.gong.io/docs/create-an-app-for-gong",
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://app.gong.io/oauth2/authorize",
+    "token_url": "https://app.gong.io/oauth2/generate-customer-token",
+    "token_auth": "basic",
+    "pkce": false
+  },
+  "scopes": {
+    "default": [
+      "api:users:read"
+    ],
+    "known": {
+      "api:users:read": "Read users",
+      "api:calls:read:basic": "Read basic call data",
+      "api:calls:create": "Create calls"
+    }
+  },
+  "connection": {
+    "api_base_url": {
+      "from": "token",
+      "path": "api_base_url_for_customer",
+      "pattern": "^https://[a-z0-9][a-z0-9-]{0,62}\\.api\\.gong\\.io$"
+    }
+  },
+  "secrets": {
+    "client_secret": {"label": "Client Secret", "where": "Gong Admin center > Settings > API (Ecosystem) > Integrations > your integration > Client Secret"}
+  },
+  "api": {
+    "base_url": "{connection.api_base_url}/v2"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "cursor",
+    "next": "records.cursor"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/users"
+  },
+  "notes": [
+    "Gong authorizes once per company, not per user: a technical admin of the customer's Gong account runs the connect. Apps are built on a developer instance requested through Gong's partner form.",
+    "Each customer has its own API host, returned as api_base_url_for_customer in the token response (such as https://company-17.api.gong.io); calls go there.",
+    "The token endpoint (generate-customer-token, for the code and refresh grants) takes the client id and secret as HTTP Basic. PKCE is not documented, so it is off.",
+    "Access tokens last 1 day by default (the docs' sample expires_in, 525600, does not match that in seconds). A refresh returns a new refresh token; whether the old one stops working is not documented.",
+    "Scopes are space-separated, such as api:users:read; each endpoint names the one it needs.",
+    "Lists page by cursor: pass records.cursor back as cursor with the same other inputs; it is absent on the last page. The list key differs per endpoint (users, calls): pass items_path to paginate().",
+    "3 calls per second and 10,000 per day per company; over it answers 429 with Retry-After in seconds. Errors are {requestId, errors: [strings]}.",
+    "Webhooks are not declared: Gong signs them with an RS256 JWT in the Authorization header (claims webhook_url, body_sha256, exp), which Kirak does not check.",
+    "No current-user endpoint is documented, so the profile records no account; verify lists users.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List users",
+      "method": "GET",
+      "path": "/users"
+    },
+    {
+      "title": "Get a user",
+      "method": "GET",
+      "path": "/users/{id}"
+    }
+  ]
+}

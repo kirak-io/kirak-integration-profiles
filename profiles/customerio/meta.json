@@ -1,0 +1,13 @@
+{
+  "description": "Manage customers, campaigns and messages in a Customer.io workspace through the App API.",
+  "category": "marketing",
+  "tags": [
+    "messaging",
+    "automation",
+    "customer-data"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

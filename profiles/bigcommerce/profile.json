@@ -1,0 +1,72 @@
+{
+  "profile_version": 1,
+  "name": "bigcommerce",
+  "title": "BigCommerce",
+  "website": "https://www.bigcommerce.com",
+  "docs_url": "https://docs.bigcommerce.com/docs/start/authentication/api-accounts",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "X-Auth-Token"
+    }
+  },
+  "settings": {
+    "store_hash": {
+      "description": "The store hash: abc123 in https://api.bigcommerce.com/stores/abc123/ (shown with the store-level API account).",
+      "pattern": "^[a-z0-9]{1,32}$"
+    }
+  },
+  "secrets": {
+    "api_key": {
+      "label": "access token",
+      "where": "BigCommerce control panel > Settings > Store-level API accounts > create an account > access token (shown once)"
+    }
+  },
+  "api": {
+    "base_url": "https://api.bigcommerce.com/stores/{settings.store_hash}",
+    "default_headers": {
+      "Accept": "application/json"
+    }
+  },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "size_param": "limit",
+    "max_size": 250
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "X-Retry-After",
+    "remaining": "X-Rate-Limit-Requests-Left",
+    "limit": "X-Rate-Limit-Requests-Quota",
+    "scope": "integration"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/v2/store"
+  },
+  "notes": [
+    "Uses a store-level API account: a static access token in X-Auth-Token for one store, with the OAuth scopes chosen when it is made; it does not expire and is revoked by deleting the account. Paths take their version: /v2/store, /v3/catalog/products.",
+    "BigCommerce's multi-store apps use OAuth, but the install starts from the App Marketplace (or a direct install link) and BigCommerce calls the app's auth callback without a state the app sent, which Kirak's connect does not take, so this profile uses a store-level account.",
+    "verify reads the store (GET /v2/store), which needs the store_v2_information or store_v2_information_read_only scope.",
+    "Lists page with page and limit (at most 250 products per page).",
+    "The quota is per store, shared by all apps, refreshed every 30 seconds (for example 150 per 30 seconds on Growth and Core). X-Rate-Limit-Requests-Left and -Quota are read; a 429 carries X-Retry-After in seconds.",
+    "Webhooks are not declared: BigCommerce does not sign them; it sends headers you set on the webhook, such as Basic auth credentials, for your endpoint to check.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Store information",
+      "method": "GET",
+      "path": "/v2/store"
+    },
+    {
+      "title": "List products",
+      "method": "GET",
+      "path": "/v3/catalog/products?limit=50"
+    }
+  ]
+}

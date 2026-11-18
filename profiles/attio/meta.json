@@ -1,0 +1,13 @@
+{
+  "description": "Read and write records, lists, notes and tasks in a user's Attio workspace and receive signed webhooks.",
+  "category": "crm",
+  "tags": [
+    "records",
+    "pipeline",
+    "workspace"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

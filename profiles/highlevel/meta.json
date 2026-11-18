@@ -1,0 +1,13 @@
+{
+  "description": "Read and manage contacts, users and other agency or sub-account data in HighLevel with a Private Integration Token.",
+  "category": "crm",
+  "tags": [
+    "marketing-automation",
+    "agency",
+    "leadconnector"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

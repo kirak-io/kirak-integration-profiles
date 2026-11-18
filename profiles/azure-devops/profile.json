@@ -1,0 +1,87 @@
+{
+  "profile_version": 1,
+  "name": "azure-devops",
+  "title": "Azure DevOps",
+  "website": "https://azure.microsoft.com/products/devops",
+  "docs_url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth",
+  "settings": {
+    "tenant": {
+      "description": "The Entra tenant in the sign-in URLs: organizations or the customer's tenant id or domain.",
+      "default": "organizations",
+      "pattern": "^(common|organizations|[0-9A-Za-z][0-9A-Za-z.-]{0,253})$"
+    },
+    "organization": {
+      "description": "The Azure DevOps organization: acme in https://dev.azure.com/acme.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,49}$"
+    }
+  },
+  "auth": {
+    "type": "oauth2",
+    "authorize_url": "https://login.microsoftonline.com/{settings.tenant}/oauth2/v2.0/authorize",
+    "token_url": "https://login.microsoftonline.com/{settings.tenant}/oauth2/v2.0/token",
+    "pkce": true,
+    "token_auth": "body",
+    "refresh_rotates": true
+  },
+  "scopes": {
+    "default": [
+      "499b84ac-1321-427f-aa17-267ca6975798/.default"
+    ],
+    "offline": "offline_access",
+    "known": {
+      "499b84ac-1321-427f-aa17-267ca6975798/.default": "The Azure DevOps permissions the app registration has",
+      "offline_access": "Keep access (returns a refresh token)"
+    }
+  },
+  "account": {
+    "from": "request",
+    "url": "https://app.vssps.visualstudio.com/_apis/profile/profiles/me?api-version=7.1",
+    "id": "id",
+    "label": "displayName"
+  },
+  "secrets": {
+    "client_secret": {
+      "label": "Client secret value",
+      "where": "Microsoft Entra admin center > App registrations > your app > Certificates & secrets > New client secret > Value (shown once)"
+    }
+  },
+  "api": {
+    "base_url": "https://dev.azure.com/{settings.organization}",
+    "default_params": {
+      "api-version": "7.1"
+    },
+    "allowed_hosts": [
+      "app.vssps.visualstudio.com"
+    ]
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "retry_after": "Retry-After",
+    "remaining": "X-RateLimit-Remaining",
+    "limit": "X-RateLimit-Limit",
+    "reset_epoch": "X-RateLimit-Reset",
+    "scope": "connection"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/_apis/projects"
+  },
+  "notes": [
+    "Uses Microsoft Entra ID OAuth, which Microsoft recommends for new apps; Azure DevOps OAuth 2.0 takes no new registrations. Entra apps do not support personal Microsoft accounts (MSA) for Azure DevOps.",
+    "The scope is the Azure DevOps resource (499b84ac-1321-427f-aa17-267ca6975798) with .default, as the guide says to use .default; the combined string is not written out on the pages read.",
+    "One instance serves one organization (the organization setting). Every call gets api-version=7.1 (a call's own api-version wins).",
+    "Who connected is the user's profile (GET https://app.vssps.visualstudio.com/_apis/profile/profiles/me: id, displayName).",
+    "Limits are 200 TSTUs per sliding five minutes; requests are delayed, then blocked with 429. X-RateLimit-* headers and Retry-After come back.",
+    "Service hook webhooks are not declared: they are not signed (HTTPS with Basic auth only).",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List projects",
+      "method": "GET",
+      "path": "/_apis/projects"
+    }
+  ]
+}

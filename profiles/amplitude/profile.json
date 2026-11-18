@@ -1,0 +1,59 @@
+{
+  "profile_version": 1,
+  "name": "amplitude",
+  "title": "Amplitude",
+  "website": "https://amplitude.com",
+  "docs_url": "https://amplitude.com/docs/apis/authentication",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "basic",
+      "username": "{settings.project_api_key}"
+    }
+  },
+  "settings": {
+    "project_api_key": {
+      "description": "The project's API Key (Settings > Projects > your project > General).",
+      "pattern": "^[A-Za-z0-9]{8,64}$"
+    },
+    "api_host": {
+      "description": "amplitude.com (default region) or analytics.eu.amplitude.com (EU).",
+      "default": "amplitude.com",
+      "pattern": "^(amplitude\\.com|analytics\\.eu\\.amplitude\\.com)$"
+    }
+  },
+  "secrets": {
+    "api_key": {
+      "label": "Secret Key",
+      "where": "Amplitude > Settings > Projects > your project > General > Secret Key > Manage (shown only when generated)"
+    }
+  },
+  "api": {
+    "base_url": "https://{settings.api_host}/api"
+  },
+  "rate_limit": {
+    "status": [
+      429
+    ],
+    "scope": "integration"
+  },
+  "notes": [
+    "For the Dashboard REST and Export APIs: HTTP Basic with the project API Key (a setting) as the user name and the Secret Key as the password. Ingestion (HTTP V2 on api2.amplitude.com) takes the API key in the body and is not in this profile's base URL.",
+    "The api_host setting picks the region: amplitude.com or analytics.eu.amplitude.com.",
+    "Export: 4 concurrent requests and 360 per hour per project. Dashboard REST: 5 concurrent requests per key and a cost budget of 108,000 per hour. Over them answers 429.",
+    "Error bodies vary and are not always JSON. Amplitude documents no partner OAuth, no inbound webhooks and no cheap credential check, so the profile has no verify request.",
+    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Active users (last two days)",
+      "method": "GET",
+      "path": "/2/realtime"
+    },
+    {
+      "title": "Export an hour of events",
+      "method": "GET",
+      "path": "/2/export?start=20260101T00&end=20260101T00"
+    }
+  ]
+}

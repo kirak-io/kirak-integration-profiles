@@ -1,0 +1,60 @@
+{
+  "profile_version": 1,
+  "name": "cohere",
+  "title": "Cohere",
+  "website": "https://cohere.com",
+  "docs_url": "https://docs.cohere.com/reference/about",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "secrets": {
+    "api_key": {"label": "API key", "where": "Cohere dashboard > API keys (dashboard.cohere.com/api-keys) > create a trial or production key (trial keys are free and rate limited)"}
+  },
+  "api": {
+    "base_url": "https://api.cohere.com"
+  },
+  "pagination": {
+    "style": "cursor",
+    "param": "page_token",
+    "next": "next_page_token",
+    "items_path": "models"
+  },
+  "rate_limit": {
+    "status": [429]
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/v1/models"
+  },
+  "notes": [
+    "For bring-your-own-key apps: set key_owner to user so each user saves their own key. For the app's own model calls, the ai module is the better fit.",
+    "The base URL carries no version: chat, embed and rerank are under /v2, and the model list is GET /v1/models.",
+    "Pagination applies to the model list (page_token and next_page_token). The docs document 429 but no Retry-After or rate-limit headers.",
+    "Errors carry message and id fields; no error code field is documented.",
+    "Written from the vendor docs on 2026-11-21; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "List models",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "title": "Chat",
+      "method": "POST",
+      "path": "/v2/chat",
+      "body": {"stream": false, "model": "command-a-plus-05-2026", "messages": [{"role": "user", "content": "Tell me about LLMs"}]}
+    },
+    {
+      "title": "Embed texts",
+      "method": "POST",
+      "path": "/v2/embed",
+      "body": {"model": "embed-v5.0-fast", "input_type": "search_document", "texts": ["hello", "goodbye"], "embedding_types": ["float"]}
+    }
+  ]
+}

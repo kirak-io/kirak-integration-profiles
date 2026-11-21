@@ -1,0 +1,14 @@
+{
+  "description": "Call the Cohere API (chat, embed, rerank) with each user's own API key.",
+  "category": "ai",
+  "tags": [
+    "llm",
+    "byok",
+    "embeddings",
+    "rerank"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

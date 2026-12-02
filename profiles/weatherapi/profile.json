@@ -1,0 +1,53 @@
+{
+  "profile_version": 1,
+  "name": "weatherapi",
+  "title": "WeatherAPI.com",
+  "website": "https://www.weatherapi.com",
+  "docs_url": "https://www.weatherapi.com/docs/",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "query",
+      "name": "key"
+    }
+  },
+  "secrets": {
+    "api_key": {"label": "API key", "where": "WeatherAPI.com > your account (weatherapi.com/my/) > API key"}
+  },
+  "api": {
+    "base_url": "https://api.weatherapi.com/v1"
+  },
+  "rate_limit": {
+    "status": [429],
+    "retry_after": "Retry-After"
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/current.json?q=London"
+  },
+  "notes": [
+    "The key goes in the key query parameter; no header form is documented.",
+    "429 (code 2012) means too many calls per second for the plan (Free 10); wait for Retry-After (1 second). It does not count against the monthly calls.",
+    "A spent monthly quota is 403 with code 2007, and other 403s mean the key is disabled (2008), lacks the plan (2009), is blocked for this site or IP (2010) or hit its own monthly cap (2011). These are not treated as rate limits because 403 also covers the others.",
+    "Errors carry a numeric code (1002 no key, 2006 invalid key, 1006 no matching location, 9999 internal error); the JSON shape of the error body is not shown in the docs.",
+    "q takes a city name, US zip, UK or Canada postcode, IP address or latitude,longitude.",
+    "Written from the vendor docs on 2026-12-02; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Current weather",
+      "method": "GET",
+      "path": "/current.json?q=London"
+    },
+    {
+      "title": "3 day forecast",
+      "method": "GET",
+      "path": "/forecast.json?q=London&days=3"
+    },
+    {
+      "title": "Search locations",
+      "method": "GET",
+      "path": "/search.json?q=lond"
+    }
+  ]
+}

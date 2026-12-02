@@ -1,0 +1,67 @@
+{
+  "profile_version": 1,
+  "name": "tomorrow-io",
+  "title": "Tomorrow.io",
+  "website": "https://www.tomorrow.io",
+  "docs_url": "https://docs.tomorrow.io/reference/api-authentication",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "apikey"
+    }
+  },
+  "secrets": {
+    "api_key": {"label": "API key", "where": "Tomorrow.io Dashboard > your default private API key"}
+  },
+  "api": {
+    "base_url": "https://api.tomorrow.io/v4",
+    "errors": {
+      "code_path": "code"
+    }
+  },
+  "rate_limit": {
+    "status": [429],
+    "limits": [
+      {
+        "name": "second",
+        "remaining": "X-RateLimit-Remaining-second",
+        "limit": "X-RateLimit-Limit-second"
+      },
+      {
+        "name": "hour",
+        "remaining": "X-RateLimit-Remaining-hour",
+        "limit": "X-RateLimit-Limit-hour"
+      },
+      {
+        "name": "day",
+        "remaining": "X-RateLimit-Remaining-day",
+        "limit": "X-RateLimit-Limit-day"
+      }
+    ]
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/weather/realtime?location=toronto"
+  },
+  "notes": [
+    "The key goes in the apikey header, which the authentication docs show; the apikey query parameter also works and is what the endpoint reference uses.",
+    "The rate-limit headers (per second, hour and day) are sent only to Enterprise accounts, the docs say; other plans see only the 429. Retry-After is documented for 503, not 429.",
+    "Errors carry a numeric code (401001 Invalid Key, 402001 Insufficient Tokens, 403002 Account Limit and so on), a type and a message. The authentication page says a missing key gives 403, the errors page lists 401001: check against a live account.",
+    "location takes coordinates (42.3478, -71.0466), a city name, a US zip with country code (10001 US) or a UK postcode; units is metric or imperial.",
+    "The docs give no click path for the key: a default private key is on the Dashboard, and more keys are created by the account manager.",
+    "Written from the vendor docs on 2026-12-02; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Realtime weather",
+      "method": "GET",
+      "path": "/weather/realtime?location=42.3478,-71.0466&units=metric"
+    },
+    {
+      "title": "Daily forecast",
+      "method": "GET",
+      "path": "/weather/forecast?location=new%20york&timesteps=1d&units=metric"
+    }
+  ]
+}

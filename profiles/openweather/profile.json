@@ -1,0 +1,53 @@
+{
+  "profile_version": 1,
+  "name": "openweather",
+  "title": "OpenWeather",
+  "website": "https://openweathermap.org",
+  "docs_url": "https://openweathermap.org/api",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "query",
+      "name": "appid"
+    }
+  },
+  "secrets": {
+    "api_key": {"label": "API key", "where": "OpenWeather account (home.openweathermap.org) > API keys tab (active up to 2 hours after sign-up, once the email is verified)"}
+  },
+  "api": {
+    "base_url": "https://api.openweathermap.org"
+  },
+  "rate_limit": {
+    "status": [429]
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/data/2.5/weather?lat=44.34&lon=10.99"
+  },
+  "notes": [
+    "The key goes in the appid query parameter on every call; no header form is documented.",
+    "The base URL has no version: current weather and the 5 day forecast are under /data/2.5, One Call under /data/3.0, geocoding under /geo/1.0. The geocoding docs write http; the profile calls the same host over https.",
+    "One Call 3.0 needs the separate One Call API subscription (1,000 calls a day free); the free key alone covers current weather, forecast and geocoding.",
+    "Limits are per account, not per key, and daily limits reset between 00:00 and 00:05 UTC. 429 means the day or month limit is spent; no Retry-After or rate-limit headers are documented, and the docs ask to wait 10 minutes.",
+    "Errors carry cod and message fields; only the 429 body is shown in the docs.",
+    "Looking up weather by city name, zip or city id is deprecated: use the geocoding API for coordinates first.",
+    "Written from the vendor docs on 2026-12-02; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Current weather by coordinates",
+      "method": "GET",
+      "path": "/data/2.5/weather?lat=44.34&lon=10.99&units=metric"
+    },
+    {
+      "title": "5 day / 3 hour forecast",
+      "method": "GET",
+      "path": "/data/2.5/forecast?lat=44.34&lon=10.99&units=metric"
+    },
+    {
+      "title": "Find a city's coordinates",
+      "method": "GET",
+      "path": "/geo/1.0/direct?q=London&limit=5"
+    }
+  ]
+}

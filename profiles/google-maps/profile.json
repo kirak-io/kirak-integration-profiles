@@ -1,0 +1,52 @@
+{
+  "profile_version": 1,
+  "name": "google-maps",
+  "title": "Google Maps Platform",
+  "website": "https://mapsplatform.google.com",
+  "docs_url": "https://developers.google.com/maps/get-started",
+  "auth": {
+    "type": "api_key",
+    "key": {
+      "in": "query",
+      "name": "key"
+    }
+  },
+  "secrets": {
+    "api_key": {"label": "API key", "where": "Google Cloud console > Google Maps Platform > Keys & Credentials > Create credentials > API key (billing must be on; restrict the key to the APIs you use)"}
+  },
+  "api": {
+    "base_url": "https://places.googleapis.com/v1",
+    "allowed_hosts": [
+      "maps.googleapis.com",
+      "routes.googleapis.com",
+      "addressvalidation.googleapis.com"
+    ]
+  },
+  "verify": {
+    "method": "GET",
+    "path": "/places/ChIJj61dQgK6j4AR4GeTYWZsKWw?fields=id"
+  },
+  "notes": [
+    "The key goes in the key query parameter: it is the one form the docs show for Geocoding, Address Validation and Place Details (New), and Google's API key guide allows it for REST calls when the X-Goog-Api-Key header cannot be used. The header is not used because the Geocoding docs do not document it.",
+    "The base URL is Places API (New). Geocoding (maps.googleapis.com/maps/api/geocode/json), Routes (routes.googleapis.com/directions/v2:computeRoutes) and Address Validation (addressvalidation.googleapis.com/v1:validateAddress) are reached through allowed_hosts. Each API must be enabled on the Cloud project.",
+    "Places (New) requires a field mask on every call, as the fields query parameter or the X-Goog-FieldMask header; without it the call fails. Routes examples always send X-Goog-FieldMask.",
+    "Verify is a Place Details (New) call for the place id from Google's own example, asking only for id. It may count toward Places usage.",
+    "Geocoding answers HTTP 200 with a status field (OK, ZERO_RESULTS, OVER_QUERY_LIMIT, OVER_DAILY_LIMIT, REQUEST_DENIED, INVALID_REQUEST, UNKNOWN_ERROR) and sometimes error_message. The schema's success_path needs a boolean, so these are not detected as errors: the app must read status.",
+    "Places (New) Text Search pages with nextPageToken in the response and pageToken in the request body (at most 60 results); the profile declares no pagination because the token goes in the body.",
+    "No HTTP 429 or Retry-After is documented for these APIs, so no rate_limit is declared.",
+    "Written from the vendor docs on 2026-12-02; not yet checked against a live account."
+  ],
+  "examples": [
+    {
+      "title": "Get place details",
+      "method": "GET",
+      "path": "/places/ChIJj61dQgK6j4AR4GeTYWZsKWw?fields=id,displayName"
+    },
+    {
+      "title": "Search places by text",
+      "method": "POST",
+      "path": "/places:searchText?fields=places.displayName,places.formattedAddress",
+      "body": {"textQuery": "Spicy Vegetarian Food in Sydney, Australia"}
+    }
+  ]
+}

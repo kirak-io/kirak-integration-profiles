@@ -1,0 +1,15 @@
+{
+  "description": "Call Google Maps Platform web services (Places, Geocoding, Routes, Address Validation) with an API key.",
+  "category": "data",
+  "tags": [
+    "maps",
+    "geocoding",
+    "places",
+    "routes",
+    "address-validation"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

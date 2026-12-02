@@ -1,0 +1,12 @@
+{
+  "description": "Get realtime weather and hourly or daily forecasts from Tomorrow.io with an API key.",
+  "category": "data",
+  "tags": [
+    "weather",
+    "forecast"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

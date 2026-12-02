@@ -1,0 +1,13 @@
+{
+  "description": "Get current weather, forecasts, history and location search from WeatherAPI.com with an API key.",
+  "category": "data",
+  "tags": [
+    "weather",
+    "forecast",
+    "astronomy"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

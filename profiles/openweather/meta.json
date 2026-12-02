@@ -1,0 +1,13 @@
+{
+  "description": "Get current weather, forecasts and city coordinates from OpenWeather with an API key.",
+  "category": "data",
+  "tags": [
+    "weather",
+    "forecast",
+    "geocoding"
+  ],
+  "maintainer": {
+    "type": "official",
+    "github": "kirak-io"
+  }
+}

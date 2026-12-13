@@ -8,7 +8,7 @@ This policy governs the use of product names, service marks, logos, and company 
 
 All product names, logos, brands, and registered trademarks referenced in this repository and on `kirak.io` belong exclusively to their respective owners.
 
-- **Purpose of Use:** Third-party trademarks are used strictly in a **nominative fair use** capacity to identify the third-party platforms, APIs, and services with which Kirak integration profiles achieve technical interoperability.
+- **Purpose of Use:** Third-party trademarks are used only to identify the third-party platforms, APIs, and services that Kirak integration profiles connect to.
 - **No Affiliation or Endorsement:** The use of any trademark or brand name does not imply endorsement, sponsorship, certification, or affiliation with Kirak or Sizmic Limited, unless explicitly designated with an official **"Vendor"** badge indicating that the profile is maintained directly by the service provider's team.
 
 ---
@@ -53,7 +53,7 @@ Please email: **trademark@kirak.io**
    - Complete removal of the integration profile from the directory.
 4. **Contact Information:** Your full name, organization, corporate email, and role.
 
-**Our Commitment:** We aim to acknowledge and process trademark inquiries within **5 business days**. Upon agreement to remove a brand icon, we delete any `logo.svg` and set `"logo": false` in `meta.json`. The directory will then display a neutral geometric placeholder upon the next site build.
+**Our Commitment:** We aim to acknowledge and process trademark inquiries within **10 business days**. Upon agreement to remove a brand icon, we delete any `logo.svg` and set `"logo": false` in `meta.json`. From the next site build, the directory shows the service's initial instead.
 
 ---
 

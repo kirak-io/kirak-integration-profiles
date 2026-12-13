@@ -91,7 +91,7 @@ kirak-integration-profiles/
 ├── AGENTS.md                  # Comprehensive authoring guide for AI coding agents
 ├── CONTRIBUTING.md            # Contribution rules and guidelines for human developers
 ├── SECURITY.md                # Vulnerability disclosure policy and reporting process
-└── TRADEMARKS.md              # Brand usage, nominative fair use, and takedown policy
+└── TRADEMARKS.md              # Brand usage and takedown policy
 ```
 
 ---

@@ -51,6 +51,7 @@
     "Limits are per account, not per key, and daily limits reset between 00:00 and 00:05 UTC. 429 means the day or month limit is spent; no Retry-After or rate-limit headers are documented, and the docs ask to wait 10 minutes.",
     "Errors carry cod and message fields; only the 429 body is shown in the docs.",
     "Looking up weather by city name, zip or city id is deprecated: use the geocoding API for coordinates first.",
+    "Answers are not paged, so the profile declares no pagination.",
     "Written from the vendor docs on 2026-12-02; not yet checked against a live account."
   ],
   "examples": [

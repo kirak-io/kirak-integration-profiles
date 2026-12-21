@@ -61,6 +61,12 @@
       "scope_missing": ["Unauthorized; scope does not match"]
     }
   },
+  "pagination": {
+    "style": "cursor",
+    "param": "nextPageToken",
+    "next": "nextPageToken",
+    "items_path": "issues"
+  },
   "rate_limit": {
     "status": [429],
     "retry_after": "Retry-After",
@@ -77,6 +83,7 @@
     "Every site the user granted is saved with the connection and the first is active; PUT /integrations/jira/connections/{id}/site makes another active. The account id stays the site active at connect.",
     "Each refresh returns a new refresh token that replaces the old one.",
     "The verify request is serverInfo, which the default read:jira-work covers (checked live on 2026-10-19); /rest/api/3/myself needs read:jira-user.",
+    "The pagination section is for issue search (/rest/api/3/search/jql), which pages by nextPageToken. Other lists page by startAt and maxResults with total and isLast (values, comments), which the section does not cover: page those by hand.",
     "Not verified against the vendor docs in this session: check the facts before release."
   ]
 }

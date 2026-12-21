@@ -85,6 +85,7 @@
     "Errors carry an error code such as BadRequest_NotFound or Authentication_InvalidCredentials; the JSON shape is not documented.",
     "Multi-page results must be fetched with the continuation links; their names are not on the pages read, so the profile declares no pagination.",
     "No who-am-I call is documented, so the profile records no account beyond the chosen company.",
+    "Business Central pages on the server (up to 20,000 records a page); the pages read do not show the reply's next link, so the profile declares no pagination.",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],
   "examples": [

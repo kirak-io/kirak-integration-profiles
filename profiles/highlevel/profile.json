@@ -129,6 +129,7 @@
     "Pagination differs per endpoint (Search Contacts: page and pageLimit in the body, or searchAfter), so the profile declares none.",
     "Webhooks are not declared: HighLevel signs them with Ed25519 in X-GHL-Signature as base64, and Kirak's public_key check reads hex.",
     "No identity call that works without a known user or location id is documented, so the profile has no verify request.",
+    "Paging differs per API (limit with offset, skip, page or startAfter), so the profile declares no pagination.",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],
   "examples": [

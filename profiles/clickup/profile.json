@@ -31,6 +31,12 @@
   "api": {
     "base_url": "https://api.clickup.com/api/v2"
   },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "first": 0,
+    "items_path": "tasks"
+  },
   "rate_limit": {
     "status": [
       429
@@ -47,6 +53,7 @@
     "There are no scopes: at consent the user picks the Workspaces the app may use.",
     "Access tokens do not expire (ClickUp says this may change) and there is no refresh token.",
     "The docs give the token request's client_id, client_secret and code without saying whether they go in the query or the body; this profile sends a form body.",
+    "Task lists come 100 to a page, page starting at 0, and an empty page ends them. Lists, folders and spaces are not paged; comments page by start and start_id, which the pagination section does not cover.",
     "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
   ],
   "examples": [

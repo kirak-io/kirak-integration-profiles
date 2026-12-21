@@ -46,6 +46,12 @@
   "api": {
     "base_url": "https://api.todoist.com"
   },
+  "pagination": {
+    "style": "cursor",
+    "param": "cursor",
+    "next": "next_cursor",
+    "items_path": "results"
+  },
   "verify": {
     "method": "POST",
     "path": "/api/v1/sync",

@@ -84,6 +84,15 @@
       ]
     }
   },
+  "pagination": {
+    "style": "cursor",
+    "param": "cursor",
+    "next": "data.cursor",
+    "more": "data.has_more",
+    "size_param": "max_count",
+    "max_size": 20,
+    "items_path": "data.videos"
+  },
   "rate_limit": {
     "status": [
       429
@@ -104,6 +113,13 @@
       "timestamp": {
         "tolerance": 300
       }
+    },
+    "events": {
+      "*": {"summary": "Every delivery: event names it, content is a JSON string", "schema": {"type": "object", "properties": {"client_key": {"type": "string"}, "event": {"type": "string", "description": "authorization.removed, video.upload.failed, video.publish.completed, portability.download.ready"}, "create_time": {"type": "integer", "description": "epoch seconds"}, "user_openid": {"type": "string"}, "content": {"type": "string", "description": "a JSON string with the event's own fields: parse it"}}, "required": ["client_key", "event", "create_time", "content"]}, "source": {"kind": "docs", "url": "https://developers.tiktok.com/doc/webhooks-events", "checked": "2026-12-21"}},
+      "authorization.removed": {"summary": "The user disconnected the app", "schema": {"type": "object", "properties": {"client_key": {"type": "string"}, "event": {"type": "string", "enum": ["authorization.removed"]}, "create_time": {"type": "integer", "description": "epoch seconds"}, "user_openid": {"type": "string"}, "content": {"type": "string", "description": "a JSON string: {\"reason\": 1}"}}, "required": ["client_key", "event", "create_time", "content"]}, "source": {"kind": "docs", "url": "https://developers.tiktok.com/doc/webhooks-events", "checked": "2026-12-21"}},
+      "video.upload.failed": {"summary": "A video failed to upload", "schema": {"type": "object", "properties": {"client_key": {"type": "string"}, "event": {"type": "string", "enum": ["video.upload.failed"]}, "create_time": {"type": "integer", "description": "epoch seconds"}, "user_openid": {"type": "string"}, "content": {"type": "string", "description": "a JSON string: {\"share_id\": \"...\"}"}}, "required": ["client_key", "event", "create_time", "content"]}, "source": {"kind": "docs", "url": "https://developers.tiktok.com/doc/webhooks-events", "checked": "2026-12-21"}},
+      "video.publish.completed": {"summary": "The user published the video", "schema": {"type": "object", "properties": {"client_key": {"type": "string"}, "event": {"type": "string", "enum": ["video.publish.completed"]}, "create_time": {"type": "integer", "description": "epoch seconds"}, "user_openid": {"type": "string"}, "content": {"type": "string", "description": "a JSON string: {\"share_id\": \"...\"}"}}, "required": ["client_key", "event", "create_time", "content"]}, "source": {"kind": "docs", "url": "https://developers.tiktok.com/doc/webhooks-events", "checked": "2026-12-21"}},
+      "portability.download.ready": {"summary": "Data asked for with the Data Portability API is ready", "schema": {"type": "object", "properties": {"client_key": {"type": "string"}, "event": {"type": "string", "enum": ["portability.download.ready"]}, "create_time": {"type": "integer", "description": "epoch seconds"}, "user_openid": {"type": "string"}, "content": {"type": "string", "description": "a JSON string: {\"request_id\": ...}"}}, "required": ["client_key", "event", "create_time", "content"]}, "source": {"kind": "docs", "url": "https://developers.tiktok.com/doc/webhooks-events", "checked": "2026-12-21"}}
     }
   },
   "verify": {
@@ -118,6 +134,7 @@
     "Who connected is the user from GET /v2/user/info/ (data.user.open_id, display_name), which needs user.info.basic.",
     "600 requests per minute per endpoint (user info, video list, video query) over a sliding window; over it answers 429 with rate_limit_exceeded. Errors carry error.code (access_token_invalid, scope_not_authorized, ...).",
     "Webhooks are signed in TikTok-Signature (t=<timestamp>,s=<hex>) as HMAC-SHA256 of the timestamp, a dot and the raw body, keyed with the client secret. TikTok sets no age limit; the 5-minute window is Kirak's choice.",
+    "The pagination section is for /video/list/, a POST with cursor and max_count in the body: page it with a body.",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],
   "examples": [

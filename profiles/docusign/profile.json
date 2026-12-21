@@ -80,6 +80,11 @@
       "{settings.auth_host}"
     ]
   },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "start_position",
+    "total": "totalSetSize"
+  },
   "rate_limit": {
     "status": [
       429
@@ -97,6 +102,7 @@
     "The API host and account are per user: /oauth/userinfo lists the user's accounts, each with its own base_uri. This profile takes the one marked is_default (accounts[is_default=true]).",
     "Access tokens last 8 hours; refresh tokens 30 days, renewed on each use with the extended scope.",
     "settings.auth_host switches between the developer environment and production.",
+    "Lists page by start_position and count, with totalSetSize; each names its own list field (envelopes, templates, users), so pass items_path.",
     "Written from the vendor docs on 2026-10-27; not yet checked against a live account."
   ],
   "examples": [

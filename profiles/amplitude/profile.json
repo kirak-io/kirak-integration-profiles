@@ -49,6 +49,7 @@
     "The api_host setting picks the region: amplitude.com or analytics.eu.amplitude.com.",
     "Export: 4 concurrent requests and 360 per hour per project. Dashboard REST: 5 concurrent requests per key and a cost budget of 108,000 per hour. Over them answers 429.",
     "Error bodies vary and are not always JSON. Amplitude documents no partner OAuth, no inbound webhooks and no cheap credential check, so the profile has no verify request.",
+    "The analytics and export calls are not paged, so the profile declares no pagination.",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],
   "examples": [

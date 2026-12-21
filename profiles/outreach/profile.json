@@ -123,6 +123,9 @@
     },
     "event": {
       "path": "meta.eventName"
+    },
+    "events": {
+      "task.completed": {"summary": "A task was completed", "schema": {"type": "object", "properties": {"data": {"type": "object", "properties": {"type": {"type": "string"}, "id": {"type": "integer"}, "attributes": {"type": "object", "properties": {"completed": {"type": "boolean"}, "completedAt": {"type": "string"}, "state": {"type": "string"}}}}}, "meta": {"type": "object", "properties": {"deliveredAt": {"type": "string"}, "eventName": {"type": "string", "enum": ["task.completed"]}}, "required": ["eventName"]}}, "required": ["data", "meta"]}, "source": {"kind": "docs", "url": "https://developers.outreach.io/api/webhooks", "checked": "2026-12-21"}}
     }
   },
   "verify": {

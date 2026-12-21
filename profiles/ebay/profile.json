@@ -84,6 +84,11 @@
       ]
     }
   },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "total": "total"
+  },
   "rate_limit": {
     "status": [
       429
@@ -98,6 +103,7 @@
     "This profile is for production. For the Sandbox, set authorize_url (auth.sandbox.ebay.com), token_url and revoke_url (api.sandbox.ebay.com), base_url and allowed_hosts (apiz.sandbox.ebay.com) in kirak.json, with the Sandbox keyset and RuName.",
     "Sell APIs live under api.ebay.com (base_url) and the Identity API under apiz.ebay.com (allowed_hosts). There is no verify request: the one call every token can make is on apiz.ebay.com, not the base URL.",
     "Errors are {errors: [{errorId, domain, category, message}]}: 1001 is an invalid access token (401), 1100 is insufficient permissions (403), 2001 is too many requests (429). Call limits are per application per day.",
+    "Lists page by offset and limit, with total; each names its own list field (orders, inventoryItems, offers), so pass items_path.",
     "Written from the vendor docs on 2026-11-18; not yet checked against a live account."
   ],
   "examples": [

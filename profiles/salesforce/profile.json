@@ -209,6 +209,11 @@
   "api": {
     "base_url": "{connection.instance_url}/services/data/v60.0"
   },
+  "pagination": {
+    "style": "next_url",
+    "next": "nextRecordsUrl",
+    "items_path": "records"
+  },
   "rate_limit": {"used": {"header": "Sforce-Limit-Info", "pattern": "api-usage=(\\d+)/"}, "limit": {"header": "Sforce-Limit-Info", "pattern": "api-usage=\\d+/(\\d+)"}},
   "verify": {
     "method": "GET",
@@ -219,6 +224,7 @@
     "The API lives on the instance URL the token response returns, so the calls go to that host only.",
     "The account is read from /services/oauth2/userinfo on the instance: the id is the user id, the label the username. That needs the id scope, which the External Client App must allow.",
     "External Client Apps (which replace connected apps) require PKCE and refresh token rotation; both are on here. Disconnect revokes the refresh token at /services/oauth2/revoke, which also ends its access tokens.",
+    "The pagination section is for SOQL queries (/query?q=...): up to 2,000 records a page, and nextRecordsUrl while done is false.",
     "Not verified against the vendor docs in this session: check the facts before release."
   ]
 }

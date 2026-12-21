@@ -53,6 +53,9 @@
   "api": {
     "base_url": "https://{settings.domain}"
   },
+  "pagination": {
+    "style": "link_header"
+  },
   "rate_limit": {
     "status": [
       429
@@ -70,6 +73,7 @@
     "The client signs a JWT with its private key (private_key_jwt, RS256) instead of sending a secret; the app's public key is registered in Okta. An instance can set \"token_auth\": \"basic\" to use a client secret instead.",
     "offline_access returns a refresh token only when the Refresh Token grant is ticked on the app.",
     "This is the org authorization server (/oauth2/v1); a custom authorization server has its own paths.",
+    "Lists page by the Link header's rel=\"next\" URL, which must be followed as it is.",
     "Written from the vendor docs on 2026-11-03; not yet checked against a live account."
   ]
 }

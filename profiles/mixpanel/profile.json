@@ -68,6 +68,7 @@
     "Query API: 5 concurrent queries and 60 per hour per project; over it answers 429 with no Retry-After (Mixpanel suggests backoff from 2 seconds).",
     "verify calls GET /api/app/me; its response fields are not documented, so the profile records no account. Partner OAuth is not documented.",
     "Cohort sync webhooks are outbound to your URL with optional Basic auth and no signature, so the profile declares none.",
+    "Reports are not paged and the few project lists page in their own way, so the profile declares no pagination.",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],
   "examples": [

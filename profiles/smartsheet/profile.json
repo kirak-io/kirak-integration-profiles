@@ -65,6 +65,11 @@
       ]
     }
   },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "items_path": "data"
+  },
   "rate_limit": {
     "status": [
       429
@@ -84,6 +89,7 @@
     "Over the limit answers 429 with errorCode 4003. Errors are {errorCode, message, refId} with numeric codes: 1002 (invalid token) and 1003 (expired) are declared as token errors, 4008 as a missing scope.",
     "Webhooks are not declared: Smartsheet verifies a callback URL by expecting its challenge echoed in a Smartsheet-Hook-Response header or a smartsheetHookResponse body field, which Kirak's handshakes do not produce. Deliveries are signed in Smartsheet-Hmac-SHA256 (hex HMAC-SHA256 of the body with the webhook's sharedSecret).",
     "Pagination and the numeric rate limits are on pages that could not be read.",
+    "Lists page by page and pageSize; a page past the last answers the last page again.",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],
   "examples": [

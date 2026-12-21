@@ -38,6 +38,7 @@
     "A spent monthly quota is 403 with code 2007, and other 403s mean the key is disabled (2008), lacks the plan (2009), is blocked for this site or IP (2010) or hit its own monthly cap (2011). These are not treated as rate limits because 403 also covers the others.",
     "Errors carry a numeric code (1002 no key, 2006 invalid key, 1006 no matching location, 9999 internal error); the JSON shape of the error body is not shown in the docs.",
     "q takes a city name, US zip, UK or Canada postcode, IP address or latitude,longitude.",
+    "Answers are not paged, so the profile declares no pagination.",
     "Written from the vendor docs on 2026-12-02; not yet checked against a live account."
   ],
   "examples": [

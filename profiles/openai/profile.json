@@ -28,6 +28,13 @@
       "code_path": "error.code"
     }
   },
+  "pagination": {
+    "style": "cursor",
+    "param": "after",
+    "next_from_last": "id",
+    "more": "has_more",
+    "items_path": "data"
+  },
   "rate_limit": {
     "status": [
       429
@@ -55,6 +62,7 @@
   "notes": [
     "For bring-your-own-key apps: set key_owner to user so each user saves their own key. For the app's own model calls, the ai module is the better fit.",
     "Rate limits: two limits are read, requests and tokens (x-ratelimit-*-requests and x-ratelimit-*-tokens); their resets are durations such as 6m0s. A call waits or is refused when either is spent.",
+    "Lists page by after=<id of the last item> while has_more is true; the organization usage lists page by next_page instead.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [

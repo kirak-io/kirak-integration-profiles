@@ -61,6 +61,12 @@
       ]
     }
   },
+  "pagination": {
+    "style": "cursor",
+    "param": "continuation",
+    "next": "continuation",
+    "items_path": "items"
+  },
   "rate_limit": {
     "status": [
       429

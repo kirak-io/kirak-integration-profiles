@@ -30,6 +30,14 @@
       "addressvalidation.googleapis.com"
     ]
   },
+  "pagination": {
+    "style": "cursor",
+    "param": "pageToken",
+    "next": "nextPageToken",
+    "size_param": "pageSize",
+    "max_size": 20,
+    "items_path": "places"
+  },
   "verify": {
     "method": "GET",
     "path": "/places/ChIJj61dQgK6j4AR4GeTYWZsKWw?fields=id"
@@ -40,7 +48,7 @@
     "Places (New) requires a field mask on every call, as the fields query parameter or the X-Goog-FieldMask header; without it the call fails. Routes examples always send X-Goog-FieldMask.",
     "Verify is a Place Details (New) call for the place id from Google's own example, asking only for id. It may count toward Places usage.",
     "Geocoding answers HTTP 200 with a status field (OK, ZERO_RESULTS, OVER_QUERY_LIMIT, OVER_DAILY_LIMIT, REQUEST_DENIED, INVALID_REQUEST, UNKNOWN_ERROR) and sometimes error_message. The schema's success_path needs a boolean, so these are not detected as errors: the app must read status.",
-    "Places (New) Text Search pages with nextPageToken in the response and pageToken in the request body (at most 60 results); the profile declares no pagination because the token goes in the body.",
+    "Places (New) Text Search pages with nextPageToken in the response and pageToken in the request body (at most 60 results): page it with a body, and put nextPageToken in the field mask.",
     "No HTTP 429 or Retry-After is documented for these APIs, so no rate_limit is declared.",
     "Written from the vendor docs on 2026-12-02; not yet checked against a live account."
   ],

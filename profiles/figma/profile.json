@@ -44,6 +44,11 @@
   "api": {
     "base_url": "https://api.figma.com/v1"
   },
+  "pagination": {
+    "style": "cursor",
+    "param": "after",
+    "next": "meta.cursor.after"
+  },
   "rate_limit": {
     "status": [
       429
@@ -58,6 +63,7 @@
     "Refreshing uses its own endpoint (/v1/oauth/refresh). The refresh token is reused: the response has no new one.",
     "The token endpoint takes the client id and secret in an HTTP Basic header.",
     "Figma keeps one access token per app and user: a refresh invalidates the previous access token.",
+    "The pagination section is for the published library lists (/teams/{team_id}/components, component_sets, styles): items_path is meta.components, meta.component_sets or meta.styles. Files, comments and projects come in one answer.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [

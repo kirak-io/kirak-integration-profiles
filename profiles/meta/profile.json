@@ -96,6 +96,10 @@
     "handshake": {
       "kind": "query",
       "param": "hub.challenge"
+    },
+    "events": {
+      "*": {"summary": "Every delivery: entries, each with the fields that changed", "schema": {"type": "object", "properties": {"object": {"type": "string", "description": "page, user, instagram, ..."}, "entry": {"type": "array", "items": {"type": "object", "properties": {"id": {"type": "string", "description": "the object's id, such as the page's"}, "time": {"type": "integer", "description": "epoch seconds"}, "changes": {"type": "array", "items": {"type": "object", "properties": {"field": {"type": "string", "description": "the field subscribed to: feed, leadgen, ..."}, "value": {"type": "object", "description": "the change, by field"}}, "required": ["field"]}}}, "required": ["id", "time"]}}}, "required": ["object", "entry"]}, "source": {"kind": "docs", "url": "https://developers.facebook.com/docs/graph-api/webhooks/getting-started", "checked": "2026-12-21"}},
+      "leadgen": {"summary": "A lead form was submitted; read the lead's answers by leadgen_id", "schema": {"type": "object", "properties": {"object": {"type": "string", "description": "page, user, instagram, ..."}, "entry": {"type": "array", "items": {"type": "object", "properties": {"id": {"type": "string", "description": "the object's id, such as the page's"}, "time": {"type": "integer", "description": "epoch seconds"}, "changes": {"type": "array", "items": {"type": "object", "properties": {"field": {"type": "string", "enum": ["leadgen"]}, "value": {"type": "object", "properties": {"leadgen_id": {"type": "integer"}, "page_id": {"type": "integer"}, "form_id": {"type": "integer"}, "adgroup_id": {"type": "integer"}, "ad_id": {"type": "integer"}, "created_time": {"type": "integer"}}}}, "required": ["field"]}}}, "required": ["id", "time"]}}}, "required": ["object", "entry"]}, "source": {"kind": "docs", "url": "https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-leadgen", "checked": "2026-12-21"}}
     }
   },
   "verify": {

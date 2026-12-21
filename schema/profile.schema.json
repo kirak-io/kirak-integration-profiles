@@ -18,7 +18,7 @@
       "additionalProperties": false,
       "required": ["format", "source", "urls"],
       "properties": {
-        "format": {"enum": ["openapi", "discovery", "graphql"], "description": "openapi: OpenAPI 3 or Swagger 2. discovery: a Google API Discovery document. graphql: a GraphQL endpoint whose schema is read by introspection."},
+        "format": {"enum": ["openapi", "openapi_pages", "discovery", "graphql"], "description": "openapi: OpenAPI 3 or Swagger 2. openapi_pages: a docs site's llms.txt index whose reference pages each embed an OpenAPI document (sites on ReadMe, such as Greenhouse and HiBob). discovery: a Google API Discovery document. graphql: a GraphQL endpoint whose schema is read by introspection."},
         "source": {"enum": ["vendor", "third_party"], "description": "vendor: published by the service. third_party: written by someone else from the service's docs; not checked against the API."},
         "urls": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^https://"}, "description": "The description's files; several when the service splits its API across files."}
       }
@@ -430,6 +430,32 @@
             "header": {"type": "string", "minLength": 1, "description": "The header that names the event."},
             "path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the body to the event's name, for a service that sends no event header."},
             "action_path": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?(\\.[A-Za-z0-9_-]+(\\[[A-Za-z0-9_-]+=[^\\].{}\\[]+\\])?)*$", "description": "Dotted path in the body to the action, appended to the event name."}
+          }
+        },
+        "events_complete": {"type": "boolean", "description": "True when events names every event the service's docs name, so any other name is a mistake. Default false."},
+        "events": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "The events the service sends, by the name Kirak gives them (the event rule's; the service's own name when there is no rule), with the body of each. * is the body every delivery has. They are facts for people and agents; Kirak does not check a delivery against them.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["summary", "source"],
+            "properties": {
+              "summary": {"type": "string", "minLength": 1, "maxLength": 300, "description": "When the service sends it, in one line."},
+              "schema": {"type": "object", "description": "The body's shape, as JSON Schema: type, properties, required, items, enum, nullable and description. An object without properties has details that are not described here."},
+              "source": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "url", "checked"],
+                "description": "Where the shape comes from.",
+                "properties": {
+                  "kind": {"enum": ["docs", "openapi", "live"], "description": "docs: the vendor's page or its example. openapi: the vendor's API description. live: a delivery that was received."},
+                  "url": {"type": "string", "pattern": "^https://", "description": "The page or file."},
+                  "checked": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The date the entry was compared with the source."}
+                }
+              }
+            }
           }
         },
         "delivery_id": {

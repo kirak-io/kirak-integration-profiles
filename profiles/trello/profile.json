@@ -49,6 +49,9 @@
       "algorithm": "hmac-sha1",
       "encoding": "base64",
       "signed": "{body}{url}"
+    },
+    "events": {
+      "*": {"summary": "Every delivery: action.type says what happened", "schema": {"type": "object", "properties": {"action": {"type": "object", "properties": {"id": {"type": "string"}, "idMemberCreator": {"type": "string"}, "data": {"type": "object", "description": "what the action was on: board, card, list (each {id, name}), and the change's own fields"}, "type": {"type": "string", "description": "createCard, updateCard, commentCard, addMemberToCard, voteOnCard, ..."}, "date": {"type": "string"}, "memberCreator": {"type": "object", "properties": {"id": {"type": "string"}, "avatarHash": {"type": "string"}, "fullName": {"type": "string"}, "initials": {"type": "string"}, "username": {"type": "string"}}}}}, "model": {"type": "object", "properties": {"id": {"type": "string"}, "name": {"type": "string"}}}, "webhook": {"type": "object", "properties": {"id": {"type": "string"}, "description": {"type": "string"}, "idModel": {"type": "string"}, "callbackURL": {"type": "string"}, "active": {"type": "boolean"}, "consecutiveFailures": {"type": "integer"}, "firstConsecutiveFailDate": {"type": "string"}}}}, "required": ["action", "model", "webhook"]}, "source": {"kind": "docs", "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/webhooks/", "checked": "2026-12-21"}}
     }
   },
   "verify": {

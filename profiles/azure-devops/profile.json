@@ -118,6 +118,7 @@
     "Who connected is the user's profile (GET https://app.vssps.visualstudio.com/_apis/profile/profiles/me: id, displayName).",
     "Limits are 200 TSTUs per sliding five minutes; requests are delayed, then blocked with 429. X-RateLimit-* headers and Retry-After come back.",
     "Service hook webhooks are not declared: they are not signed (HTTPS with Basic auth only).",
+    "The next page's token comes in the x-ms-continuationtoken header, which the pagination section cannot read, so the profile declares none.",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],
   "examples": [

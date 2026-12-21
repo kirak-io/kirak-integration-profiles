@@ -108,6 +108,12 @@
   "api": {
     "base_url": "https://api.linkedin.com"
   },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "start",
+    "total": "paging.total",
+    "items_path": "elements"
+  },
   "rate_limit": {
     "status": [
       429
@@ -122,6 +128,7 @@
     "Access tokens last 60 days. Most apps get no refresh token (LinkedIn offers programmatic refresh to approved partners only), so the user connects again when the token expires.",
     "The scopes an app may ask for depend on the Products added to it in the LinkedIn developer portal.",
     "Asking for a different set of scopes invalidates the member's earlier tokens for the app.",
+    "Lists page by start and count; the ad account search pages by pageToken instead, which the pagination section does not cover.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [

@@ -61,6 +61,11 @@
       "Accept": "application/json"
     }
   },
+  "pagination": {
+    "style": "page",
+    "param": "page",
+    "items_path": "data"
+  },
   "rate_limit": {
     "status": [
       429,
@@ -77,6 +82,7 @@
     "The token endpoint takes a JSON body with the client id and secret.",
     "This profile uses BambooHR's OAuth. To use an API key instead, declare an api_key instance with base_url https://<company>.bamboohr.com/api/v1 and auth {\"in\": \"basic\", \"password\": \"x\"} in kirak.json: BambooHR takes the key as the HTTP Basic user name.",
     "The API scope names are not listed in the public docs; the defaults ask for identity and offline_access only. Check the scopes the app is granted in the Developer Portal.",
+    "Lists that take page and pageSize answer {data, meta: {page, pageSize, totalPages}}; the few that take page_size, limit or start are not covered by the pagination section.",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [

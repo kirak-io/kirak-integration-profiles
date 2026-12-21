@@ -76,6 +76,10 @@
   "limits": {
     "max_connections": 25
   },
+  "pagination": {
+    "style": "page",
+    "param": "page"
+  },
   "rate_limit": {
     "status": [429],
     "retry_after": "Retry-After",
@@ -91,6 +95,7 @@
     "Every API call must send the xero-tenant-id header with the organisation's id: the connection saves it as tenant_id from /connections, and api.default_headers sends it on every call (without it Xero answers 403 AuthenticationUnsuccessful; checked live on 2026-10-20).",
     "Apps created since Xero's granular scopes are refused accounting.transactions.read (invalid_scope); the defaults use accounting.settings.read and accounting.contacts.read (checked live on 2026-10-20).",
     "Every organisation the user authorised is saved with the connection (from /connections) and the first is active; PUT /integrations/xero/connections/{id}/site makes another active, and the xero-tenant-id header follows it. The account id stays the organisation active at connect.",
+    "Invoices, contacts, bank transactions and the other large lists page by page (100 a page unless pageSize asks for more); each names its own list field (Invoices, Contacts), so pass items_path. Accounts, tax rates and other short lists are not paged.",
     "Not verified against the vendor docs in this session: check the facts before release."
   ]
 }

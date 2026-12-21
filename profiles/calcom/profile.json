@@ -53,6 +53,13 @@
       "code_path": "error.code"
     }
   },
+  "pagination": {
+    "style": "cursor",
+    "param": "cursor",
+    "next": "pagination.nextCursor",
+    "more": "pagination.hasMore",
+    "items_path": "data"
+  },
   "verify": {
     "method": "GET",
     "path": "/me"
@@ -62,7 +69,7 @@
     "Scopes are space-separated, a subset of the client's scopes. Access tokens last 30 minutes; a refresh keeps the original scopes.",
     "Some endpoints need a cal-api-version header with an endpoint-specific date (bookings 2026-05-01, event types 2026-06-12); pass it on those calls. GET /v2/me needs none.",
     "Who connected is the user from GET /v2/me (data.id, data.email).",
-    "Pagination differs per endpoint (bookings: limit and pagination.nextCursor), so the profile declares none. API keys are limited to 120 requests per minute; the limit for OAuth tokens and the 429 shape are not documented.",
+    "The pagination section is for the lists that take cursor (bookings, events, contacts); the ones that take skip and take are not covered. Each endpoint needs its own cal-api-version header (bookings: 2026-05-01): pass it with the call. API keys are limited to 120 requests per minute; the limit for OAuth tokens and the 429 shape are not documented.",
     "Errors are {status: error, error: {code, message}}.",
     "Webhooks are not declared: x-cal-signature-256 is HMAC-SHA256 of the raw body with the webhook secret, but its encoding is not documented.",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."

@@ -4,6 +4,11 @@
   "title": "HiBob",
   "website": "https://www.hibob.com",
   "docs_url": "https://apidocs.hibob.com/",
+  "api_spec": {
+    "format": "openapi_pages",
+    "source": "vendor",
+    "urls": ["https://apidocs.hibob.com/llms.txt"]
+  },
   "auth": {
     "type": "api_key",
     "key": {

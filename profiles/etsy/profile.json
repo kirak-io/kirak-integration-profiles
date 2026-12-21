@@ -55,6 +55,12 @@
       "x-api-key": "{client_id}:{client_secret}"
     }
   },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "total": "count",
+    "items_path": "results"
+  },
   "rate_limit": {
     "status": [
       429

@@ -220,6 +220,7 @@
     "Calls go to the region's endpoint (api_host) with the access token in x-amz-access-token, a User-Agent with the app's name, version and language, and x-amz-date (filled on each call). Restricted operations that return personal data need a restricted data token from the Tokens API instead, which this profile does not get.",
     "Who connected is the selling_partner_id from the callback.",
     "Rate limits are per operation (usage plans) per selling partner and app; over it answers 429, and x-amzn-RateLimit-Limit gives the rate applied. Errors are {errors: [{code, message, details}]}; an expired token and a missing role both answer 403.",
+    "Paging differs per API (nextToken, NextToken, paginationToken, pageToken), so the profile declares no pagination.",
     "Written from the vendor docs on 2026-11-18; not yet checked against a live account."
   ],
   "examples": [

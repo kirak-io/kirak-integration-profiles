@@ -4,6 +4,11 @@
   "title": "Greenhouse",
   "website": "https://www.greenhouse.com",
   "docs_url": "https://harvestdocs.greenhouse.io/",
+  "api_spec": {
+    "format": "openapi_pages",
+    "source": "vendor",
+    "urls": ["https://harvestdocs.greenhouse.io/llms.txt"]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://auth.greenhouse.io/authorize",

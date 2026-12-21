@@ -44,6 +44,13 @@
     "base_url": "{connection.api_endpoint}/3.0",
     "allowed_hosts": ["login.mailchimp.com"]
   },
+  "pagination": {
+    "style": "offset",
+    "offset_param": "offset",
+    "size_param": "count",
+    "max_size": 1000,
+    "total": "total_items"
+  },
   "verify": {
     "method": "GET",
     "path": "/ping"
@@ -51,6 +58,7 @@
   "notes": [
     "The data centre host is read from the metadata endpoint after the token: its api_endpoint field (checked against a live account on 2026-10-20; the metadata also has dc, accountname, user_id, login, login_url and role).",
     "Marketing API tokens do not expire: the token response says expires_in 0, and there is no refresh.",
+    "Lists page by offset and count (at most 1000), with total_items; each names its own list field (members, campaigns, lists), so pass items_path.",
     "Checked live on 2026-10-20: connect, check (/ping), lists, and creating and deleting a template folder."
   ]
 }

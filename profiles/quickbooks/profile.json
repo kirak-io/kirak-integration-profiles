@@ -52,6 +52,7 @@
     "The company (realm) id arrives on the callback as realmId, not in the token response. It is saved with the connection.",
     "Each refresh returns a new refresh token; the latest one must be kept.",
     "The sandbox host differs from production; this profile uses production.",
+    "Queries page by STARTPOSITION and MAXRESULTS inside the query text, so the profile declares no pagination.",
     "Not verified against the vendor docs in this session: check the facts before release."
   ]
 }

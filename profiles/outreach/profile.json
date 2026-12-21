@@ -120,6 +120,9 @@
       "header": "Outreach-Webhook-Signature",
       "algorithm": "hmac-sha256",
       "encoding": "hex"
+    },
+    "event": {
+      "path": "meta.eventName"
     }
   },
   "verify": {
@@ -134,6 +137,7 @@
     "Lists page by cursor: follow links.next; page[size] defaults to 50. count=false skips the total count and is faster.",
     "About 10,000 requests per hour per user; X-RateLimit-Limit, -Remaining and -Reset come with every response, and over it answers 429 (rateLimitExceeded). Errors are {errors: [{id, title, detail}]}.",
     "Webhooks are signed in Outreach-Webhook-Signature as hex HMAC-SHA256 of the body, keyed with the secret you set on the webhook (no timestamp); without a secret there is no signature. Outreach does not retry a delivery that answers an error.",
+    "A delivery is JSON:API: {data: {type, id, attributes}, meta: {deliveredAt, eventName}}; eventName is <resource>.<action> (mailing.replied, prospect.updated). Create and update events carry only the changed attributes, so fetch the record by data.id for the rest.",
     "The root GET /api/v2 describes the token and organization, but its fields are not documented, so the profile records no account; verify lists one user.",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],

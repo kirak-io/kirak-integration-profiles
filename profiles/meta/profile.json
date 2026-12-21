@@ -4,6 +4,32 @@
   "title": "Meta (Facebook and Instagram)",
   "website": "https://developers.facebook.com",
   "docs_url": "https://developers.facebook.com/docs/facebook-login/guides/advanced/manual-flow",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/facebook/openapi/facebook-ad-accounts-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-ad-sets-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-ads-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-audiences-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-authentication-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-campaigns-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-comments-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-conversations-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-insights-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-media-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-messages-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-pages-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-phone-numbers-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-photos-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-posts-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-profile-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-replies-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-tags-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-templates-api-openapi.yml",
+      "https://artifacts.apis.io/facebook/openapi/facebook-users-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://www.facebook.com/v27.0/dialog/oauth",

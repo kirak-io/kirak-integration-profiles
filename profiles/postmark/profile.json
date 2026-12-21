@@ -4,6 +4,14 @@
   "title": "Postmark",
   "website": "https://postmarkapp.com",
   "docs_url": "https://postmarkapp.com/developer/api/messages-api",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://postmarkapp.com/swagger/account.yml",
+      "https://postmarkapp.com/swagger/server.yml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {
@@ -12,7 +20,8 @@
     }
   },
   "secrets": {
-    "api_key": {"label": "Server API token", "where": "Postmark > your server > API Tokens > Server API token"}
+    "api_key": {"label": "Server API token", "where": "Postmark > your server > API Tokens > Server API token"},
+    "webhook_secret": {"label": "Webhook Basic auth credentials (base64 of user:password)", "where": "The user name and password you put in the webhook URL (Postmark > your server > your stream > Webhooks, or Settings > Inbound webhook URL), joined as user:password and base64-encoded"}
   },
   "api": {
     "base_url": "https://api.postmarkapp.com",
@@ -28,6 +37,11 @@
     "items_path": "Messages",
     "total": "TotalCount"
   },
+  "webhooks": {
+    "signature": {"kind": "token", "header": "Authorization", "prefix": "Basic "},
+    "event": {"path": "RecordType"},
+    "delivery_id": {"header": "X-PM-Webhook-Trace-Id"}
+  },
   "verify": {
     "method": "GET",
     "path": "/messages/outbound"
@@ -36,6 +50,8 @@
     "The token is a server API token (X-Postmark-Server-Token), found under the server's API Tokens tab. One token belongs to one Postmark server.",
     "The outbound message list pages with count (at most 500) and offset. count plus offset must not exceed 10,000; for more, filter with fromdate and todate.",
     "Messages are kept for the server's retention period, 45 days by default (7 to 365 days).",
+    "Webhooks: Postmark does not sign webhooks (no HMAC); it recommends HTTP Basic auth in the webhook URL (https://user:password@host/...), for outbound and inbound webhooks alike (webhooks-overview, configure-an-inbound-server, checked 2026-12-20). Kirak checks the Authorization header as a token: webhook_secret is the base64 of user:password, the value after 'Basic ' in the header Postmark sends.",
+    "The outbound event is RecordType (Delivery, Bounce, Open, Click, SpamComplaint, SubscriptionChange). Inbound deliveries carry no RecordType, so their event name is empty and only a catch-all handler (*) receives them. Duplicates are dropped by X-PM-Webhook-Trace-Id, stable across retries; a delivery without it falls back to the body's hash. No account_path: the payload names no server id, so deliveries are not matched to a connection.",
     "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
   ]
 }

@@ -4,6 +4,13 @@
   "title": "Square",
   "website": "https://squareup.com",
   "docs_url": "https://developer.squareup.com/docs/oauth-api/overview",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/square/connect-api-specification/master/api.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://{settings.host}/oauth2/authorize",

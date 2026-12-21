@@ -4,6 +4,27 @@
   "title": "ServiceNow",
   "website": "https://www.servicenow.com",
   "docs_url": "https://www.servicenow.com/docs/bundle/yokohama-api-reference/page/integrate/inbound-rest/concept/c_TableAPI.html",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-aggregate-statistics-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-attachments-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-cart-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-catalog-items-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-catalogs-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-categories-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-change-tasks-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-cmdb-instances-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-contact-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-emergency-changes-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-import-sets-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-normal-changes-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-standard-changes-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-table-records-api-openapi.yml",
+      "https://artifacts.apis.io/servicenow/openapi/servicenow-trouble-ticket-api-openapi.yml"
+    ]
+  },
   "settings": {
     "instance": {
       "description": "The instance name: acme for acme.service-now.com.",

@@ -4,6 +4,13 @@
   "title": "Linear",
   "website": "https://linear.app",
   "docs_url": "https://linear.app/developers/oauth-2-0-authentication",
+  "api_spec": {
+    "format": "graphql",
+    "source": "vendor",
+    "urls": [
+      "https://api.linear.app/graphql"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://linear.app/oauth/authorize",

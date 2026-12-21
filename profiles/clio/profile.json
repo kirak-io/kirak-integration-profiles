@@ -4,6 +4,13 @@
   "title": "Clio",
   "website": "https://www.clio.com",
   "docs_url": "https://docs.developers.clio.com/api-docs/clio-manage/authorization/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://docs.developers.clio.com/openapi.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://app.clio.com/oauth/authorize",

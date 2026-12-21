@@ -4,6 +4,13 @@
   "title": "Amplitude",
   "website": "https://amplitude.com",
   "docs_url": "https://amplitude.com/docs/apis/authentication",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://amplitude.com/openapi.json"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

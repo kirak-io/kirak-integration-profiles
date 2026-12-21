@@ -4,6 +4,14 @@
   "title": "Front",
   "website": "https://front.com",
   "docs_url": "https://dev.frontapp.com/docs/oauth",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/frontapp/front-api-specs/main/channel-api/channel-api.json",
+      "https://raw.githubusercontent.com/frontapp/front-api-specs/main/core-api/core-api.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://app.frontapp.com/oauth/authorize",

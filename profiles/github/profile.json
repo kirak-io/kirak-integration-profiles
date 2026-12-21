@@ -4,6 +4,13 @@
   "title": "GitHub",
   "website": "https://github.com",
   "docs_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://github.com/login/oauth/authorize",

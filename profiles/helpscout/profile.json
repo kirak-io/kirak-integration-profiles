@@ -4,6 +4,21 @@
   "title": "Help Scout",
   "website": "https://www.helpscout.com",
   "docs_url": "https://developer.helpscout.com/mailbox-api/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/helpscout/openapi/helpscout-conversations-api-openapi.yml",
+      "https://artifacts.apis.io/helpscout/openapi/helpscout-customers-api-openapi.yml",
+      "https://artifacts.apis.io/helpscout/openapi/helpscout-mailboxes-api-openapi.yml",
+      "https://artifacts.apis.io/helpscout/openapi/helpscout-tags-api-openapi.yml",
+      "https://artifacts.apis.io/helpscout/openapi/helpscout-teams-api-openapi.yml",
+      "https://artifacts.apis.io/helpscout/openapi/helpscout-threads-api-openapi.yml",
+      "https://artifacts.apis.io/helpscout/openapi/helpscout-users-api-openapi.yml",
+      "https://artifacts.apis.io/helpscout/openapi/helpscout-webhooks-api-openapi.yml",
+      "https://artifacts.apis.io/helpscout/openapi/helpscout-workflows-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://secure.helpscout.net/authentication/authorizeClientApplication",

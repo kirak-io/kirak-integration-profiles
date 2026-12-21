@@ -4,6 +4,13 @@
   "title": "Attio",
   "website": "https://attio.com",
   "docs_url": "https://docs.attio.com/rest-api/guides/authentication",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://api.attio.com/openapi/api"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://app.attio.com/authorize",

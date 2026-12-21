@@ -4,6 +4,15 @@
   "title": "Typeform",
   "website": "https://www.typeform.com",
   "docs_url": "https://www.typeform.com/developers/get-started/applications/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/typeform/openapi/typeform-forms-api-openapi.yml",
+      "https://artifacts.apis.io/typeform/openapi/typeform-images-api-openapi.yml",
+      "https://artifacts.apis.io/typeform/openapi/typeform-themes-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://{settings.api_host}/oauth/authorize",

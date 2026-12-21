@@ -4,6 +4,14 @@
   "title": "Google Maps Platform",
   "website": "https://mapsplatform.google.com",
   "docs_url": "https://developers.google.com/maps/get-started",
+  "api_spec": {
+    "format": "discovery",
+    "source": "vendor",
+    "urls": [
+      "https://places.googleapis.com/$discovery/rest?version=v1",
+      "https://addressvalidation.googleapis.com/$discovery/rest?version=v1"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

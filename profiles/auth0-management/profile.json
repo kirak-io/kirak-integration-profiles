@@ -4,6 +4,13 @@
   "title": "Auth0 Management API",
   "website": "https://auth0.com",
   "docs_url": "https://auth0.com/docs/api/management/v2",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://auth0.com/docs/oas/management/v2/management-api-oas.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "token_url": "https://{settings.domain}/oauth/token",

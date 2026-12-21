@@ -4,6 +4,13 @@
   "title": "Zoho Projects",
   "website": "https://www.zoho.com/projects/",
   "docs_url": "https://projects.zoho.com/api-docs",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/zoho-projects/openapi/_ae-authored/zoho-projects-openapi-generated.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://{settings.accounts_host}/oauth/v2/auth",

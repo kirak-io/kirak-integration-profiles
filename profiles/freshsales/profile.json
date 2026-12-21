@@ -4,6 +4,24 @@
   "title": "Freshsales",
   "website": "https://www.freshworks.com/crm/sales/",
   "docs_url": "https://developers.freshworks.com/crm/api/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-appointments-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-calls-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-contacts-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-deals-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-jobs-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-lists-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-notes-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-products-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-sales-accounts-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-sales-activities-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-search-api-openapi.yml",
+      "https://artifacts.apis.io/freshsales/openapi/freshsales-tasks-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

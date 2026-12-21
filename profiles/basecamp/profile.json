@@ -4,6 +4,13 @@
   "title": "Basecamp",
   "website": "https://basecamp.com",
   "docs_url": "https://github.com/basecamp/bc-api/blob/master/sections/authentication.md",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/basecamp/basecamp-sdk/main/openapi.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://launchpad.37signals.com/authorization/new",

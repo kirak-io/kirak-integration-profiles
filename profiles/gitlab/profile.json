@@ -4,6 +4,13 @@
   "title": "GitLab",
   "website": "https://about.gitlab.com",
   "docs_url": "https://docs.gitlab.com/api/oauth2/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://gitlab.com/gitlab-org/gitlab/-/raw/master/doc/api/openapi/openapi_v3.yaml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://{settings.host}/oauth/authorize",

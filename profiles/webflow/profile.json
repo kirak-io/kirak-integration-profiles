@@ -4,6 +4,13 @@
   "title": "Webflow",
   "website": "https://webflow.com",
   "docs_url": "https://developers.webflow.com/data/reference/oauth-app",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/webflow/openapi-spec/main/openapi/v2.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://webflow.com/oauth/authorize",

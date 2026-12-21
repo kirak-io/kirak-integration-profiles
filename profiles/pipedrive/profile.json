@@ -4,6 +4,14 @@
   "title": "Pipedrive",
   "website": "https://www.pipedrive.com",
   "docs_url": "https://pipedrive.readme.io/docs/marketplace-oauth-authorization",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://developers.pipedrive.com/docs/api/v1/openapi.yaml",
+      "https://developers.pipedrive.com/docs/api/v1/openapi-v2.yaml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://oauth.pipedrive.com/oauth/authorize",

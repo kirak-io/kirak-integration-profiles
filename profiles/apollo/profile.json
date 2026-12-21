@@ -4,6 +4,13 @@
   "title": "Apollo.io",
   "website": "https://www.apollo.io",
   "docs_url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://docs.apollo.io/openapi/apollo-rest-api.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://app.apollo.io/#/oauth/authorize",

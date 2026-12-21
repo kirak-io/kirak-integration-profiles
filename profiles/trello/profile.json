@@ -4,6 +4,13 @@
   "title": "Trello",
   "website": "https://trello.com",
   "docs_url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/api-introduction/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://developer.atlassian.com/cloud/trello/swagger.v3.json"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

@@ -4,6 +4,30 @@
   "title": "TikTok",
   "website": "https://www.tiktok.com",
   "docs_url": "https://developers.tiktok.com/doc/login-kit-web",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-ad-groups-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-ads-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-audiences-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-campaigns-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-data-portability-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-finance-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-logistics-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-oauth-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-orders-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-post-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-products-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-reporting-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-research-comments-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-research-social-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-research-users-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-research-videos-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-user-api-openapi.yml",
+      "https://artifacts.apis.io/tiktok/openapi/tiktok-video-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://www.tiktok.com/v2/auth/authorize/",

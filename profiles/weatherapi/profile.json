@@ -4,6 +4,13 @@
   "title": "WeatherAPI.com",
   "website": "https://www.weatherapi.com",
   "docs_url": "https://www.weatherapi.com/docs/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://www.weatherapi.com/openapi.json"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

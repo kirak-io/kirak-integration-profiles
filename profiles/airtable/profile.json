@@ -4,6 +4,20 @@
   "title": "Airtable",
   "website": "https://www.airtable.com",
   "docs_url": "https://airtable.com/developers/web/api/oauth-reference",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/airtable/openapi/airtable-bases-api-openapi.yml",
+      "https://artifacts.apis.io/airtable/openapi/airtable-comments-api-openapi.yml",
+      "https://artifacts.apis.io/airtable/openapi/airtable-fields-api-openapi.yml",
+      "https://artifacts.apis.io/airtable/openapi/airtable-groups-api-openapi.yml",
+      "https://artifacts.apis.io/airtable/openapi/airtable-records-api-openapi.yml",
+      "https://artifacts.apis.io/airtable/openapi/airtable-tables-api-openapi.yml",
+      "https://artifacts.apis.io/airtable/openapi/airtable-users-api-openapi.yml",
+      "https://artifacts.apis.io/airtable/openapi/airtable-webhooks-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://airtable.com/oauth2/v1/authorize",

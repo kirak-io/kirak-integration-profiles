@@ -4,6 +4,13 @@
   "title": "ShipStation",
   "website": "https://www.shipstation.com",
   "docs_url": "https://docs.shipstation.com/authentication",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://docs.shipstation.com/_bundle/apis/@shipstation-v2/openapi.yaml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

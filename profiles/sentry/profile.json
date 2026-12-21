@@ -4,6 +4,13 @@
   "title": "Sentry",
   "website": "https://sentry.io",
   "docs_url": "https://docs.sentry.io/api/auth/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/getsentry/sentry-api-schema/main/openapi-derefed.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://sentry.io/oauth/authorize/",

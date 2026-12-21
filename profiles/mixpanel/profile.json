@@ -4,6 +4,27 @@
   "title": "Mixpanel",
   "website": "https://mixpanel.com",
   "docs_url": "https://docs.mixpanel.com/reference/service-accounts",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://docs.mixpanel.com/openapi/annotations.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/data-pipelines.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/experiments.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/export.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/feature-flags-management.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/feature-flags.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/gdpr.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/identity.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/ingestion.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/insights.openapi.json",
+      "https://docs.mixpanel.com/openapi/lexicon-schemas.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/platform.openapi.json",
+      "https://docs.mixpanel.com/openapi/query.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/service-accounts.openapi.yaml",
+      "https://docs.mixpanel.com/openapi/warehouse-connectors.openapi.yaml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

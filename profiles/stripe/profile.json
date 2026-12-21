@@ -4,6 +4,13 @@
   "title": "Stripe",
   "website": "https://stripe.com",
   "docs_url": "https://docs.stripe.com/api",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/stripe/openapi/master/openapi/spec3.json"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

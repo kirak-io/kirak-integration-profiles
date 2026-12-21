@@ -4,6 +4,15 @@
   "title": "Odoo",
   "website": "https://www.odoo.com",
   "docs_url": "https://www.odoo.com/documentation/19.0/developer/reference/external_api.html",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/odoo/openapi/odoo-common-api-openapi.yml",
+      "https://artifacts.apis.io/odoo/openapi/odoo-json-rpc-api-openapi.yml",
+      "https://artifacts.apis.io/odoo/openapi/odoo-object-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

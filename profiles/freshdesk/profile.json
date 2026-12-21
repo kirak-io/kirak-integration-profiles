@@ -4,6 +4,27 @@
   "title": "Freshdesk",
   "website": "https://www.freshworks.com/freshdesk/",
   "docs_url": "https://developers.freshdesk.com/api/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-agents-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-business-hours-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-companies-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-contacts-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-conversations-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-email-configs-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-groups-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-products-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-roles-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-satisfaction-ratings-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-search-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-sla-policies-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-solutions-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-tickets-api-openapi.yml",
+      "https://artifacts.apis.io/freshdesk/openapi/freshdesk-time-entries-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

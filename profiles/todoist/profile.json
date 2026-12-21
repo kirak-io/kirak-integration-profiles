@@ -4,6 +4,13 @@
   "title": "Todoist",
   "website": "https://todoist.com",
   "docs_url": "https://developer.todoist.com/guides",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://developer.todoist.com/openapi.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://app.todoist.com/oauth/authorize",

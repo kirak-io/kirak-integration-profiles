@@ -4,6 +4,28 @@
   "title": "Docusign eSignature",
   "website": "https://www.docusign.com",
   "docs_url": "https://developers.docusign.com/platform/auth/authcode/authcode-get-token/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/admin.rest.swagger-v2.1.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/admin.rest.swagger-v2.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/agreementmanager.rest.swagger-1.0.0.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/click.rest.swagger-v1.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/click.rest.swagger-v2.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/connected-fields.rest.swagger.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/esignature.rest.swagger-v2.1.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/esignature.rest.swagger-v2.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/maestro.rest.swagger-v1.0.0.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/monitor.rest.swagger-v2.0.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/monitor.rest.swagger-v2.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/navigator.rest.swagger.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/rooms.rest.swagger-v2.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/webforms.rest.swagger-v1.1.0.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/workflowbuilder.rest.swagger-1.0.0.json",
+      "https://raw.githubusercontent.com/docusign/OpenAPI-Specifications/master/workspaces.rest.swagger.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://{settings.auth_host}/oauth/auth",

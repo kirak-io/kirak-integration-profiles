@@ -4,6 +4,13 @@
   "title": "Spotify",
   "website": "https://www.spotify.com",
   "docs_url": "https://developer.spotify.com/documentation/web-api/tutorials/code-flow",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://developer.spotify.com/_data/documentation/web-api/reference/open-api-schema.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://accounts.spotify.com/authorize",

@@ -4,6 +4,13 @@
   "title": "PostHog",
   "website": "https://posthog.com",
   "docs_url": "https://posthog.com/docs/api",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://posthog.com/openapi.json"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

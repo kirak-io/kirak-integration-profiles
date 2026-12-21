@@ -4,6 +4,16 @@
   "title": "Deel",
   "website": "https://www.deel.com",
   "docs_url": "https://developer.deel.com/api/stable/oauth",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://developer.deel.com/openapi/endpoints.json",
+      "https://developer.deel.com/openapi/endpoints-3.json",
+      "https://developer.deel.com/openapi/ic-endpoints.json",
+      "https://developer.deel.com/openapi/eor-worker-endpoints-2.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://app.deel.com/oauth2/authorize",

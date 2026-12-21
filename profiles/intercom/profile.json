@@ -4,6 +4,13 @@
   "title": "Intercom",
   "website": "https://www.intercom.com",
   "docs_url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/main/descriptions/2.11/api.intercom.io.yaml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://{settings.app_host}/oauth",

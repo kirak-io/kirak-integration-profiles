@@ -4,6 +4,19 @@
   "title": "Microsoft Dynamics 365 Business Central",
   "website": "https://dynamics.microsoft.com/business-central/",
   "docs_url": "https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-develop-connect-apps",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/microsoft-dynamics-365-business-central/openapi/microsoft-dynamics-365-business-central-companies-api-openapi.yml",
+      "https://artifacts.apis.io/microsoft-dynamics-365-business-central/openapi/microsoft-dynamics-365-business-central-customers-api-openapi.yml",
+      "https://artifacts.apis.io/microsoft-dynamics-365-business-central/openapi/microsoft-dynamics-365-business-central-items-api-openapi.yml",
+      "https://artifacts.apis.io/microsoft-dynamics-365-business-central/openapi/microsoft-dynamics-365-business-central-purchase-orders-api-openapi.yml",
+      "https://artifacts.apis.io/microsoft-dynamics-365-business-central/openapi/microsoft-dynamics-365-business-central-sales-invoices-api-openapi.yml",
+      "https://artifacts.apis.io/microsoft-dynamics-365-business-central/openapi/microsoft-dynamics-365-business-central-sales-orders-api-openapi.yml",
+      "https://artifacts.apis.io/microsoft-dynamics-365-business-central/openapi/microsoft-dynamics-365-business-central-vendors-api-openapi.yml"
+    ]
+  },
   "settings": {
     "tenant": {
       "description": "The Entra tenant in the sign-in URLs: organizations (any work account) or the customer's tenant id or domain.",

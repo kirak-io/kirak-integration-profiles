@@ -4,6 +4,15 @@
   "title": "Personio",
   "website": "https://www.personio.com",
   "docs_url": "https://developer.personio.de/reference/authentication",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/personio/api-docs/master/personio-auth-api.yaml",
+      "https://raw.githubusercontent.com/personio/api-docs/master/personio-personnel-data-api-oa3.yaml",
+      "https://raw.githubusercontent.com/personio/api-docs/master/personio-recruiting-api.yaml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "token_url": "https://api.personio.de/v2/auth/token",

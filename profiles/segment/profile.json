@@ -4,6 +4,34 @@
   "title": "Segment",
   "website": "https://segment.com",
   "docs_url": "https://docs.segmentapis.com/tag/Authentication",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/segment/openapi/segment-alias-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-batch-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-catalog-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-destinations-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-events-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-external-ids-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-functions-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-group-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-identify-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-labels-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-links-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-page-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-profiles-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-regulations-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-screen-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-sources-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-track-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-tracking-plans-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-traits-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-transformations-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-warehouses-api-openapi.yml",
+      "https://artifacts.apis.io/segment/openapi/segment-workspaces-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

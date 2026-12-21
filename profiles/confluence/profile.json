@@ -4,6 +4,13 @@
   "title": "Confluence Cloud",
   "website": "https://www.atlassian.com/software/confluence",
   "docs_url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://developer.atlassian.com/cloud/confluence/swagger.v3.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://auth.atlassian.com/authorize",

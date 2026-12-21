@@ -4,6 +4,38 @@
   "title": "Microsoft Dataverse (Dynamics 365)",
   "website": "https://www.microsoft.com/power-platform/dataverse",
   "docs_url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/overview",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-access-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-addfilestodataset-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-addfiletodataset-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-addglobusfilestodataset-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-builtin-users-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-datasetfields-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-datatags-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-dataversefeatureditems-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-dataverses-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-edit-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-external-tools-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-harvest-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-inbox-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-ingest-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-localcontexts-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-logout-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-mail-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-meta-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-metadatablocks-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-mydata-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-pids-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-replacefilesindataset-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-saveauxiliaryfilewithversion-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-send-feedback-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-uploaddatasetlogo-api-openapi.yml",
+      "https://artifacts.apis.io/dataverse/openapi/dataverse-workflows-api-openapi.yml"
+    ]
+  },
   "settings": {
     "tenant": {
       "description": "The Entra tenant in the sign-in URLs: organizations (any work account) or the customer's tenant id or domain.",

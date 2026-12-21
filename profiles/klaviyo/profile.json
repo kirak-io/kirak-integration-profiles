@@ -4,6 +4,13 @@
   "title": "Klaviyo",
   "website": "https://www.klaviyo.com",
   "docs_url": "https://developers.klaviyo.com/en/docs/set_up_oauth",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/stable.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://www.klaviyo.com/oauth/authorize",

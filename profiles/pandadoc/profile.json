@@ -4,6 +4,13 @@
   "title": "PandaDoc",
   "website": "https://www.pandadoc.com",
   "docs_url": "https://developers.pandadoc.com/reference/authentication-process",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://openapi.pandadoc.com/_build/openapi.yaml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://app.pandadoc.com/oauth2/authorize",

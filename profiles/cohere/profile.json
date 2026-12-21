@@ -4,6 +4,13 @@
   "title": "Cohere",
   "website": "https://cohere.com",
   "docs_url": "https://docs.cohere.com/reference/about",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://docs.cohere.com/openapi/cohere-api.json"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

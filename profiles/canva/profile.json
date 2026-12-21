@@ -4,6 +4,13 @@
   "title": "Canva",
   "website": "https://www.canva.com",
   "docs_url": "https://www.canva.dev/docs/connect/authentication/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://www.canva.dev/sources/connect/api/latest/api.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://www.canva.com/api/oauth/authorize",

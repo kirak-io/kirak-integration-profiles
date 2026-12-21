@@ -4,6 +4,31 @@
   "title": "WooCommerce",
   "website": "https://woocommerce.com",
   "docs_url": "https://woocommerce.github.io/woocommerce-rest-api-docs/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-cart-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-checkout-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-coupons-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-customers-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-order-notes-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-order-refunds-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-orders-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-payment-gateways-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-product-attributes-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-product-categories-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-product-reviews-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-product-tags-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-product-variations-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-products-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-reports-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-shipping-zones-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-system-status-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-tax-rates-api-openapi.yml",
+      "https://artifacts.apis.io/woocommerce/openapi/woocommerce-webhooks-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

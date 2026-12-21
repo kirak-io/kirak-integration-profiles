@@ -4,6 +4,13 @@
   "title": "QuickBooks Online",
   "website": "https://quickbooks.intuit.com",
   "docs_url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/quickbooks-online/openapi/quickbooks-online-company-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://appcenter.intuit.com/connect/oauth2",

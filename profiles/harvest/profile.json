@@ -4,6 +4,23 @@
   "title": "Harvest",
   "website": "https://www.getharvest.com",
   "docs_url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/harvest/openapi/harvest-clients-api-openapi.yml",
+      "https://artifacts.apis.io/harvest/openapi/harvest-company-api-openapi.yml",
+      "https://artifacts.apis.io/harvest/openapi/harvest-estimates-api-openapi.yml",
+      "https://artifacts.apis.io/harvest/openapi/harvest-expenses-api-openapi.yml",
+      "https://artifacts.apis.io/harvest/openapi/harvest-invoices-api-openapi.yml",
+      "https://artifacts.apis.io/harvest/openapi/harvest-projects-api-openapi.yml",
+      "https://artifacts.apis.io/harvest/openapi/harvest-reports-api-openapi.yml",
+      "https://artifacts.apis.io/harvest/openapi/harvest-roles-api-openapi.yml",
+      "https://artifacts.apis.io/harvest/openapi/harvest-tasks-api-openapi.yml",
+      "https://artifacts.apis.io/harvest/openapi/harvest-time-entries-api-openapi.yml",
+      "https://artifacts.apis.io/harvest/openapi/harvest-users-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://id.getharvest.com/oauth2/authorize",

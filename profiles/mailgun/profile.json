@@ -4,6 +4,13 @@
   "title": "Mailgun",
   "website": "https://www.mailgun.com",
   "docs_url": "https://documentation.mailgun.com/docs/mailgun/api-reference/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://documentation.mailgun.com/_bundle/docs/mailgun/api-reference/send/mailgun.json?download"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

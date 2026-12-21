@@ -12,6 +12,17 @@
     "title": {"type": "string", "minLength": 1, "maxLength": 80, "description": "The service's display name."},
     "website": {"type": "string", "pattern": "^https://", "description": "The service's home page."},
     "docs_url": {"type": "string", "pattern": "^https://", "description": "The vendor documentation the facts were checked against."},
+    "api_spec": {
+      "type": "object",
+      "description": "Where the service's machine-readable API description is: the files that list its endpoints, parameters and reply shapes. The vendor's own where it publishes one, else a third party's.",
+      "additionalProperties": false,
+      "required": ["format", "source", "urls"],
+      "properties": {
+        "format": {"enum": ["openapi", "discovery", "graphql"], "description": "openapi: OpenAPI 3 or Swagger 2. discovery: a Google API Discovery document. graphql: a GraphQL endpoint whose schema is read by introspection."},
+        "source": {"enum": ["vendor", "third_party"], "description": "vendor: published by the service. third_party: written by someone else from the service's docs; not checked against the API."},
+        "urls": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^https://"}, "description": "The description's files; several when the service splits its API across files."}
+      }
+    },
     "auth": {
       "type": "object",
       "description": "How the app authenticates: the type, the endpoints, and where the token sits in the response.",

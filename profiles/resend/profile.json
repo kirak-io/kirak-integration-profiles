@@ -4,6 +4,13 @@
   "title": "Resend",
   "website": "https://resend.com",
   "docs_url": "https://resend.com/docs/api-reference/introduction",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/resend/resend-openapi/main/resend.yaml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

@@ -4,6 +4,13 @@
   "title": "OpenAI",
   "website": "https://openai.com",
   "docs_url": "https://platform.openai.com/docs/api-reference/authentication",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/openai/openai-openapi/main/openapi.yaml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

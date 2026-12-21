@@ -4,6 +4,13 @@
   "title": "ClickUp",
   "website": "https://clickup.com",
   "docs_url": "https://developer.clickup.com/docs/authentication",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://developer.clickup.com/openapi/clickup-api-v2-reference.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://app.clickup.com/api",

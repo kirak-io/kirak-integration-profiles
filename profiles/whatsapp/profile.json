@@ -4,6 +4,13 @@
   "title": "WhatsApp Business Platform",
   "website": "https://business.whatsapp.com",
   "docs_url": "https://developers.facebook.com/docs/whatsapp/cloud-api",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/facebook/openapi/main/business-messaging-api_v23.0.yaml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

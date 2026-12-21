@@ -4,6 +4,13 @@
   "title": "Microsoft (Entra ID and Microsoft Graph)",
   "website": "https://www.microsoft.com",
   "docs_url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/microsoftgraph/msgraph-metadata/master/openapi/v1.0/openapi.yaml"
+    ]
+  },
   "settings": {
     "tenant": {
       "description": "The Entra tenant: common (any account), organizations (work and school accounts), consumers (personal accounts), or a tenant id or domain.",
@@ -29,6 +36,7 @@
       "User.Read": "Sign in and read the user's profile",
       "Mail.Read": "Read the user's mail",
       "Calendars.Read": "Read the user's calendars",
+      "Calendars.ReadWrite": "Read, create, update and delete events in the user's calendars",
       "Files.Read": "Read the user's files",
       "offline_access": "Keep access after the user leaves (returns a refresh token)"
     }

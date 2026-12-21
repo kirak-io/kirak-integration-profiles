@@ -4,6 +4,23 @@
   "title": "Tomorrow.io",
   "website": "https://www.tomorrow.io",
   "docs_url": "https://docs.tomorrow.io/reference/api-authentication",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-alerts-api-openapi.yml",
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-climate-api-openapi.yml",
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-events-api-openapi.yml",
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-forecast-api-openapi.yml",
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-historical-api-openapi.yml",
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-insights-api-openapi.yml",
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-locations-api-openapi.yml",
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-maps-api-openapi.yml",
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-realtime-api-openapi.yml",
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-route-api-openapi.yml",
+      "https://artifacts.apis.io/tomorrow-io/openapi/tomorrow-io-timelines-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

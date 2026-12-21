@@ -4,6 +4,26 @@
   "title": "OpenWeather",
   "website": "https://openweathermap.org",
   "docs_url": "https://openweathermap.org/api",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-accumulated-parameters-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-air-pollution-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-current-weather-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-forecast-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-geocoding-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-history-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-measurements-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-one-call-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-road-risk-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-solar-irradiance-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-solar-panels-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-stations-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-statistical-weather-api-openapi.yml",
+      "https://artifacts.apis.io/openweathermap/openapi/openweathermap-weather-maps-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

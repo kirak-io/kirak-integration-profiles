@@ -4,6 +4,13 @@
   "title": "Slack",
   "website": "https://slack.com",
   "docs_url": "https://docs.slack.dev/authentication/installing-with-oauth",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://raw.githubusercontent.com/slackapi/slack-api-specs/master/web-api/slack_web_openapi_v2.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://slack.com/oauth/v2/authorize",

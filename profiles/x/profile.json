@@ -4,6 +4,13 @@
   "title": "X (Twitter)",
   "website": "https://x.com",
   "docs_url": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://api.x.com/2/openapi.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://x.com/i/oauth2/authorize",

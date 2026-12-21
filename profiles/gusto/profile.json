@@ -4,6 +4,22 @@
   "title": "Gusto",
   "website": "https://gusto.com",
   "docs_url": "https://docs.gusto.com/app-integrations/docs",
+  "api_spec": {
+    "format": "openapi",
+    "source": "third_party",
+    "urls": [
+      "https://artifacts.apis.io/gusto/openapi/gusto-bank-accounts-api-openapi.yml",
+      "https://artifacts.apis.io/gusto/openapi/gusto-companies-api-openapi.yml",
+      "https://artifacts.apis.io/gusto/openapi/gusto-contractor-payments-api-openapi.yml",
+      "https://artifacts.apis.io/gusto/openapi/gusto-contractors-api-openapi.yml",
+      "https://artifacts.apis.io/gusto/openapi/gusto-employees-api-openapi.yml",
+      "https://artifacts.apis.io/gusto/openapi/gusto-flows-api-openapi.yml",
+      "https://artifacts.apis.io/gusto/openapi/gusto-pay-schedules-api-openapi.yml",
+      "https://artifacts.apis.io/gusto/openapi/gusto-payrolls-api-openapi.yml",
+      "https://artifacts.apis.io/gusto/openapi/gusto-reports-api-openapi.yml",
+      "https://artifacts.apis.io/gusto/openapi/gusto-webhooks-api-openapi.yml"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://{settings.api_host}/oauth/authorize",

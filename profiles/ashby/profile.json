@@ -4,6 +4,13 @@
   "title": "Ashby",
   "website": "https://www.ashbyhq.com",
   "docs_url": "https://developers.ashbyhq.com/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://developers.ashbyhq.com/openapi/ashby-api.json"
+    ]
+  },
   "auth": {
     "type": "api_key",
     "key": {

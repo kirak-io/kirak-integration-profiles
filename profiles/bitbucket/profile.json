@@ -4,6 +4,13 @@
   "title": "Bitbucket Cloud",
   "website": "https://bitbucket.org",
   "docs_url": "https://developer.atlassian.com/cloud/bitbucket/oauth-2/",
+  "api_spec": {
+    "format": "openapi",
+    "source": "vendor",
+    "urls": [
+      "https://api.bitbucket.org/swagger.json"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://bitbucket.org/site/oauth2/authorize",

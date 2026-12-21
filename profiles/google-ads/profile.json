@@ -4,6 +4,13 @@
   "title": "Google Ads",
   "website": "https://ads.google.com",
   "docs_url": "https://developers.google.com/google-ads/api/rest/auth",
+  "api_spec": {
+    "format": "discovery",
+    "source": "vendor",
+    "urls": [
+      "https://googleads.googleapis.com/$discovery/rest?version=v26"
+    ]
+  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",

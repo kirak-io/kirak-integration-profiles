@@ -18,7 +18,7 @@
       "additionalProperties": false,
       "required": ["format", "source", "urls"],
       "properties": {
-        "format": {"enum": ["openapi", "openapi_pages", "discovery", "graphql"], "description": "openapi: OpenAPI 3 or Swagger 2. openapi_pages: a docs site's llms.txt index whose reference pages each embed an OpenAPI document (sites on ReadMe, such as Greenhouse and HiBob). discovery: a Google API Discovery document. graphql: a GraphQL endpoint whose schema is read by introspection."},
+        "format": {"enum": ["openapi", "openapi_pages", "discovery", "graphql", "graphql_sdl"], "description": "openapi: OpenAPI 3 or Swagger 2. openapi_pages: a docs site's llms.txt index whose reference pages each embed an OpenAPI document (sites on ReadMe, such as Greenhouse and HiBob). discovery: a Google API Discovery document. graphql: a GraphQL endpoint whose schema is read by introspection. graphql_sdl: a file of the GraphQL schema in SDL text, for a vendor that publishes one and answers introspection only with a key (monday.com)."},
         "source": {"enum": ["vendor", "third_party"], "description": "vendor: published by the service. third_party: written by someone else from the service's docs; not checked against the API."},
         "urls": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^https://"}, "description": "The description's files; several when the service splits its API across files."}
       }

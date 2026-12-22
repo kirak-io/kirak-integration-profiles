@@ -5,10 +5,10 @@
   "website": "https://monday.com",
   "docs_url": "https://developer.monday.com/apps/docs/oauth",
   "api_spec": {
-    "format": "graphql",
+    "format": "graphql_sdl",
     "source": "vendor",
     "urls": [
-      "https://api.monday.com/v2"
+      "https://api.monday.com/v2/get_schema?format=sdl"
     ]
   },
   "auth": {

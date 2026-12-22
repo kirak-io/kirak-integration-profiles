@@ -4,6 +4,7 @@
   "title": "Customer.io",
   "website": "https://customer.io",
   "docs_url": "https://docs.customer.io/integrations/api/app/",
+  "api_spec": {"format": "openapi", "source": "vendor", "urls": ["https://docs.customer.io/files/journeys-app.json"]},
   "auth": {
     "type": "api_key",
     "key": {

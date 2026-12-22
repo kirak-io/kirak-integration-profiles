@@ -38,7 +38,8 @@
     "style": "next_url",
     "next": "_pagination.next",
     "size_param": "limit",
-    "max_size": 100
+    "max_size": 100,
+    "items_path": "_results"
   },
   "rate_limit": {
     "status": [

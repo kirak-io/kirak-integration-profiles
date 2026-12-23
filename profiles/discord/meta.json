@@ -1,5 +1,5 @@
 {
-  "description": "Sign in with Discord and read a user's profile and servers.",
+  "description": "Post messages to Discord channels and manage servers with your bot.",
   "category": "communication",
   "tags": [
     "chat",

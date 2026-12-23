@@ -3,7 +3,7 @@
   "name": "discord",
   "title": "Discord",
   "website": "https://discord.com",
-  "docs_url": "https://docs.discord.com/developers/topics/oauth2",
+  "docs_url": "https://docs.discord.com/developers/reference",
   "api_spec": {
     "format": "openapi",
     "source": "vendor",
@@ -12,22 +12,11 @@
     ]
   },
   "auth": {
-    "type": "oauth2",
-    "authorize_url": "https://discord.com/oauth2/authorize",
-    "token_url": "https://discord.com/api/oauth2/token",
-    "revoke_url": "https://discord.com/api/oauth2/token/revoke",
-    "token_auth": "basic",
-    "pkce": false
-  },
-  "scopes": {
-    "default": [
-      "identify",
-      "email"
-    ],
-    "known": {
-      "identify": "Read the user's id, name and avatar",
-      "email": "Read the user's email",
-      "guilds": "List the servers the user is in"
+    "type": "api_key",
+    "key": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bot "
     }
   },
   "account": {
@@ -43,7 +32,7 @@
     }
   },
   "secrets": {
-    "client_secret": {"label": "Client secret", "where": "Discord Developer Portal > your application > OAuth2 > Client Secret (Reset Secret to see it)"}
+    "api_key": {"label": "Bot token", "where": "Discord Developer Portal > your application > Bot > Reset Token"}
   },
   "api": {
     "base_url": "https://discord.com/api/v10"
@@ -101,11 +90,11 @@
     "path": "/users/@me"
   },
   "notes": [
-    "Access tokens last 7 days (expires_in 604800); the refresh token gets a new one.",
+    "The app connects as its bot, with Authorization: Bot <token> (https://docs.discord.com/developers/reference#authentication, read 2026-12-23): a user's OAuth token cannot post to a channel. The bot sees and posts only in servers it was invited to and channels its role may use. Signing people in with Discord is Kirak's auth module, not this profile.",
     "Rate limits are per route bucket (X-RateLimit-Bucket): a spent bucket holds only the routes that count against it. A route's bucket is learned from its first answer, so its first call is sent at once.",
     "Lists page with after=<id of the last item>, until a page comes back empty.",
     "Interactions and webhook events are signed with Ed25519 over the X-Signature-Timestamp header and the body (settings.public_key). The PING is answered {\"type\": 1} after the check. Kirak applies no time window to these signatures.",
     "The webhook event's name is event.type in the body, such as APPLICATION_AUTHORIZED (https://docs.discord.com/developers/events/webhook-events, read 2026-12-23). The body's own type is 0 for a PING, to be answered 204, and 1 for an event. Kirak takes type 1 for the PING of an interaction and answers 200, so use this profile's webhook for interactions; webhook events are not delivered to a handler yet.",
-    "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
+    "Written from the vendor docs on 2026-12-23; not yet checked against a live account."
   ]
 }

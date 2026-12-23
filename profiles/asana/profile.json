@@ -8,7 +8,7 @@
     "format": "openapi",
     "source": "vendor",
     "urls": [
-      "https://raw.githubusercontent.com/Asana/developer-docs/master/defs/asana_oas.yaml"
+      "https://raw.githubusercontent.com/Asana/openapi/master/defs/asana_oas.yaml"
     ]
   },
   "auth": {
@@ -29,6 +29,10 @@
       "tasks:read": "Read tasks",
       "tasks:write": "Create and update tasks",
       "projects:read": "Read projects",
+      "projects:write": "Create and modify projects",
+      "stories:read": "Read comments and activity",
+      "stories:write": "Add and change comments",
+      "teams:read": "Read teams",
       "workspaces:read": "Read workspaces"
     }
   },

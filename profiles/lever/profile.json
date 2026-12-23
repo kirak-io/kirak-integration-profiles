@@ -55,6 +55,13 @@
     "offline": "offline_access",
     "known": {
       "opportunities:read:admin": "Read opportunities (candidates in the pipeline)",
+      "opportunities:write:admin": "Read and manage opportunities",
+      "contact:read:admin": "Read an opportunity's contact",
+      "stages:read:admin": "Read stages",
+      "postings:read:admin": "Read postings",
+      "archive_reasons:read:admin": "Read archive reasons",
+      "notes:read:admin": "Read an opportunity's notes",
+      "notes:write:admin": "Read and manage an opportunity's notes",
       "users:read:admin": "Read users",
       "webhooks:write:admin": "Create and manage webhooks",
       "confidential:access:admin": "Access confidential postings and opportunities",

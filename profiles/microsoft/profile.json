@@ -35,9 +35,16 @@
     "known": {
       "User.Read": "Sign in and read the user's profile",
       "Mail.Read": "Read the user's mail",
+      "Mail.ReadWrite": "Read, create, update and delete mail; does not send it",
+      "Mail.Send": "Send mail as the user",
       "Calendars.Read": "Read the user's calendars",
       "Calendars.ReadWrite": "Read, create, update and delete events in the user's calendars",
       "Files.Read": "Read the user's files",
+      "Files.ReadWrite": "Read, create, update and delete the user's files",
+      "Team.ReadBasic.All": "Read the names and descriptions of teams (work accounts)",
+      "Channel.ReadBasic.All": "Read channel names and descriptions (work accounts)",
+      "ChannelMessage.Send": "Send channel messages in Teams (work accounts)",
+      "ChatMessage.Send": "Send one-to-one and group chat messages in Teams (work accounts)",
       "offline_access": "Keep access after the user leaves (returns a refresh token)"
     }
   },

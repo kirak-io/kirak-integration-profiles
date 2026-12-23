@@ -25,7 +25,7 @@
     }
   },
   "secrets": {
-    "api_key": {"label": "token", "where": "The user's token from https://trello.com/1/authorize?key=<API key>&scope=read&expiration=never&response_type=token (Generate a new API Key first at trello.com/apps/admin > your Power-Up > Trello Auth)"},
+    "api_key": {"label": "token", "where": "The user's token from https://trello.com/1/authorize?key=<API key>&scope=read,write&expiration=never&response_type=token (Generate a new API Key first at trello.com/apps/admin > your Power-Up > Trello Auth)"},
     "webhook_secret": {"label": "application secret", "where": "trello.com/apps/admin > your Power-Up > Trello Auth tab > the application secret"}
   },
   "api": {

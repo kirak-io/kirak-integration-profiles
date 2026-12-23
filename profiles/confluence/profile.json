@@ -8,7 +8,8 @@
     "format": "openapi",
     "source": "vendor",
     "urls": [
-      "https://developer.atlassian.com/cloud/confluence/swagger.v3.json"
+      "https://developer.atlassian.com/cloud/confluence/swagger.v3.json",
+      "https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json"
     ]
   },
   "auth": {
@@ -26,7 +27,10 @@
     "offline": "offline_access",
     "known": {
       "read:confluence-content.all": "Read pages, blogs and attachments",
-      "write:confluence-content": "Create and update content"
+      "write:confluence-content": "Create and update content",
+      "read:page:confluence": "View pages (REST API v2)",
+      "write:page:confluence": "Create and update pages and blog posts (REST API v2)",
+      "read:space:confluence": "View spaces (REST API v2)"
     }
   },
   "sites": {

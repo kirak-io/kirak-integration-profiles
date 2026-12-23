@@ -5,20 +5,9 @@
   "website": "https://gusto.com",
   "docs_url": "https://docs.gusto.com/app-integrations/docs",
   "api_spec": {
-    "format": "openapi",
-    "source": "third_party",
-    "urls": [
-      "https://artifacts.apis.io/gusto/openapi/gusto-bank-accounts-api-openapi.yml",
-      "https://artifacts.apis.io/gusto/openapi/gusto-companies-api-openapi.yml",
-      "https://artifacts.apis.io/gusto/openapi/gusto-contractor-payments-api-openapi.yml",
-      "https://artifacts.apis.io/gusto/openapi/gusto-contractors-api-openapi.yml",
-      "https://artifacts.apis.io/gusto/openapi/gusto-employees-api-openapi.yml",
-      "https://artifacts.apis.io/gusto/openapi/gusto-flows-api-openapi.yml",
-      "https://artifacts.apis.io/gusto/openapi/gusto-pay-schedules-api-openapi.yml",
-      "https://artifacts.apis.io/gusto/openapi/gusto-payrolls-api-openapi.yml",
-      "https://artifacts.apis.io/gusto/openapi/gusto-reports-api-openapi.yml",
-      "https://artifacts.apis.io/gusto/openapi/gusto-webhooks-api-openapi.yml"
-    ]
+    "format": "openapi_pages",
+    "source": "vendor",
+    "urls": ["https://docs.gusto.com/app-integrations/llms.txt"]
   },
   "auth": {
     "type": "oauth2",
@@ -79,7 +68,7 @@
     "Errors are {errors: [{error_key, category, message}]}; an invalid or expired token answers 401 (category invalid_token), a missing scope 403 (missing_oauth_scopes).",
     "verify calls /v1/token_info; its response fields are not documented, so the profile records no account.",
     "Webhooks are not declared: Gusto posts a verification_token to confirm a subscription, but no signature header or algorithm is documented.",
-    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+    "Written from the vendor docs on 2026-11-17 (api_spec on 2026-12-22); not yet checked against a live account."
   ],
   "examples": [
     {

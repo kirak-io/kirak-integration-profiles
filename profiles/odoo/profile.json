@@ -4,15 +4,6 @@
   "title": "Odoo",
   "website": "https://www.odoo.com",
   "docs_url": "https://www.odoo.com/documentation/19.0/developer/reference/external_api.html",
-  "api_spec": {
-    "format": "openapi",
-    "source": "third_party",
-    "urls": [
-      "https://artifacts.apis.io/odoo/openapi/odoo-common-api-openapi.yml",
-      "https://artifacts.apis.io/odoo/openapi/odoo-json-rpc-api-openapi.yml",
-      "https://artifacts.apis.io/odoo/openapi/odoo-object-api-openapi.yml"
-    ]
-  },
   "auth": {
     "type": "api_key",
     "key": {
@@ -73,7 +64,9 @@
     "Paging: search_read takes offset and limit in the body, so page with paginate(\"odoo\", \"/res.partner/search_read\", body={\"domain\": [], \"fields\": [\"name\"]}). The vendor docs read do not state a page size limit.",
     "XML-RPC and JSON-RPC (/xmlrpc, /jsonrpc) are deprecated since 19.0 and are not used; earlier Odoo versions have no JSON-2 API, so this profile needs Odoo 19.0 or later.",
     "No current-user endpoint is documented for JSON-2, so the profile has no account section; rate limits are not documented.",
-    "Written from the vendor docs on 2026-11-06; not yet checked against a live account."
+    "No api_spec: Odoo publishes no static API description of JSON-2; the models, fields and methods differ per database and are listed on that database's own /doc page. The third-party descriptions on apis.io cover the older /jsonrpc and /xmlrpc endpoints, not JSON-2, so they are not listed.",
+    "Errors answer 4xx or 5xx with a JSON object of name (the Python exception), message, arguments, context and debug; an invalid key answers 401 with message 'Invalid apikey'.",
+    "Written from the vendor docs on 2026-11-06 (api_spec and errors on 2026-12-22); not yet checked against a live account."
   ],
   "examples": [
     {

@@ -107,7 +107,8 @@
     "600 cost per minute per team, each call costing 1 by default; x-ratelimit-remaining-minute and x-ratelimit-endpoint-cost come back. The 429 body and Retry-After are not documented.",
     "403 and 404 answer {error}; 422 answers {errors: {field: [messages]}}.",
     "Webhooks are signed in x-salesloft-signature as hex HMAC-SHA1 of the body, keyed with the subscription's callback_token; the event name is in x-salesloft-event. Where the callback_token is set or read is not documented. A failing delivery is retried three times, 15 seconds apart.",
-    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+    "meeting_booked and meeting_updated carry no schema: the event types page says they send the meeting object, and the Meetings reference (GET /v2/meetings) shows only i_cal_uid for it, so its other fields are not documented.",
+    "Written from the vendor docs on 2026-11-17 (meeting events checked 2026-12-22); not yet checked against a live account."
   ],
   "examples": [
     {

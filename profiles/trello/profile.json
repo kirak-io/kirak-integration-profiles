@@ -44,6 +44,9 @@
   },
   "webhooks": {
     "secret": "webhook_secret",
+    "event": {
+      "path": "action.type"
+    },
     "signature": {
       "header": "X-Trello-Webhook",
       "algorithm": "hmac-sha1",
@@ -67,6 +70,7 @@
     "Webhooks are signed in X-Trello-Webhook as base64 HMAC-SHA1 of the raw body followed by the callback URL exactly as registered, keyed with the application secret. Kirak signs with the app's public webhook URL, so register the webhook with that exact URL. Trello checks the URL with a HEAD request that must answer 200.",
     "A revoked token answers 401 invalid token; the user must authorize again.",
     "The response fields of /members/me are not documented on the pages read, so the profile records no account.",
+    "The webhook event's name is action.type in the body, such as updateCard or voteOnCard (https://developer.atlassian.com/cloud/trello/guides/rest-api/webhooks/, read 2026-12-23).",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],
   "examples": [

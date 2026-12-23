@@ -38,11 +38,12 @@
     "client_secret": {"label": "Client secret", "where": "Pipedrive Developer Hub > your app > OAuth & access scopes > Client secret"}
   },
   "api": {
-    "base_url": "{connection.api_domain}/api/v1"
+    "base_url": "{connection.api_domain}/api"
   },
   "pagination": {
-    "style": "offset",
-    "offset_param": "start",
+    "style": "cursor",
+    "param": "cursor",
+    "next": "additional_data.next_cursor",
     "size_param": "limit",
     "max_size": 500,
     "items_path": "data"
@@ -55,25 +56,26 @@
   },
   "verify": {
     "method": "GET",
-    "path": "/users/me"
+    "path": "/v1/users/me"
   },
   "notes": [
     "The API host is the company's own domain, returned as api_domain in the token response.",
     "Access tokens last 60 minutes. A refresh returns the same refresh token with a longer life; one unused for 60 days expires and the user must install the app again.",
     "Scopes are set when the app is registered in Developer Hub.",
     "The account is the company (data.company_id), not the user.",
+    "Two API versions share the host: call /v2/... for deals, persons, organizations, products, activities and pipelines, and /v1/... for what v2 does not have (notes, leads, files, users, webhooks). The pagination section is v2's cursor; v1 lists page with start and limit, so read those with get() (https://developers.pipedrive.com/docs/api/v1/openapi-v2.yaml and openapi.yaml, read 2026-12-23).",
     "Written from the vendor docs on 2026-10-26; not yet checked against a live account."
   ],
   "examples": [
     {
       "title": "List deals",
       "method": "GET",
-      "path": "/deals"
+      "path": "/v2/deals"
     },
     {
       "title": "List persons",
       "method": "GET",
-      "path": "/persons"
+      "path": "/v2/persons"
     }
   ]
 }

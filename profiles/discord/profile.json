@@ -64,6 +64,9 @@
     "bucket": "X-RateLimit-Bucket"
   },
   "webhooks": {
+    "event": {
+      "path": "event.type"
+    },
     "signature": {
       "kind": "public_key",
       "header": "X-Signature-Ed25519",
@@ -102,6 +105,7 @@
     "Rate limits are per route bucket (X-RateLimit-Bucket): a spent bucket holds only the routes that count against it. A route's bucket is learned from its first answer, so its first call is sent at once.",
     "Lists page with after=<id of the last item>, until a page comes back empty.",
     "Interactions and webhook events are signed with Ed25519 over the X-Signature-Timestamp header and the body (settings.public_key). The PING is answered {\"type\": 1} after the check. Kirak applies no time window to these signatures.",
+    "The webhook event's name is event.type in the body, such as APPLICATION_AUTHORIZED (https://docs.discord.com/developers/events/webhook-events, read 2026-12-23). The body's own type is 0 for a PING, to be answered 204, and 1 for an event. Kirak takes type 1 for the PING of an interaction and answers 200, so use this profile's webhook for interactions; webhook events are not delivered to a handler yet.",
     "Written from the vendor docs on 2026-10-29; not yet checked against a live account."
   ]
 }

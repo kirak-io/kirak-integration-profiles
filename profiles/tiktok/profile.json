@@ -101,6 +101,9 @@
   },
   "webhooks": {
     "secret": "client_secret",
+    "event": {
+      "path": "event"
+    },
     "signature": {
       "header": "TikTok-Signature",
       "algorithm": "hmac-sha256",
@@ -135,6 +138,7 @@
     "600 requests per minute per endpoint (user info, video list, video query) over a sliding window; over it answers 429 with rate_limit_exceeded. Errors carry error.code (access_token_invalid, scope_not_authorized, ...).",
     "Webhooks are signed in TikTok-Signature (t=<timestamp>,s=<hex>) as HMAC-SHA256 of the timestamp, a dot and the raw body, keyed with the client secret. TikTok sets no age limit; the 5-minute window is Kirak's choice.",
     "The pagination section is for /video/list/, a POST with cursor and max_count in the body: page it with a body.",
+    "The webhook event's name is event in the body, such as video.publish.completed; content is a JSON string to parse (https://developers.tiktok.com/doc/webhooks-events, read 2026-12-23).",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],
   "examples": [

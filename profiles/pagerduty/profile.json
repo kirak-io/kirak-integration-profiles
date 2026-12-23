@@ -75,6 +75,9 @@
   },
   "webhooks": {
     "secret": "webhook_secret",
+    "event": {
+      "path": "event.event_type"
+    },
     "signature": {
       "header": "X-PagerDuty-Signature",
       "algorithm": "hmac-sha256",
@@ -127,6 +130,7 @@
     "Lists page with limit (at most 100) and offset while more is true; offset plus limit cannot pass 10,000. The list key differs per endpoint: pass items_path to paginate().",
     "960 requests per minute per app and user; ratelimit-limit, -remaining and -reset (seconds) come back and over it answers 429 (code 2020).",
     "Webhooks v3 are signed in X-PagerDuty-Signature as v1=<hex HMAC-SHA256 of the body> with the subscription's secret; several v1 entries, comma-separated, allow rotation and any one may match.",
+    "The webhook event's name is event.event_type in the body, such as incident.triggered (https://docs.pagerduty.com/developer/webhooks-overview, read 2026-12-23).",
     "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
   ],
   "examples": [

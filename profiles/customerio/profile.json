@@ -27,7 +27,8 @@
     }
   },
   "api": {
-    "base_url": "https://{settings.api_host}/v1"
+    "base_url": "https://{settings.api_host}/v1",
+    "allowed_hosts": ["track.customer.io", "track-eu.customer.io"]
   },
   "pagination": {
     "style": "cursor",
@@ -49,11 +50,13 @@
   "notes": [
     "Uses the App API with a private key (sk_us_... or sk_eu_...) as a Bearer token; new App API keys can no longer be made, and private keys replace them. Public keys (pk_) cannot call the App API.",
     "The api_host setting picks the region: api.customer.io (US) or api-eu.customer.io (EU); the key's second part names its region.",
+    "The Track API (a person's events and attributes) is at https://track.customer.io, or track-eu.customer.io for an EU account, and takes the same private key as a Bearer token. A workspace that routes Track data to other destinations needs a key with an integration source, else 403.",
+    "Since the vendor's 2026-12 docs a new private key may work only with the Track API: the App API then answers 403 and needs a service account token (sa_live_...), which the Track API does not take. The API Credentials page says whether private keys have App API access. verify calls the App API.",
     "Lists page by a start token: pass the response's next back as start. limit's default and maximum vary by endpoint.",
     "10 requests per second (5 for some Design Studio calls, and 1 per 10 seconds for API-triggered broadcasts); over it answers 429 with Retry-After in seconds.",
     "verify lists the workspaces (GET /v1/workspaces).",
     "Reporting webhooks are not declared: x-cio-signature is HMAC-SHA256 of v0:<x-cio-timestamp>:<body> with the signing key, but its encoding (hex or base64) is not documented.",
-    "Written from the vendor docs on 2026-11-17; not yet checked against a live account."
+    "Written from the vendor docs on 2026-11-17, the Track API and key notes on 2026-12-24; not yet checked against a live account."
   ],
   "examples": [
     {

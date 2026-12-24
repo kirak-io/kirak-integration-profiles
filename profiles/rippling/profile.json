@@ -4,13 +4,6 @@
   "title": "Rippling",
   "website": "https://www.rippling.com",
   "docs_url": "https://developer.rippling.com/documentation/rest-api/essentials/quickstart",
-  "api_spec": {
-    "format": "openapi",
-    "source": "third_party",
-    "urls": [
-      "https://artifacts.apis.io/rippling/openapi/rippling-platform-api-openapi.yml"
-    ]
-  },
   "auth": {
     "type": "oauth2",
     "authorize_url": "https://app.rippling.com/apps/PLATFORM/{settings.app_name}/authorize",

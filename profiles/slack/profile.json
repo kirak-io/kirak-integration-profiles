@@ -57,7 +57,7 @@
     "User tokens are read from authed_user, because the scopes go in user_scope. Bot scopes would use scope and a bot token.",
     "Slack tokens do not expire unless token rotation is turned on for the app; with rotation, the app must refresh them.",
     "The workspace is the account: one connection per workspace (team.id).",
-    "Scope separator and the redirect URL rules (https even for local development) are to be confirmed in Slack's app settings before a release."
+    "Scope separator and the redirect URL rules (https even for local development) are not yet checked against a live app."
   ],
   "examples": [
     {"title": "List the channels the user can see", "method": "GET", "path": "/conversations.list"}

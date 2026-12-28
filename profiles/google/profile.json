@@ -55,8 +55,8 @@
     "The base URL serves Drive (/drive/v3) and Calendar (/calendar/v3). Sheets and Gmail have their own hosts, which are allowed: call them by full URL, such as https://sheets.googleapis.com/v4/spreadsheets/{spreadsheetId}/values/{range} and https://gmail.googleapis.com/gmail/v1/users/me/messages.",
     "A refresh token is returned only on the first authorization, and only with access_type=offline. prompt=consent makes the consent screen show again, so a refresh token comes back.",
     "The account comes from the id_token, which needs the openid scope (kept by default).",
-    "The verify path is the userinfo endpoint. The Discovery document names openidconnect.googleapis.com/v1/userinfo as the userinfo endpoint; the live check confirms the path on the base_url host before a release.",
-    "Scope meanings are short summaries; check Google's scopes reference before a release."
+    "The verify path is the userinfo endpoint. The Discovery document names openidconnect.googleapis.com/v1/userinfo as the userinfo endpoint; the path on the base_url host is not yet checked against a live account.",
+    "Scope meanings are short summaries of Google's scopes reference."
   ],
   "examples": [
     {"title": "List the user's Drive files the app can see", "method": "GET", "path": "/drive/v3/files"}

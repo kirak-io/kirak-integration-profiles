@@ -56,7 +56,7 @@
     "The authorize and token requests take the scopes space separated; the token response lists them comma separated.",
     "OAuth app tokens do not expire unless the app asks for offline_access, which also returns a refresh token.",
     "A refresh invalidates the old access token and refresh token: store the new pair at once.",
-    "Scope meanings are short summaries of GitHub's scopes reference; check it before a release."
+    "Scope meanings are short summaries of GitHub's scopes reference."
   ],
   "examples": [
     {"title": "List the signed-in user's repositories", "method": "GET", "path": "/user/repos"},

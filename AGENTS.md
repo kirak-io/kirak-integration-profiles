@@ -737,10 +737,10 @@ pip install "jsonschema>=4.18"
 python scripts/validate.py
 ```
 
-If you have a local checkout of `kirak-core`, include it in `PYTHONPATH` to activate runtime validation checks:
+If you have a local checkout of the Kirak runtime (`kirak`), include it in `PYTHONPATH` to activate runtime validation checks:
 
 ```bash
-PYTHONPATH=/path/to/kirak-core python scripts/validate.py
+PYTHONPATH=/path/to/kirak python scripts/validate.py
 ```
 
 The run must complete with `N profile(s) OK`.

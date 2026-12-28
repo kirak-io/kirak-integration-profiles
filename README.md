@@ -41,7 +41,7 @@ Authentication secrets stay strictly out of `kirak.json`, populated via environm
 ## Bundled vs. Community Profiles
 
 ### 1. Bundled Profiles (15 Providers in Kirak Core)
-Kirak bundles 15 pre-validated profiles directly inside the `kirak-core` runtime:
+Kirak bundles 15 pre-validated profiles directly inside the `kirak` runtime:
 - **Available out of the box:** `github`, `google`, `slack`, `hubspot`, `shopify`, `jira`, `confluence`, `dropbox`, `stripe`, `zoom`, `salesforce`, `zendesk`, `intercom`, `mailchimp`, `xero`.
 - **Usage:** Simply specify `"profile": "<name>"` in `kirak.json`. No download required.
 
@@ -108,10 +108,10 @@ pip install "jsonschema>=4.18"
 python scripts/validate.py
 ```
 
-If you have a local checkout of the Kirak runtime (`kirak-core`), include it in `PYTHONPATH` to run Kirak's comprehensive runtime placeholder, SSRF host security, and connect-lifecycle checks:
+If you have a local checkout of the Kirak runtime (`kirak`), include it in `PYTHONPATH` to run Kirak's comprehensive runtime placeholder, SSRF host security, and connect-lifecycle checks:
 
 ```bash
-PYTHONPATH=/path/to/kirak-core python scripts/validate.py
+PYTHONPATH=/path/to/kirak python scripts/validate.py
 ```
 
 ---

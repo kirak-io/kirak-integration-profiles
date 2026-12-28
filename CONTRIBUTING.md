@@ -11,7 +11,7 @@ By participating, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md
 Before starting work, ensure the target service belongs in the **Integrations Module**:
 
 - **Integration Profiles (This Repository):** Third-party SaaS platforms and APIs where *each application user or tenant connects with their own account* (e.g., GitHub, Linear, Slack, HubSpot, Jira, Shopify, QuickBooks, Discord).
-- **Kirak Core Modules (`kirak-core`):** Application-level infrastructure services (Payments, Notifications, Cloud Storage, Vector Databases, AI Models, and Background Schedulers) are built into the core framework. Do not build integration profiles for them.
+- **Kirak Modules (the `kirak` runtime):** Application-level infrastructure services (Payments, Notifications, Cloud Storage, Vector Databases, AI Models, and Background Schedulers) are built into the core framework. Do not build integration profiles for them.
 
 ---
 
@@ -160,10 +160,10 @@ Validation verifies:
 - No raw HTML exists outside code fences.
 - SVG logo sanitization constraints are satisfied.
 
-If you have a local checkout of the Kirak runtime (`kirak-core`), run with `PYTHONPATH` to execute runtime-level checks:
+If you have a local checkout of the Kirak runtime (`kirak`), run with `PYTHONPATH` to execute runtime-level checks:
 
 ```bash
-PYTHONPATH=/path/to/kirak-core python scripts/validate.py
+PYTHONPATH=/path/to/kirak python scripts/validate.py
 ```
 
 ---

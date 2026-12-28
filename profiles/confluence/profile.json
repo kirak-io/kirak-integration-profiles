@@ -85,7 +85,7 @@
     "Rate limits: X-RateLimit-Remaining and X-RateLimit-Limit are read, as for Jira; X-RateLimit-Reset is an ISO 8601 time sent only with a 429 (Atlassian rate-limiting docs, checked 2026-10-26).",
     "Every site the user granted is saved with the connection and the first is active; PUT /integrations/confluence/connections/{id}/site makes another active. The account id stays the site active at connect.",
     "Each refresh returns a new refresh token that replaces the old one.",
-    "The verify request /wiki/rest/api/user/current may need a user scope the defaults do not ask for, as Jira's /myself does (LT-270); not checked live. If the check reports INTEGRATION_SCOPE_MISSING on a fresh connection, use an endpoint read:confluence-content.all covers.",
+    "The verify request /wiki/rest/api/user/current may need a user scope the defaults do not ask for, as Jira's /myself does; not checked live. If the check reports INTEGRATION_SCOPE_MISSING on a fresh connection, use an endpoint read:confluence-content.all covers.",
     "The pagination section is for REST v2 (/wiki/api/v2/...), whose _links.next is a relative URL to the next page. REST v1 lists page by start and limit, and its next link leaves out /wiki.",
     "Not verified against the vendor docs in this session: check the facts before release."
   ]

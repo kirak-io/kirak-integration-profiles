@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 Sizmic Limited. All rights reserved.
+# Copyright (c) 2026 Sizmic Limited.
 """Check every profile folder in profiles/. Exit 1 on any problem.
 
     python scripts/validate.py

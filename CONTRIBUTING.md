@@ -20,7 +20,7 @@ Before starting work, ensure the target service belongs in the **Integrations Mo
 1. **Add a New Profile:** Build a profile bundle for a service not yet in Kirak.
 2. **Update an Existing Profile:** Update endpoints, add newly published scopes, adjust pagination/rate-limit headers, or update API versions.
 3. **Improve Setup Guides:** Enhance `setup.md` instructions with clear console steps and screenshots.
-4. **Report Outdated Profiles:** [Open an issue](https://github.com/kirak-io/kirak-integrations-profile/issues) if a vendor has deprecated an endpoint or changed their OAuth flow.
+4. **Report Outdated Profiles:** [Open an issue](https://github.com/kirak-io/kirak-integration-profiles/issues) if a vendor has deprecated an endpoint or changed their OAuth flow.
 
 ---
 

@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://kirak.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/kirak-wordmark-white.svg">
+      <img alt="Kirak" src=".github/assets/kirak-wordmark-black.svg" width="280">
+    </picture>
+  </a>
+</p>
+
 # Kirak Integration Profiles Catalog
 
 Declarative, zero-code integration profiles powering the **Kirak Integrations Module**.
@@ -123,7 +132,7 @@ We welcome community contributions, provider additions, and bug fixes!
 - **For Human Developers:** Read [CONTRIBUTING.md](CONTRIBUTING.md) for step-by-step instructions, schema rules, metadata categories, and Developer Certificate of Origin (DCO) sign-off requirements.
 - **For AI Coding Agents:** Consult [AGENTS.md](AGENTS.md) for a rigorous, step-by-step operational specification, sequence diagrams, security pattern guidelines, and Python offline verification harnesses.
 
-To report an outdated profile or request a new integration, please [open an issue](https://github.com/kirak-io/kirak-integrations-profile/issues).
+To report an outdated profile or request a new integration, please [open an issue](https://github.com/kirak-io/kirak-integration-profiles/issues).
 
 ---
 

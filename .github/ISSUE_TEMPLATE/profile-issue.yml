@@ -41,4 +41,4 @@ body:
     id: kirak
     attributes:
       label: Kirak version, if it is about the runtime
-      placeholder: "e.g. 1.0.0"
+      placeholder: "e.g. 1.1.0"

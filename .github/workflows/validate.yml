@@ -20,11 +20,9 @@ jobs:
         with:
           python-version: "3.13"
 
+      # With kirak installed, validate.py runs Kirak's own profile rules, not the copied schema alone.
       - name: Install
-        run: pip install "jsonschema>=4.18"
-
-      # Once kirak is on PyPI, install it here too (pip install kirak==<release>): validate.py then
-      # runs Kirak's own profile rules instead of the copied schema alone.
+        run: pip install "jsonschema>=4.18" "kirak==1.1.0"
 
       - name: Validate
         run: python scripts/validate.py
